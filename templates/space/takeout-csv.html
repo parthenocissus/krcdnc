@@ -1,0 +1,503 @@
+<!doctype html>
+<!-- {% raw %} -->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takeout → CSV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --ink: #000000;
+    --surface: #ffffff;
+    --bg: #f2f2f2;
+    --line: #dcdcdc;
+    --muted: #595959;
+    --yellow: #ffb901;
+    --heading: Epilogue, "Helvetica Neue", Arial, sans-serif;
+    --body: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --mono: ui-monospace, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 24px; }
+  a { color: var(--ink); text-decoration-thickness: 2px; text-decoration-color: var(--yellow); text-underline-offset: 3px; }
+  a:hover { background: var(--yellow); }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-direction: column; gap: 24px; }
+  header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  h1 { margin: 0 0 8px; font-family: var(--heading); font-size: 36px; line-height: 42px; font-weight: 700; letter-spacing: -0.01em; }
+  h2 { margin: 0; font-family: var(--heading); font-size: 22px; line-height: 28px; font-weight: 600; }
+  .lead { margin: 0; color: var(--muted); max-width: 720px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 12px; line-height: 16px; font-weight: 600; }
+
+  .cols { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .left { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .right { flex: 999 1 560px; min-width: 0; gap: 24px; }
+
+  .drop { border: 2px dashed var(--line); border-radius: 8px; background: #fafafa; padding: 32px 16px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; transition: border-color .15s, background .15s; }
+  .drop.over { border-color: var(--ink); background: #fff8e6; }
+  .drop .t { font-weight: 600; }
+  .drop .s { font-size: 14px; line-height: 20px; color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 8px; border: 1px solid var(--ink); background: var(--surface); font-size: 14px; font-weight: 600; cursor: pointer; }
+  .btn:hover { background: var(--bg); }
+  .btn.primary { background: var(--yellow); border-color: var(--yellow); font-size: 15px; padding: 0 24px; }
+  .btn.primary:hover { background: #e6a700; border-color: #e6a700; }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .files { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .files li { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 8px; background: var(--bg); }
+  .files .info { flex: 1; min-width: 0; }
+  .files .name { font-size: 14px; line-height: 20px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .files .meta { font-size: 12px; line-height: 16px; color: var(--muted); }
+  .files .meta.err { color: #b00020; }
+  .dot { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--yellow); }
+  .dot.wait { background: transparent; border: 2px dashed var(--muted); }
+  .dot.err { background: #b00020; color: #fff; }
+  .icon-btn { flex: none; width: 36px; height: 36px; border: 0; border-radius: 6px; background: transparent; cursor: pointer; display: grid; place-items: center; color: var(--muted); }
+  .icon-btn:hover { background: var(--surface); color: var(--ink); }
+
+  fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  legend { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--muted); padding: 0; margin-bottom: 8px; letter-spacing: .03em; }
+  .seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--ink); border-radius: 8px; overflow: hidden; }
+  .seg label { position: relative; display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 14px; font-weight: 500; cursor: pointer; border-right: 1px solid var(--ink); }
+  .seg label:last-child { border-right: 0; }
+  .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .seg label:has(input:checked) { background: var(--yellow); font-weight: 700; }
+  .seg label:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: -4px; }
+  .hint { font-size: 12px; line-height: 16px; color: var(--muted); }
+  .note { margin: 0; display: flex; gap: 8px; align-items: center; font-size: 12px; line-height: 16px; color: var(--muted); }
+
+  .prev-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  .tab { min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-family: var(--mono); font-size: 13px; cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .stat { padding: 16px; border-radius: 8px; background: var(--bg); }
+  .stat.hi { background: var(--yellow); }
+  .stat .v { font-family: var(--heading); font-size: 24px; line-height: 30px; font-weight: 700; }
+  .stat .l { font-size: 12px; line-height: 16px; color: var(--muted); }
+  .stat.hi .l { color: var(--ink); }
+  figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  figcaption, .sub { font-size: 14px; line-height: 20px; font-weight: 600; }
+  canvas#hist { width: 100%; height: 120px; display: block; border-bottom: 1px solid var(--line); }
+  .axis { display: flex; justify-content: space-between; font-size: 12px; line-height: 16px; color: var(--muted); }
+  .tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; }
+  th { text-align: left; font-weight: 600; font-size: 12px; color: var(--muted); padding: 8px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 8px 12px; border-bottom: 1px solid #ececec; white-space: nowrap; font-family: var(--mono); font-size: 13px; }
+  tr:last-child td { border-bottom: 0; }
+  .dl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .code { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; background: var(--ink); color: var(--yellow); }
+  .code code { flex: 1; min-width: 0; font-family: var(--mono); font-size: 13px; overflow-x: auto; white-space: nowrap; }
+  .code button { min-height: 32px; padding: 0 12px; border: 1px solid #666; border-radius: 4px; background: transparent; color: #fff; font-size: 12px; cursor: pointer; }
+  .code button:hover { border-color: var(--yellow); }
+  .empty { padding: 48px 16px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 8px; }
+
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; color: var(--muted); }
+  footer a { color: var(--ink); }
+
+  @media (max-width: 640px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    h1 { font-size: 30px; line-height: 36px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <h1>Takeout → CSV</h1>
+      <p class="lead">Pretvara Google Takeout MyActivity JSON u mali CSV za p5.js. Sve se obrađuje lokalno u browseru, ništa se ne šalje na mrežu. Privatnost je u potpunosti zaštićena!</p>
+    </div>
+    <span class="badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      Offline · lokalno
+    </span>
+  </header>
+
+  <div class="cols">
+    <div class="left">
+
+      <section class="card" aria-labelledby="h-files">
+        <h2 id="h-files">1. Fajlovi</h2>
+        <div class="drop" id="drop">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+          <div class="t">Prevuci JSON fajlove ovde</div>
+          <div class="s">Search, YouTube… može više odjednom</div>
+          <label class="btn">Izaberi fajlove<input id="picker" class="sr" type="file" accept=".json,application/json" multiple></label>
+        </div>
+        <ul class="files" id="files" aria-live="polite"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="h-limit">
+        <h2 id="h-limit">2. Koliko zapisa</h2>
+        <fieldset>
+          <legend>NAJNOVIJIH ZAPISA PO FAJLU</legend>
+          <div class="seg" id="seg">
+            <label><input type="radio" name="limit" value="100">100</label>
+            <label><input type="radio" name="limit" value="250">250</label>
+            <label><input type="radio" name="limit" value="500">500</label>
+            <label><input type="radio" name="limit" value="1000" checked>1.000</label>
+          </div>
+          <span class="hint">Uzimaju se najnoviji zapisi; ostatak fajla se ni ne čita.</span>
+        </fieldset>
+        <p class="note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Reklame i lokacije se uvek izbacuju, a vreme je po Beogradu.
+        </p>
+      </section>
+    </div>
+
+    <section class="card right" aria-labelledby="h-prev">
+      <div class="prev-head">
+        <h2 id="h-prev">3. Pregled</h2>
+        <div class="tabs" id="tabs" role="tablist" aria-label="Izlazni fajlovi"></div>
+      </div>
+      <div id="empty" class="empty">Dodaj JSON fajl iz Takeout-a i ovde će se pojaviti pregled CSV-a.</div>
+      <div id="preview" hidden style="display: flex; flex-direction: column; gap: 24px">
+        <div class="stats">
+          <div class="stat"><div class="v" id="s-raw">0</div><div class="l">pročitanih zapisa</div></div>
+          <div class="stat"><div class="v" id="s-drop">0</div><div class="l">izbačeno (reklame, duplikati, obaveštenja)</div></div>
+          <div class="stat hi"><div class="v" id="s-rows">0</div><div class="l">redova u CSV-u</div></div>
+          <div class="stat"><div class="v" id="s-size">0 KB</div><div class="l">veličina fajla</div></div>
+        </div>
+        <figure>
+          <figcaption>Aktivnost po danima</figcaption>
+          <canvas id="hist" role="img" aria-label="Stubičasti grafikon aktivnosti po danima"></canvas>
+          <div class="axis"><span id="ax-from"></span><span id="ax-to"></span></div>
+        </figure>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <div class="sub" id="tbl-cap"></div>
+          <div class="tbl"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+        </div>
+        <div class="dl">
+          <button class="btn primary" id="download" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
+            <span id="dl-label">Preuzmi CSV</span>
+          </button>
+        </div>
+        <div class="code">
+          <code id="snippet"></code>
+          <button type="button" id="copy">Kopiraj</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <span>Autori sajta: Uroš Krčadinac i Željko Petrović</span>
+    <span><a href="https://www.digitalcuriosity.center/" target="_blank" rel="noopener">Centar za digitalnu radoznalost</a> · 2026</span>
+  </footer>
+</div>
+
+<script>
+// ---------- CORE (bez DOM-a) ----------
+const COLUMNS = ['time', 'date', 'hour', 'weekday', 'source', 'action', 'domain'];
+const PREFIXES = [
+  ['Searched for ', 'search'], ['Visited ', 'visit'], ['Viewed ', 'view'],
+  ['Watched ', 'watch'], ['Liked ', 'like'], ['Disliked ', 'dislike'],
+  ['Shared ', 'share'], ['Subscribed to ', 'subscribe'], ['Commented ', 'comment'],
+  ['Saved ', 'save']
+];
+const TZ_FMT = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Europe/Belgrade', year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+});
+
+// Čita objekte iz JSON niza redom, od početka fajla, i staje čim onRecord vrati false.
+// Takeout stavlja najnovije zapise na početak, pa za 1.000 zapisa čita samo ~0,5 MB.
+async function readRecords(file, onRecord) {
+  const CHUNK = 256 * 1024;
+  const dec = new TextDecoder('utf-8');
+  let offset = 0, buf = '', pos = 0, depth = 0, inStr = false, esc = false, start = -1, stop = false;
+  while (offset < file.size && !stop) {
+    const ab = await file.slice(offset, offset + CHUNK).arrayBuffer();
+    offset += CHUNK;
+    buf += dec.decode(ab, { stream: offset < file.size });
+    for (; pos < buf.length; pos++) {
+      const c = buf[pos];
+      if (inStr) {
+        if (esc) esc = false;
+        else if (c === '\\') esc = true;
+        else if (c === '"') inStr = false;
+        continue;
+      }
+      if (c === '"') inStr = true;
+      else if (c === '{' || c === '[') {
+        if (c === '{' && depth === 1) start = pos;
+        depth++;
+      } else if (c === '}' || c === ']') {
+        depth--;
+        if (c === '}' && depth === 1 && start >= 0) {
+          const obj = JSON.parse(buf.slice(start, pos + 1));
+          start = -1;
+          if (onRecord(obj) === false) { stop = true; pos++; break; }
+        }
+      }
+    }
+    const cut = start >= 0 ? start : pos;
+    buf = buf.slice(cut); pos -= cut; if (start >= 0) start = 0;
+  }
+  return Math.min(offset, file.size);
+}
+
+function isAd(r) {
+  return Array.isArray(r.details) && r.details.some(d => d && d.name === 'From Google Ads');
+}
+
+function localParts(iso) {
+  const p = {};
+  for (const x of TZ_FMT.formatToParts(new Date(iso))) p[x.type] = x.value;
+  const date = `${p.year}-${p.month}-${p.day}`;
+  const wd = new Date(Date.UTC(+p.year, +p.month - 1, +p.day)).getUTCDay() || 7; // 1 = pon … 7 = ned
+  return { time: `${date}T${p.hour}:${p.minute}:${p.second}`, date, hour: +p.hour, weekday: wd };
+}
+
+function actionOf(title) {
+  for (const [pre, a] of PREFIXES) if (title.startsWith(pre)) return a;
+  return null; // obaveštenja i sistemski zapisi nisu akcije korisnika
+}
+
+function domainOf(u) {
+  try {
+    let url = new URL(u);
+    if (/(^|\.)google\.[a-z.]+$/.test(url.hostname) && url.pathname === '/url') {
+      const q = url.searchParams.get('q');
+      if (q) url = new URL(q);
+    }
+    return url.hostname.replace(/^www\./, '');
+  } catch (e) { return ''; }
+}
+
+function normalize(r) {
+  const t = localParts(r.time);
+  const action = actionOf(r.title || '');
+  if (!action) return null;
+  return {
+    time: t.time, date: t.date, hour: t.hour, weekday: t.weekday,
+    source: String(r.header || 'other').toLowerCase(),
+    action,
+    domain: action === 'visit' ? domainOf(r.titleUrl || '') : '',
+    _ms: Date.parse(r.time), _key: action + '|' + (r.title || '')
+  };
+}
+
+async function convert(file, limit) {
+  const out = { rows: [], raw: 0, ads: 0, dupes: 0, other: 0, header: null, bytesRead: 0 };
+  let prev = null;
+  out.bytesRead = await readRecords(file, r => {
+    if (!r || typeof r !== 'object' || !r.time || !r.title) return;
+    out.raw++;
+    if (!out.header && r.header) out.header = r.header;
+    if (isAd(r)) { out.ads++; return; }
+    const row = normalize(r);
+    if (!row) { out.other++; return; }
+    if (prev && prev._key === row._key && Math.abs(prev._ms - row._ms) < 60000) { out.dupes++; return; }
+    prev = row;
+    out.rows.push(row);
+    if (out.rows.length >= limit) return false;
+  });
+  return out;
+}
+
+function csvCell(v) {
+  const s = String(v ?? '');
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function toCSV(rows) {
+  return [COLUMNS.join(','), ...rows.map(r => COLUMNS.map(c => csvCell(r[c])).join(','))].join('\n') + '\n';
+}
+function outName(header) {
+  return 'data_' + String(header || 'other').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') + '.csv';
+}
+// ---------- /CORE ----------
+
+const $ = id => document.getElementById(id);
+const state = { files: [], limit: 1000, active: null };
+const fmtInt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const fmtMB = b => (b / 1048576).toFixed(1).replace('.', ',') + ' MB';
+const fmtSize = b => b < 1024 * 1024 ? Math.max(1, Math.round(b / 1024)) + ' KB' : fmtMB(b);
+const fmtDay = d => { const [y, m, dd] = d.split('-'); return `${+dd}. ${+m}. ${y}.`; };
+const ICON_OK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
+const ICON_X = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const ICON_DL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>';
+
+async function processEntry(e) {
+  e.status = 'wait'; renderFiles();
+  try {
+    const res = await convert(e.file, state.limit);
+    if (!res.raw) throw new Error('Nema zapisa u Takeout formatu.');
+    Object.assign(e, res, { status: 'ok', name: outName(res.header) });
+    e.csv = toCSV(res.rows);
+    e.csvBytes = new Blob([e.csv]).size;
+  } catch (err) {
+    e.status = 'err';
+    e.error = err instanceof SyntaxError ? 'Fajl nije ispravan JSON.' : err.message;
+  }
+}
+
+async function addFiles(list) {
+  for (const file of list) {
+    if (!/\.json$/i.test(file.name)) continue;
+    const e = { id: Math.random().toString(36).slice(2), file, status: 'wait' };
+    state.files.push(e);
+    await processEntry(e);
+    if (e.status === 'ok') {
+      // isti izvor dodat ponovo: zadrži samo najnoviji fajl
+      state.files = state.files.filter(x => x === e || x.status !== 'ok' || x.name !== e.name);
+      state.active = e.id;
+    }
+    render();
+  }
+}
+
+async function reprocessAll() {
+  for (const e of state.files) if (e.status !== 'err') await processEntry(e);
+  render();
+}
+
+function download(e) {
+  const url = URL.createObjectURL(new Blob([e.csv], { type: 'text/csv;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = e.name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function renderFiles() {
+  const ul = $('files');
+  ul.innerHTML = '';
+  for (const e of state.files) {
+    const li = document.createElement('li');
+    const dot = document.createElement('span');
+    dot.className = 'dot' + (e.status === 'wait' ? ' wait' : e.status === 'err' ? ' err' : '');
+    dot.innerHTML = e.status === 'ok' ? ICON_OK : e.status === 'err' ? '!' : '';
+    const info = document.createElement('div'); info.className = 'info';
+    const name = document.createElement('div'); name.className = 'name'; name.textContent = e.file.name;
+    const meta = document.createElement('div'); meta.className = 'meta' + (e.status === 'err' ? ' err' : '');
+    meta.textContent = e.status === 'ok'
+      ? `${e.header} · ${fmtMB(e.file.size)} · pročitano ${fmtSize(e.bytesRead)} · ${fmtInt(e.rows.length)} redova → ${e.name}`
+      : e.status === 'err' ? e.error : `${fmtMB(e.file.size)} · obrada…`;
+    info.append(name, meta);
+    li.append(dot, info);
+    if (e.status === 'ok') {
+      const b = document.createElement('button');
+      b.className = 'icon-btn'; b.type = 'button'; b.innerHTML = ICON_DL;
+      b.setAttribute('aria-label', 'Preuzmi ' + e.name);
+      b.onclick = () => download(e);
+      li.append(b);
+    }
+    const x = document.createElement('button');
+    x.className = 'icon-btn'; x.type = 'button'; x.innerHTML = ICON_X;
+    x.setAttribute('aria-label', 'Ukloni ' + e.file.name);
+    x.onclick = () => { state.files = state.files.filter(f => f !== e); render(); };
+    li.append(x);
+    ul.append(li);
+  }
+}
+
+function renderTabs(done) {
+  const tabs = $('tabs');
+  tabs.innerHTML = '';
+  if (done.length < 2) return;
+  for (const e of done) {
+    const b = document.createElement('button');
+    b.className = 'tab'; b.type = 'button'; b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', String(e.id === state.active));
+    b.textContent = e.name;
+    b.onclick = () => { state.active = e.id; render(); };
+    tabs.append(b);
+  }
+}
+
+function drawHist(rows) {
+  const cv = $('hist');
+  const dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth, h = cv.clientHeight;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  const g = cv.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, w, h);
+  if (!rows.length) return;
+  const counts = new Map();
+  for (const r of rows) counts.set(r.date, (counts.get(r.date) || 0) + 1);
+  const dates = [...counts.keys()].sort();
+  const DAY = 86400000;
+  const t0 = Date.parse(dates[0] + 'T00:00:00Z'), t1 = Date.parse(dates[dates.length - 1] + 'T00:00:00Z');
+  const n = Math.round((t1 - t0) / DAY) + 1;
+  const max = Math.max(...counts.values());
+  const slot = w / n, gap = slot > 4 ? 2 : 0;
+  for (let i = 0; i < n; i++) {
+    const d = new Date(t0 + i * DAY);
+    const c = counts.get(d.toISOString().slice(0, 10)) || 0;
+    if (!c) continue;
+    const bh = Math.max(2, (c / max) * (h - 4));
+    const wd = d.getUTCDay();
+    g.fillStyle = wd === 0 || wd === 6 ? '#ffb901' : '#000000';
+    g.fillRect(i * slot + gap / 2, h - bh, Math.max(1, slot - gap), bh);
+  }
+  $('ax-from').textContent = fmtDay(dates[0]);
+  $('ax-to').textContent = fmtDay(dates[dates.length - 1]) + '  (žuto = vikend)';
+}
+
+function render() {
+  renderFiles();
+  const done = state.files.filter(e => e.status === 'ok');
+  if (!done.some(e => e.id === state.active)) state.active = done[0] ? done[0].id : null;
+  renderTabs(done);
+  const e = done.find(x => x.id === state.active);
+  $('empty').hidden = !!e;
+  $('preview').hidden = !e;
+  $('preview').style.display = e ? 'flex' : 'none';
+  if (!e) return;
+
+  $('s-raw').textContent = fmtInt(e.raw);
+  $('s-drop').textContent = fmtInt(e.ads + e.dupes + e.other);
+  $('s-rows').textContent = fmtInt(e.rows.length);
+  $('s-size').textContent = fmtSize(e.csvBytes);
+
+  $('tbl-cap').textContent = `${e.name} · prvih ${Math.min(8, e.rows.length)} od ${fmtInt(e.rows.length)} redova`;
+  $('thead').innerHTML = '<tr>' + COLUMNS.map(c => `<th scope="col">${c}</th>`).join('') + '</tr>';
+  const tb = $('tbody'); tb.innerHTML = '';
+  for (const r of e.rows.slice(0, 8)) {
+    const tr = document.createElement('tr');
+    for (const c of COLUMNS) { const td = document.createElement('td'); td.textContent = r[c]; tr.append(td); }
+    tb.append(tr);
+  }
+  $('dl-label').textContent = 'Preuzmi ' + e.name;
+  $('download').onclick = () => download(e);
+  $('snippet').textContent = `table = await loadTable('${e.name}', ',', 'header');`;
+  drawHist(e.rows);
+}
+
+// ---------- događaji ----------
+const drop = $('drop');
+['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, ev => { ev.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => drop.addEventListener(t, ev => { ev.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', ev => addFiles([...ev.dataTransfer.files]));
+window.addEventListener('dragover', ev => ev.preventDefault());
+window.addEventListener('drop', ev => ev.preventDefault());
+$('picker').addEventListener('change', ev => { addFiles([...ev.target.files]); ev.target.value = ''; });
+$('seg').addEventListener('change', ev => { state.limit = +ev.target.value; reprocessAll(); });
+$('copy').addEventListener('click', async () => {
+  const txt = $('snippet').textContent;
+  try { await navigator.clipboard.writeText(txt); }
+  catch (err) {
+    const ta = document.createElement('textarea'); ta.value = txt; document.body.append(ta);
+    ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  $('copy').textContent = 'Kopirano';
+  setTimeout(() => { $('copy').textContent = 'Kopiraj'; }, 1500);
+});
+window.addEventListener('resize', () => render());
+render();
+</script>
+</body>
+</html>
+<!-- {% endraw %} -->
