@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tekst u pokretu</title>
+  <link rel="icon" href="{{ url_for('static', filename='space/tekst_u_pokretu/slike/favicon.svg') }}" type="image/svg+xml">
+  <link rel="icon" href="{{ url_for('static', filename='space/tekst_u_pokretu/slike/favicon-32.png') }}" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='space/tekst_u_pokretu/slike/apple-touch-icon.png') }}">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Epilogue:wght@100..900&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='space/tekst_u_pokretu/css/kurs.css') }}">
+</head>
+<body>
+  <header class="vrh">
+    <button type="button" class="meni-dugme" aria-controls="bocni" aria-expanded="false">☰ Lekcije</button>
+    <a class="logo" href="#">Tekst u pokretu<b>.</b></a>
+    <span class="napredak"><span id="napredak"></span></span>
+    <span class="vrh-n" aria-hidden="true"><i id="vrh-traka"></i></span>
+  </header>
+  <div class="okvir">
+    <nav class="bocni" id="bocni" aria-label="Lekcije"></nav>
+    <main id="sadrzaj"><p>Učitavam kurs…</p></main>
+  </div>
+  <script src="{{ url_for('static', filename='space/tekst_u_pokretu/js/lekcije.js') }}"></script>
+  <script src="{{ url_for('static', filename='space/tekst_u_pokretu/js/kurs.js') }}"></script>
+</body>
+</html>
