@@ -252,7 +252,14 @@ function editor(mesto, { html, css, kljuc, samoCss = false, naPromenu, prevod = 
   });
   ed.appendChild(alati);
   osvezi();
-  return { stanje, pr };
+  const postavi = (h, c, naTab) => {
+    stanje.html = h; stanje.css = c;
+    if (kljuc) mem.set("ed:" + kljuc, stanje);
+    if (naTab && !samoCss) { tab = naTab; $$(".tabovi button", ed).forEach(x => x.setAttribute("aria-selected", x.dataset.t === tab)); }
+    ta.value = stanje[tab];
+    osvezi();
+  };
+  return { stanje, pr, postavi };
 }
 
 /* ---------- Blok koda sa fusnotama ---------- */
@@ -309,8 +316,9 @@ function vezbaGreska(v, id) {
     <div class="resenje-k" hidden></div>
     <div class="popravka" hidden>
       <p class="korak"><span>2</span> Popravi kod. Pregled se menja dok kucaš, a dugme Proveri kaže da li je ispravno.</p>
+      <p class="kako-pop">Kucaj direktno u kod levo, u <strong>${[].concat(v.linija).join(". i ")}. redu</strong>. Pregled desno se menja odmah. Kad misliš da je dobro, klikni <strong>Proveri</strong>. Ne znaš šta da upišeš? Klikni <strong>Pokaži rešenje</strong>: videćeš šta se briše, a šta dodaje, i ispravan kod se sam ubaci.</p>
       <div class="ed-mesto"></div>
-      <div class="dopuni-red"><button type="button" class="dug akcenat" data-a="proveri">Proveri</button></div>
+      <div class="dopuni-red"><button type="button" class="dug akcenat" data-a="proveri">Proveri</button><button type="button" class="dug" data-a="pokazi">Pokaži rešenje</button></div>
       <div class="poruka p2" aria-live="polite"></div>
     </div>`;
   // simulirajRM: pregled i provera rade kao da je u sistemu uključeno „manje pokreta”
@@ -319,7 +327,7 @@ function vezbaGreska(v, id) {
   $(".sim-mesto", el).appendChild(sim.box);
   sim.box.parentElement.classList.add("simptom");
   if (v.simulirajRM) sim.box.insertAdjacentHTML("afterbegin", '<p class="sim-rm">Pregled radi kao da je u sistemu uključeno „manje pokreta”.</p>');
-  let promasaji = 0, ed;
+  let promasaji = 0, neuspeh = 0, ed;
   const poruka = $(".poruka", el);
   const otvoriPopravku = (css = v.css) => {
     const pop = $(".popravka", el);
@@ -365,7 +373,7 @@ function vezbaGreska(v, id) {
     let r;
     try { r = await v.provera(await ispitaj(v.html, prevod(ed.stanje.css))); } catch (err) { r = "Kod ne može da se proveri. Da li negde fali zagrada?"; }
     if (r === true) { p.className = "poruka p2 ok"; p.innerHTML = `<strong>✓ ${v.uspeh}</strong>`; oznaciGotovo(id); el.closest(".vezba").classList.add("uradjena"); }
-    else { p.className = "poruka p2 ne"; p.innerHTML = `<strong>✗ Još nije ispravno.</strong><p>${r}</p>`; }
+    else { neuspeh++; p.className = "poruka p2 ne"; p.innerHTML = `<strong>✗ Još nije ispravno.</strong><p>${r}</p>${neuspeh >= 2 ? "<p>Zapelo je? Klikni „Pokaži rešenje” i videćeš tačno šta treba promeniti.</p>" : ""}`; }
   });
   return el;
 }
@@ -767,20 +775,38 @@ function rmUporedi(html, css) {
 /* ---------- Pogodi pa proveri ----------
    Za svaku izmenu jednog broja: student prvo izabere šta misli da će se
    desiti, pa dobije objašnjenje i dva pregleda (pre i posle izmene). */
+// redovi koji su se promenili (za prikaz „− staro / + novo”)
+function razlikaRedova(pre, posle) {
+  const A = pre.split("\n").map(x => x.trim()).filter(Boolean), B = posle.split("\n").map(x => x.trim()).filter(Boolean);
+  const minus = (X, Y) => { const ost = [...Y]; return X.filter(x => { const i = ost.indexOf(x); if (i < 0) return true; ost.splice(i, 1); return false; }); };
+  return [minus(A, B).slice(0, 4), minus(B, A).slice(0, 4)];
+}
 function pogodiBlok(l, css, html) {
   const el = document.createElement("div");
   el.className = "pogodi";
   l.pogodi.forEach((p, k) => {
     const posle = p.izmena.reduce((c, [a, b]) => c.split(a).join(b), css);
     const posleHtml = (p.izmenaHtml || []).reduce((c, [a, b]) => c.split(a).join(b), html);
+    const [rc, dc] = razlikaRedova(css, posle), [rh, dh] = razlikaRedova(html, posleHtml);
+    const ne = [...rc, ...rh], da = [...dc, ...dh];
+    const brzina = p.brzina || 0.5;
     const kar = document.createElement("div");
     kar.className = "pg";
     kar.innerHTML = `<div class="pg-zag"><span class="pg-br">${k + 1}</span><div><small>Izmena</small><b>${p.promena}</b></div></div>
+      <div class="pg-diff">${ne.map(x => `<span class="d-ne">− <code>${esc(x)}</code></span>`).join("")}${da.map(x => `<span class="d-da">+ <code>${esc(x)}</code></span>`).join("")}${da.length ? "" : '<span class="d-da">+ <em>(red je obrisan)</em></span>'}</div>
       <p class="pg-pit">Šta misliš, šta će se desiti?</p>
       <div class="opcije">${p.opcije.map((o, i) => `<button type="button" data-i="${i}">${o}</button>`).join("")}</div>
       <div class="poruka" aria-live="polite"></div>
-      ${p.simRM ? '<p class="sim-rm" hidden>Oba pregleda rade kao da je u sistemu uključeno „manje pokreta”.</p>' : ""}
-      <div class="pg-dva" hidden><div><b>Pre izmene</b><div class="pg-a"></div></div><div><b>Posle izmene</b><div class="pg-b"></div></div></div>`;
+      <div class="pg-rez" hidden>
+        ${p.gledaj ? `<p class="pg-gledaj"><b>Gledaj:</b> ${p.gledaj}</p>` : ""}
+        ${p.simRM ? '<p class="sim-rm">Oba pregleda rade kao da je u sistemu uključeno „manje pokreta”.</p>' : ""}
+        <div class="alati pg-alati"><button type="button" class="dug akcenat" data-a="oba">↻ Pusti oba zajedno</button><button type="button" class="dug" data-a="pauza" aria-pressed="false">❚❚ Pauza</button>
+          <label>Brzina <select data-a="brzina">${[0.25, 0.5, 1, 2, 4].map(b => `<option value="${b}" ${b === brzina ? "selected" : ""}>${b}×</option>`).join("")}</select></label></div>
+        <div class="pg-dva"><div class="pg-pre"><b>Pre izmene</b><div class="pg-a"></div></div><div class="pg-posle"><b>Posle izmene</b><div class="pg-b"></div></div></div>
+      </div>`;
+    let A, B;
+    const brz = () => +$("[data-a=brzina]", kar).value;
+    const pusti = () => { [A, B].forEach(x => { x.pr.ponovo(); x.pr.brzina(brz()); x.pr.pauza(false); }); const pb = $("[data-a=pauza]", kar); pb.setAttribute("aria-pressed", "false"); pb.textContent = "❚❚ Pauza"; };
     $(".opcije", kar).addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return;
       const i = +b.dataset.i, ok = i === p.tacno;
@@ -789,15 +815,26 @@ function pogodiBlok(l, css, html) {
       const m = $(".poruka", kar);
       m.className = "poruka " + (ok ? "ok" : "ne");
       m.innerHTML = `<strong>${ok ? "✓ Pogodio/la si!" : "✗ Nije to, ali sad znaš."}</strong><p>${p.zasto}</p>`;
-      const dva = $(".pg-dva", kar);
-      if (dva.hidden) {
-        dva.hidden = false;
-        const sr = $(".sim-rm", kar); if (sr) sr.hidden = false;
+      const rez = $(".pg-rez", kar);
+      if (rez.hidden) {
+        rez.hidden = false;
         const pv = p.simRM ? simRM : (x => x);
-        $(".pg-a", kar).appendChild(okvirPregleda(html, pv(css), p.visina || 190).box);
-        $(".pg-b", kar).appendChild(okvirPregleda(posleHtml, pv(posle), p.visina || 190).box);
+        A = okvirPregleda(html, pv(css), p.visina || 190);
+        B = okvirPregleda(posleHtml, pv(posle), p.visina || 190);
+        $(".pg-a", kar).appendChild(A.box); $(".pg-b", kar).appendChild(B.box);
+        A.pr.brzina(brz()); B.pr.brzina(brz());
       }
     });
+    $(".pg-alati", kar).addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b || !A) return;
+      if (b.dataset.a === "oba") pusti();
+      if (b.dataset.a === "pauza") {
+        const pz = b.getAttribute("aria-pressed") !== "true";
+        b.setAttribute("aria-pressed", pz); b.textContent = pz ? "▶ Nastavi" : "❚❚ Pauza";
+        A.pr.pauza(pz); B.pr.pauza(pz);
+      }
+    });
+    $("[data-a=brzina]", kar).addEventListener("change", () => { if (A) { A.pr.brzina(brz()); B.pr.brzina(brz()); } });
     el.appendChild(kar);
   });
   return el;
@@ -892,6 +929,37 @@ function pocetna() {
   h.addEventListener("click", () => { h.innerHTML = slova; });
 }
 
+/* ---------- „Pokaži kako” za Ideje za probu ---------- */
+const primeniPredlog = (p, html, css) => [
+  (p.izmenaHtml || []).reduce((c, [a, b]) => c.split(a).join(b), html),
+  (p.izmena || []).reduce((c, [a, b]) => c.split(a).join(b), css)
+];
+function diffRedovi(A, B) {      // najduži zajednički podniz, red po red
+  const n = A.length, m = B.length, T = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) T[i][j] = A[i] === B[j] ? T[i + 1][j + 1] + 1 : Math.max(T[i + 1][j], T[i][j + 1]);
+  const out = []; let i = 0, j = 0;
+  while (i < n && j < m) { if (A[i] === B[j]) { out.push([" ", A[i]]); i++; j++; } else if (T[i + 1][j] >= T[i][j + 1]) out.push(["-", A[i++]]); else out.push(["+", B[j++]]); }
+  while (i < n) out.push(["-", A[i++]]); while (j < m) out.push(["+", B[j++]]);
+  return out;
+}
+function prikazRazlike(pre, posle, jezik) {
+  const d = diffRedovi(pre.split("\n"), posle.split("\n"));
+  const vazno = d.map((x, i) => x[0] !== " " ? i : -1).filter(i => i >= 0);
+  if (!vazno.length) return "";
+  const pokazi = new Set(); vazno.forEach(i => { for (let k = i - 2; k <= i + 2; k++) pokazi.add(k); });
+  let html = "", preskok = false;
+  d.forEach(([z, red], i) => {
+    if (!pokazi.has(i)) { if (!preskok) { html += '<span class="r-pre">  …</span>'; preskok = true; } return; }
+    preskok = false;
+    html += `<span class="r-${z === "+" ? "da" : z === "-" ? "ne" : "isto"}">${z === " " ? " " : z} ${boji(red, jezik) || " "}</span>`;
+  });
+  return `<div class="pr-kod"><div class="blok-zag"><span>${jezik.toUpperCase()}</span></div><pre><code>${html}</code></pre></div>`;
+}
+function predlogResenje(p, html, css) {
+  const [h2, c2] = primeniPredlog(p, html, css);
+  const kod = prikazRazlike(html, h2, "html") + prikazRazlike(css, c2, "css");
+  return `${p.objasni ? `<p>${p.objasni}</p>` : ""}${kod}${kod ? `<p class="pr-leg"><span class="d-ne">− red koji se briše</span> <span class="d-da">+ red koji se dodaje</span></p><div class="dopuni-red"><button type="button" class="dug akcenat" data-a="ubaci">Ubaci u editor</button><small>Ovo zamenjuje kod u editoru ispod. „Vrati početni kod” ga vraća.</small></div>` : ""}`;
+}
 const odeljci = l => [["primer", "Primer"], ["kako", "Kako radi"], ["kod", "Kod"], ...(l.pogodi ? [["pogodi", "Pogodi"]] : []), ["probaj", "Probaj sam"], ["vezbe", "Vežbe"]];
 let posmatrac = null;
 function lekcija(l) {
@@ -918,7 +986,7 @@ function lekcija(l) {
     </section>
     ${l.pogodi ? `<section class="pogodi-s" id="o-pogodi"><h2>Pogodi pa proveri</h2><p>Svaka kartica menja samo jedan deo koda. Pre nego što vidiš rezultat, izaberi šta misliš da će se desiti. Tako se najbrže uči šta koji broj radi.</p><div class="pg-mesto"></div></section>` : ""}
     <section class="probaj" id="o-probaj"><h2>Probaj sam</h2><p>Kod iz primera je sada tvoj. Menjaj ga i gledaj pregled. Izmene se pamte, a „Vrati početni kod” ih briše.</p>
-      <div class="predlozi-k"><b>Ideje za probu</b><ul class="predlozi">${l.predlozi.map(p => `<li><span>${p}</span></li>`).join("")}</ul></div>
+      <div class="predlozi-k"><b>Ideje za probu</b><ul class="predlozi">${l.predlozi.map((p, i) => `<li data-p="${i}"><div class="pr-red"><span>${typeof p === "string" ? p : p.t}</span>${typeof p === "string" ? "" : '<button type="button" class="dug pr-dug" aria-expanded="false">Pokaži kako</button>'}</div><div class="pr-res" hidden></div></li>`).join("")}</ul></div>
       <div class="ed-mesto"></div>
     </section>
     <section class="vezbe" id="o-vezbe"><h2>Vežbe</h2><p>U vežbi „Pronađi grešku” prvo klikneš na red za koji misliš da je pogrešan i saznaš zašto jeste ili nije, a onda grešku sam popraviš.</p>
@@ -944,7 +1012,24 @@ function lekcija(l) {
   const bl = $(".blokovi", main);
   bl.appendChild(blokKoda("HTML", l.primer.html, "html", l.napomene));
   bl.appendChild(blokKoda("CSS", l.primer.css, "css", l.napomene));
-  editor($(".probaj .ed-mesto", main), { html, css, kljuc: l.id });
+  const ed = editor($(".probaj .ed-mesto", main), { html, css, kljuc: l.id });
+  $(".predlozi", main).addEventListener("click", e => {
+    const li = e.target.closest("li[data-p]"); if (!li) return;
+    const p = l.predlozi[+li.dataset.p]; if (typeof p === "string") return;
+    const res = $(".pr-res", li), dug = $(".pr-dug", li);
+    if (e.target === dug) {
+      if (!res.innerHTML) res.innerHTML = predlogResenje(p, html, css);
+      res.hidden = !res.hidden;
+      dug.setAttribute("aria-expanded", !res.hidden); dug.textContent = res.hidden ? "Pokaži kako" : "Sakrij";
+    }
+    if (e.target.dataset.a === "ubaci") {
+      const [h2, c2] = primeniPredlog(p, html, css);
+      ed.postavi(h2, c2, p.izmena && p.izmena.length ? "css" : "html");
+      e.target.textContent = "Ubačeno ✓ Pogledaj pregled";
+      $(".probaj .editor", main).scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => e.target.textContent = "Ubaci u editor", 2500);
+    }
+  });
   osn.forEach(([v, i], k) => $(".v-osn", main).appendChild(vezba(v, l.id, i, k + 1, osn.length)));
   dod.forEach(([v, i]) => $(".v-dod", main).appendChild(vezba(v, l.id, i, "+", 0)));
   // delovi lekcije: dugmad, ne linkovi, jer je #hash rezervisan za izbor lekcije
@@ -1200,7 +1285,7 @@ function bezUdovica(koren) {
   for (const el of koren.querySelectorAll(UDOVICE)) {
     if (el.closest("pre, code, textarea, .linije, .h-scena, .heroj h1, .mini") || el.dataset.ud) continue;
     el.dataset.ud = "1";
-    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest("pre, code, button, input") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest("pre, code, button, input, select, option, textarea, output") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
     let posl = null, n;
     while ((n = w.nextNode())) if (n.nodeValue.trim()) posl = n;
     if (!posl) continue;

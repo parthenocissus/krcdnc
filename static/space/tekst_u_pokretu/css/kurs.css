@@ -793,3 +793,62 @@ h1, h2, h3, .kartica b { text-wrap: balance; }
 .staza { grid-template-columns: 200px minmax(0, 1fr); }
 .s-put { margin-left: 22px; }
 .s-put { margin-left: 9%; margin-right: 9%; }
+
+/* Pogodi: jasnija razlika */
+.pg-diff { display: flex; flex-direction: column; gap: 4px; margin: 12px 0 0 42px; font-size: 14px; }
+.pg-diff span { padding: 3px 10px; border-radius: 6px; width: fit-content; max-width: 100%; overflow-wrap: anywhere; }
+.pg-diff code { background: none; padding: 0; font-size: 13.5px; }
+.pg-diff .d-ne { background: var(--bad-bg); color: var(--bad); }
+.pg-diff .d-da { background: var(--ok-bg); color: var(--ok); }
+.pg-diff .d-ne code { text-decoration: line-through; text-decoration-thickness: 1px; }
+.pg-rez { margin-top: 14px; }
+.pg-gledaj { margin: 0 0 10px; padding: 10px 14px; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); border-radius: 0 8px 8px 0; }
+.pg-alati { margin-bottom: 10px; }
+.pg-dva .pregled .alati { display: none; }
+.pg-pre > b, .pg-posle > b { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 13px; }
+.pg-pre > b { background: var(--soft); }
+.pg-posle > b { background: var(--accent); color: #fff; }
+.pg-posle .pregled { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent); }
+@media (max-width: 640px) { .pg-diff { margin-left: 0; } }
+.pg-pre > b, .pg-posle > b { display: inline-block; width: fit-content; margin-bottom: 6px; }
+
+/* Ideje za probu: Pokaži kako */
+.predlozi li { display: block; }
+.predlozi li::before { display: none; }
+.pr-red { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.pr-red::before { content: "✶"; color: var(--accent); flex: none; }
+.pr-red > span { flex: 1 1 320px; }
+.pr-dug { min-height: 30px; padding: 0 10px; font-size: 13px; flex: none; }
+.pr-res { margin: 10px 0 6px 22px; padding: 14px 16px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; }
+.pr-res > p { margin: 0 0 10px; }
+.pr-kod { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 10px; }
+.pr-kod pre { margin: 0; padding: 10px 0; background: var(--code); overflow-x: auto; font-size: 13.5px; line-height: 1.55; }
+.pr-kod code > span { display: block; padding: 0 14px; white-space: pre; }
+.pr-kod .r-da { background: var(--ok-bg); }
+.pr-kod .r-ne { background: var(--bad-bg); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--bad) 60%, transparent); }
+.pr-kod .r-pre { color: var(--muted); }
+.pr-leg { font-size: 13px; display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 8px !important; }
+.pr-leg span { padding: 2px 8px; border-radius: 6px; }
+.pr-leg .d-ne { background: var(--bad-bg); color: var(--bad); }
+.pr-leg .d-da { background: var(--ok-bg); color: var(--ok); }
+.pr-res .dopuni-red { align-items: center; margin-top: 0; }
+.pr-res .dopuni-red small { color: var(--muted); }
+@media (max-width: 640px) { .pr-res { margin-left: 0; } }
+
+/* ---------- Za radoznale (sklopljen dodatni deo) ---------- */
+.detaljnije { margin: 22px 0 8px; border: 1px solid var(--line); border-radius: 12px; padding: 0 18px; background: #fbfaf7; }
+.detaljnije summary { cursor: pointer; padding: 14px 0; min-height: 44px; font-weight: 600; }
+.detaljnije summary span { color: var(--muted); font-weight: 400; font-size: 14.5px; }
+.detaljnije[open] { padding-bottom: 12px; }
+.detaljnije h4 { margin: 18px 0 8px; font-size: 1.02rem; }
+.kako-pop { margin: -4px 0 12px; padding: 10px 14px; background: #fbfaf7; border: 1px dashed var(--line); border-radius: 10px; font-size: 15px; color: var(--muted); }
+.kako-pop strong { color: var(--ink, #1a1a1a); }
+
+/* ---------- Podsetnik (npr. šta je span) ---------- */
+.podsetnik { margin: 0 0 24px; padding: 16px 20px; border: 1px solid #e7dccd; background: #fff8ef; border-radius: 12px; }
+.podsetnik > strong:first-child { display: block; margin-bottom: 6px; color: #b4520a; }
+.podsetnik p { margin: 0 0 8px; }
+.podsetnik p:last-child { margin-bottom: 0; }
+.podsetnik ul { margin: 6px 0 0; padding-left: 20px; }
+.podsetnik li { margin: 4px 0; }
+.podsetnik pre { margin: 10px 0; }

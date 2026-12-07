@@ -72,6 +72,16 @@ a:hover { letter-spacing: 0.08em; }</code></pre></div>
     <p><code>transition</code> pišemo na <strong>osnovno</strong> pravilo, ne na <code>:hover</code>. Tako se promena dešava polako i kad miš dođe i kad ode. U lekcijama ćeš videti oba, često na istom elementu.</p>
     <h3>Šta se lepo animira</h3>
     <p>Najglađe se animiraju <code>transform</code> (pomeranje, rotacija, skaliranje) i <code>opacity</code>, jer ne pomeraju ostatak stranice. Za tipografiju su zanimljivi i <code>color</code>, <code>letter-spacing</code>, <code>font-weight</code> (kod varijabilnih fontova) i <code>text-underline-offset</code>.</p>
+    <div class="podsetnik"><strong>Šta je &lt;span&gt;?</strong><p><code>&lt;span&gt;</code> je HTML oznaka koja sama po sebi <strong>ne radi ništa</strong>: ne menja izgled teksta, ne pravi novi red i nema posebno značenje. Služi samo da „obuhvati” deo teksta, jedno slovo, reč ili nekoliko reči, da bi CSS mogao baš taj deo da izabere i promeni.</p>
+    <pre><code>&lt;p&gt;Zdravo, &lt;span class="ime"&gt;Mina&lt;/span&gt;!&lt;/p&gt;
+
+.ime { color: #e9690a; }   /* narandžasto je samo ime */</code></pre>
+    <p>Za ovaj kurs su važne tri stvari:</p>
+    <ul>
+      <li><strong>span je inline.</strong> Stoji u redu sa ostalim tekstom, kao obična reč, i ne prelazi u novi red. <code>&lt;p&gt;</code>, <code>&lt;div&gt;</code> i <code>&lt;h1&gt;</code> su blok elementi: svaki počinje u novom redu.</li>
+      <li><strong>transform ne radi na inline elementima.</strong> Zato spanu koji treba da skače, pada ili se okreće dajemo <code>display: inline-block</code>. Tada ostaje u redu sa tekstom, ali postaje „kutija” koja može da se pomera.</li>
+      <li><strong>Svako slovo ili reč u svom spanu</strong> znači da svako može da dobije svoje kašnjenje i da se pomera posebno. Tako nastaju slova koja padaju jedno za drugim.</li>
+    </ul></div>
     <div class="zapamti"><strong>Zamka broj 1</strong><p><code>transform</code> <strong>ne radi</strong> na običnim inline elementima kao što je <code>&lt;span&gt;</code>. Zato im u skoro svakoj lekciji dajemo <code>display: inline-block</code>.</p></div>
   `,
   posebno: "graditelj",
@@ -105,13 +115,14 @@ a:hover { letter-spacing: 0.08em; }</code></pre></div>
     6: "<code>to</code> je isto što i <code>100%</code>: kraj animacije. <code>transform: none</code> vraća tekst na njegovo prirodno mesto."
   },
   predlozi: [
-    "Promeni <code>ease-out</code> u <code>linear</code> i uporedi ritam.",
-    "Obriši reč <code>alternate</code>. Šta se dešava na kraju svakog ciklusa?",
-    "Dodaj treći korak između: <code>50% { transform: translateX(20px); }</code>"
+    {"t": "Promeni <code>ease-out</code> u <code>linear</code> i uporedi ritam.", "izmena": [["ease-out", "linear"]], "objasni": "Ritam je treća reč u <code>animation</code>. Sa <code>linear</code> tekst ide istom brzinom do samog kraja, bez usporavanja."},
+    {"t": "Obriši reč <code>alternate</code>. Šta se dešava na kraju svakog ciklusa?", "izmena": [[" infinite alternate;", " infinite;"]], "objasni": "Bez <code>alternate</code> svaki ciklus ide samo napred, pa na kraju tekst skoči nazad na početak i krene ponovo."},
+    {"t": "Dodaj treći korak između: <code>50% { transform: translateX(20px); }</code>", "izmena": [["  }\n  to {", "  }\n  50% {\n    transform: translateX(20px);\n  }\n  to {"]], "objasni": "Novi kadar ide <strong>u isti <code>@keyframes</code></strong>, između <code>from</code> i <code>to</code>. Na pola vremena tekst je 20px desno od svog mesta, pa prvo pretera, a onda se vrati na mesto."}
   ],
   pogodi: [
     {
       promena: "Promeni ritam <code>ease-out</code> u <code>linear</code>.",
+      gledaj: "kraj pokreta: levo tekst pred kraj jako uspori, desno stigne istom brzinom i naglo okrene nazad.",
       izmena: [["ease-out", "linear"]],
       opcije: ["Tekst ide ravnomerno, bez usporavanja pred kraj.", "Tekst se kreće u skokovima.", "Ništa se ne promeni."],
       tacno: 0,
@@ -119,6 +130,7 @@ a:hover { letter-spacing: 0.08em; }</code></pre></div>
     },
     {
       promena: "Obriši reč <code>alternate</code>.",
+      gledaj: "trenutak kad tekst stigne desno: levo se polako vraća, desno u jednom kadru skoči na početak i krene ispočetka.",
       izmena: [[" infinite alternate;", " infinite;"]],
       opcije: ["Tekst se zaustavi posle prvog prolaza.", "Na kraju svakog ciklusa tekst skoči nazad na početak i krene ponovo.", "Tekst ide unazad."],
       tacno: 1,
@@ -126,6 +138,7 @@ a:hover { letter-spacing: 0.08em; }</code></pre></div>
     },
     {
       promena: "Obriši reč <code>infinite</code>.",
+      gledaj: "Pusti oba zajedno: levo se pokret ponavlja, desno se tekst pomeri jednom i stane.",
       izmena: [[" infinite alternate;", " alternate;"]],
       opcije: ["Animacija se pusti jednom i tekst ostane na svom mestu.", "Animacija se ponavlja zauvek, kao i pre.", "Tekst ostane nevidljiv."],
       tacno: 0,
@@ -218,7 +231,22 @@ a:hover { letter-spacing: 0.08em; }</code></pre></div>
       <li>Izaberi debljine koje ti trebaju. Za varijabilni font možeš da uzmeš ceo raspon.</li>
       <li>Kopiraj ponuđeni <code>&lt;link&gt;</code> i nalepi ga u <code>&lt;head&gt;</code> svake stranice, <strong>iznad</strong> linka ka <code>stil.css</code>.</li>
     </ol>
-    <h3>Kako se čita adresa fonta</h3>
+    <h3>font-family i rezervni fontovi</h3>
+    <p>Vrednost svojstva <code>font-family</code> je <strong>spisak</strong>, a ne jedan font: <code>font-family: "Inter", Arial, sans-serif;</code>. Pregledač ide redom: ako nema Inter, uzme Arial, a ako nema ni njega, uzme bilo koji font bez serifa. Poslednja reč je uvek opšta porodica: <code>serif</code>, <code>sans-serif</code> ili <code>monospace</code>. Imena sa razmakom pišemo pod navodnicima: <code>"Courier Prime"</code>.</p>
+    <h3>Varijabilni fontovi</h3>
+    <p>Klasičan font ima poseban fajl za svaku debljinu: Light, Regular, Bold, Black. <strong>Varijabilni font</strong> ima jedan fajl, a u njemu sve debljine od najtanje do najdeblje, i svaki broj između. Debljinu tada ne biramo sa spiska, nego je zadajemo brojem: <code>font-weight: 340;</code>.</p>
+    <p>Zbog toga varijabilni font može da se <strong>animira</strong>: pregledač prelazi sa 900 na 100 kroz sve međukorake, pa slovo glatko tanji i deblja. Kod klasičnog fonta debljina bi skočila. Na Google Fonts varijabilne fontove nađeš tako što u filterima uključiš <strong>Show only variable fonts</strong>.</p>
+    <div class="zapamti"><strong>Pažnja</strong><p>Da bi animacija debljine radila, u linku mora da stoji raspon, na primer <code>wght@100..900</code>. Ako učitaš samo <code>wght@700</code>, pregledač ima samo jednu debljinu i ne može da je menja.</p></div>
+    <h3>Jedinice: px, rem i em</h3>
+    <p>Veličine se zadaju brojem i jedinicom. Za početak su dovoljne tri:</p>
+    <table class="tabela"><thead><tr><th>Jedinica</th><th>Šta znači</th><th>Primer</th></tr></thead><tbody>
+      <tr><td><code>px</code></td><td>piksel, uvek ista veličina</td><td><code>margin: 16px</code></td></tr>
+      <tr><td><code>rem</code></td><td>koliko puta veće od običnog teksta (obično 16px)</td><td><code>font-size: 4rem</code></td></tr>
+      <tr><td><code>em</code></td><td>u odnosu na slova samog elementa</td><td><code>letter-spacing: 0.12em</code></td></tr>
+    </tbody></table>
+    <div class="zapamti"><strong>Zašto em?</strong><p>Pomeraji u animacijama teksta zadaju se u <code>em</code>. Tako veliko slovo skoči više, a malo manje, i pokret uvek izgleda isto u odnosu na slovo.</p></div>
+    <details class="detaljnije"><summary>Za radoznale: adresa fonta deo po deo, spisak svojstava i ostale jedinice <span>(nije obavezno)</span></summary>
+    <h4>Kako se čita adresa fonta</h4>
     <p>Jedan link može da učita više fontova. Adresa izgleda nečitko, ali se lako čita deo po deo:</p>
     <table class="tabela"><thead><tr><th>Deo adrese</th><th>Šta znači</th></tr></thead><tbody>
       <tr><td><code>family=Courier+Prime</code></td><td>font Courier Prime. Razmak u imenu se piše kao <code>+</code>.</td></tr>
@@ -228,13 +256,7 @@ a:hover { letter-spacing: 0.08em; }</code></pre></div>
       <tr><td><code>display=swap</code></td><td>dok se font ne preuzme, tekst se prikazuje rezervnim fontom, pa se zameni.</td></tr>
     </tbody></table>
     <div class="zapamti"><strong>Savet</strong><p>Svaka debljina je novi fajl za preuzimanje. Učitaj samo one koje zaista koristiš. U ovom kursu to su Epilogue (naslovi i pesme), Inter (običan tekst) i Courier Prime (pesma koja se kuca).</p></div>
-    <h3>font-family i rezervni fontovi</h3>
-    <p>Vrednost svojstva <code>font-family</code> je <strong>spisak</strong>, a ne jedan font: <code>font-family: "Inter", Arial, sans-serif;</code>. Pregledač ide redom: ako nema Inter, uzme Arial, a ako nema ni njega, uzme bilo koji font bez serifa. Poslednja reč je uvek opšta porodica: <code>serif</code>, <code>sans-serif</code> ili <code>monospace</code>. Imena sa razmakom pišemo pod navodnicima: <code>"Courier Prime"</code>.</p>
-    <h3>Varijabilni fontovi</h3>
-    <p>Klasičan font ima poseban fajl za svaku debljinu: Light, Regular, Bold, Black. <strong>Varijabilni font</strong> ima jedan fajl, a u njemu sve debljine od najtanje do najdeblje, i svaki broj između. Debljinu tada ne biramo sa spiska, nego je zadajemo brojem: <code>font-weight: 340;</code>.</p>
-    <p>Zbog toga varijabilni font može da se <strong>animira</strong>: pregledač prelazi sa 900 na 100 kroz sve međukorake, pa slovo glatko tanji i deblja. Kod klasičnog fonta debljina bi skočila. Na Google Fonts varijabilne fontove nađeš tako što u filterima uključiš <strong>Show only variable fonts</strong>.</p>
-    <div class="zapamti"><strong>Pažnja</strong><p>Da bi animacija debljine radila, u linku mora da stoji raspon, na primer <code>wght@100..900</code>. Ako učitaš samo <code>wght@700</code>, pregledač ima samo jednu debljinu i ne može da je menja.</p></div>
-    <h3>Desetak svojstava za skoro svu tipografiju</h3>
+    <h4>Desetak svojstava za skoro svu tipografiju</h4>
     <table class="tabela"><thead><tr><th>Svojstvo</th><th>Šta radi</th><th>Primer</th></tr></thead><tbody>
       <tr><td><code>font-family</code></td><td>koji font</td><td><code>"Epilogue", Arial, sans-serif</code></td></tr>
       <tr><td><code>font-size</code></td><td>veličina slova</td><td><code>1.3rem</code></td></tr>
@@ -248,19 +270,14 @@ a:hover { letter-spacing: 0.08em; }</code></pre></div>
       <tr><td><code>white-space</code></td><td>da li tekst sme da pređe u novi red</td><td><code>nowrap</code></td></tr>
       <tr><td><code>color</code></td><td>boja slova</td><td><code>#e9690a</code></td></tr>
     </tbody></table>
-    <h3>Jedinice</h3>
-    <p>Veličine i razmaci se zadaju brojem i jedinicom. Svaka jedinica meri u odnosu na nešto drugo:</p>
+    <h4>Ostale jedinice koje se javljaju u kursu</h4>
     <table class="tabela"><thead><tr><th>Jedinica</th><th>U odnosu na šta</th><th>Gde je u kursu</th></tr></thead><tbody>
-      <tr><td><code>px</code></td><td>piksel, fiksna veličina</td><td>razmaci u rasporedu: <code>gap: 24px</code></td></tr>
-      <tr><td><code>rem</code></td><td>veličina slova u korenu stranice (obično 16px)</td><td>veličine teksta: <code>font-size: 1.3rem</code></td></tr>
-      <tr><td><code>em</code></td><td>veličina slova samog elementa</td><td>razmak slova i skok: <code>translateY(-0.7em)</code></td></tr>
-      <tr><td><code>ch</code></td><td>širina znaka „0” u trenutnom fontu</td><td>širina reda koji se kuca: <code>width: 16ch</code></td></tr>
-      <tr><td><code>vw</code></td><td>1% širine prozora</td><td>naslov raste sa prozorom: <code>16vw</code></td></tr>
+      <tr><td><code>ch</code></td><td>širina jednog znaka</td><td>red koji se kuca: <code>width: 16ch</code></td></tr>
+      <tr><td><code>vw</code></td><td>1% širine prozora</td><td>naslov koji raste sa prozorom</td></tr>
       <tr><td><code>%</code></td><td>roditeljski element</td><td>pomeranje trake: <code>translateX(-50%)</code></td></tr>
     </tbody></table>
-    <div class="zapamti"><strong>Zašto em?</strong><p>Pomeraji u animacijama teksta zadaju se u <code>em</code>. Tako veliko slovo skoči više, a malo manje, i pokret uvek izgleda isto u odnosu na slovo, na računaru i na telefonu.</p></div>
-    <h3>clamp(): najmanje, poželjno, najviše</h3>
-    <p><code>font-size: clamp(2.5rem, 9vw, 4.5rem);</code> prima tri vrednosti. Srednja je poželjna (9% širine prozora), ali nikad manja od prve ni veća od treće. Naslov tako raste i smanjuje se sa prozorom, a na telefonu ne postaje sitan, niti na velikom ekranu ogroman.</p>
+    <p><code>clamp(5rem, 16vw, 7.5rem)</code> iz lekcije sa slovima koja padaju znači: veličina prati širinu prozora, ali ostaje između 5rem i 7.5rem. Za animaciju to nije važno, pa ne moraš da ga pamtiš.</p>
+    </details>
   `,
   posebno: "tipografija",
   primer: {
@@ -285,7 +302,7 @@ a:hover { letter-spacing: 0.08em; }</code></pre></div>
 
 .ime {
   ⟦8|font-family: "Epilogue", Arial, sans-serif;⟧
-  ⟦9|font-size: clamp(2.5rem, 9vw, 4.5rem);⟧
+  ⟦9|font-size: 4rem;⟧
   ⟦10|font-weight: 200;⟧
   letter-spacing: -0.03em;
   ⟦11|line-height: 1;⟧
@@ -319,7 +336,7 @@ a:hover { letter-spacing: 0.08em; }</code></pre></div>
     6: "Razmak između slova u <code>em</code>, pa raste zajedno sa veličinom slova. Pozitivan broj razmiče slova, negativan ih zbija.",
     7: "Sva slova postaju velika (verzal), a u HTML-u tekst ostaje kako je napisan. Verzal sa malo većim razmakom je klasičan stil za male oznake.",
     8: "Naslov dobija Epilogue. Ime sa velikim slovom i razmakom ide pod navodnike, kao i svako ime fonta koje nije opšta porodica.",
-    9: "Veličina prati širinu prozora (<code>9vw</code>), ali nikad nije manja od <code>2.5rem</code> ni veća od <code>4.5rem</code>.",
+    9: "Veličina naslova: <code>4rem</code> je četiri puta veće od običnog teksta.",
     10: "Tanka debljina, 200. Ovaj broj radi samo zato što je Epilogue učitan sa rasponom 100..900. Ovo je debljina naslova kad se ne pomera, na primer kad je u sistemu uključeno „manje pokreta”.",
     11: "Prored jednak veličini slova (1). Za velike naslove je manji prored lepši, za običan tekst je bolji 1.4 do 1.6.",
     12: "Zato se ovde nešto pomera: naslov polako tanji i deblja, između 100 i 900. To može samo varijabilni font. Ovo je ista <code>animation</code> kao u Osnovama; novo je samo to što se menja debljina, a to dozvoljava font.",
@@ -330,6 +347,8 @@ a:hover { letter-spacing: 0.08em; }</code></pre></div>
   pogodi: [
     {
       promena: "U <code>@keyframes debljina</code> promeni <code>900</code> u <code>400</code>.",
+      gledaj: "najdeblji trenutak: levo ime postane skroz debelo, desno nikad ne pređe srednju debljinu.",
+      brzina: 1,
       izmena: [["to   { font-weight: 900; }", "to   { font-weight: 400; }"]],
       opcije: ["Ime se menja samo između veoma tankog i srednjeg.", "Ime prestane da se menja.", "Ime skače između dve debljine."],
       tacno: 0,
@@ -337,6 +356,8 @@ a:hover { letter-spacing: 0.08em; }</code></pre></div>
     },
     {
       promena: "U <code>.ime</code> obriši <code>\"Epilogue\", </code> iz <code>font-family</code>.",
+      gledaj: "oblik slova u imenu: desno je Arial, širi i bez onih tankih, elegantnih linija.",
+      brzina: 1,
       izmena: [['font-family: "Epilogue", Arial, sans-serif;', "font-family: Arial, sans-serif;"]],
       opcije: ["Ime ostane isto, font je već učitan.", "Ime se prikaže u Arial-u.", "Ime nestane."],
       tacno: 1,
@@ -344,6 +365,8 @@ a:hover { letter-spacing: 0.08em; }</code></pre></div>
     },
     {
       promena: "U <code>.oznaka</code> promeni <code>letter-spacing: 0.12em</code> u <code>-0.04em</code>.",
+      gledaj: "narandžastu oznaku iznad imena: desno su slova zbijena.",
+      brzina: 1,
       izmena: [["letter-spacing: 0.12em;", "letter-spacing: -0.04em;"]],
       opcije: ["Slova se još više razmaknu.", "Slova se zbiju i skoro dodirnu.", "Negativan razmak ne radi."],
       tacno: 1,
@@ -351,9 +374,9 @@ a:hover { letter-spacing: 0.08em; }</code></pre></div>
     }
   ],
   predlozi: [
-    "Obriši red sa <code>animation</code>, pa menjaj <code>font-weight</code> naslova: <code>100</code>, <code>650</code>, <code>900</code>. Svaki broj daje drugačiju debljinu.",
-    "Obriši <code>text-transform: uppercase</code> i uporedi oznaku.",
-    "Suzi prozor pregledača i gledaj kako naslov raste i smanjuje se zbog <code>clamp()</code>."
+    {"t": "Obriši red sa <code>animation</code>, pa menjaj <code>font-weight</code> naslova: <code>100</code>, <code>650</code>, <code>900</code>. Svaki broj daje drugačiju debljinu.", "izmena": [["  animation: debljina 3s ease-in-out infinite alternate;\n", ""], ["font-weight: 200;", "font-weight: 650;"]], "objasni": "Kad nema animacije, važi običan <code>font-weight</code> iz <code>.ime</code>. Ovde je 650; probaj i 100 ili 900. Svaki broj daje drugu debljinu, jer je Epilogue varijabilni font."},
+    {"t": "Obriši <code>text-transform: uppercase</code> i uporedi oznaku.", "izmena": [["  text-transform: uppercase;\n", ""]], "objasni": "Oznaka se sada piše malim slovima, tačno onako kako je napisana u HTML-u."},
+    {"t": "Promeni veličinu naslova sa <code>4rem</code> na <code>2rem</code>.", "izmena": [["font-size: 4rem;", "font-size: 2rem;"]], "objasni": "Naslov je sada upola manji. Animacija debljine radi isto, jer ne zavisi od veličine slova."}
   ],
   vezbe: [
     {
@@ -398,7 +421,7 @@ a:hover { letter-spacing: 0.08em; }</code></pre></div>
       popravi: [['"Epilouge"', '"Epilogue"']],
       nagovestaj: "Ovaj red je u redu. Pročitaj ime fonta slovo po slovo.",
       zasto: "Ime fonta je pogrešno napisano (<code>Epilouge</code>). Pregledač ne nađe taj font i ne javlja grešku, nego tiho uzme sledeći sa spiska, Georgia. Zato je dobro da spisak uvek ima rezervne fontove: stranica se vidi i kad nešto pođe naopako.",
-      provera: t => /(^|,)\s*"?Epilogue"?\s*(,|$)/.test(t.cs(".ime").fontFamily) ? true : "Ime fonta i dalje nije Epilogue.",
+      provera: t => /(^|,)\s*"?Epilogue"?\s*(,|$)/.test(t.cs(".ime").fontFamily) ? true : "Ime fonta i dalje nije Epilogue. Uporedi slovo po slovo: E-p-i-l-o-g-u-e.",
       uspeh: "Tako je! Ime je ispravno i naslov je u Epilogue."
     },
     {
@@ -726,6 +749,7 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
   opis: "Svako slovo je poseban span, a CSS promenljiva određuje kašnjenje.",
   uvod: "Ime „Mina” se ne pojavi odjednom: slova padaju odozgo, jedno za drugim, i malo odskoče kad stignu. Pređi mišem preko slova da ih podebljaš.",
   objasnjenje: `
+    <div class="podsetnik"><strong>Podsetnik: span</strong><p>Svako slovo imena je u svom <code>&lt;span&gt;</code>, jer CSS ne može da izabere jedno slovo unutar reči, ali može ceo span. <code>style="--i: 0"</code> daje slovu redni broj za kašnjenje, <code>display: inline-block</code> mu dozvoljava da pada, a <code>aria-hidden="true"</code> krije pojedinačna slova od čitača ekrana, koji umesto njih pročita <code>aria-label</code> celog naslova.</p></div>
     <p>Trik je u tome da <strong>svako slovo bude poseban element</strong>. Tek tada svako može da ima svoju animaciju i, što je važnije, svoje kašnjenje.</p>
     <p>Umesto da pišemo četiri pravila sa četiri različita <code>animation-delay</code>, svakom slovu u HTML-u damo redni broj kroz <strong>CSS promenljivu</strong> <code>--i</code>, a u CSS-u kašnjenje izračunamo jednom formulom: <code>calc(var(--i) * 0.12s)</code>. Slovo 0 kreće odmah, slovo 1 posle 0.12s, slovo 2 posle 0.24s... Ovakvo stepenasto kretanje zove se <em>stagger</em>.</p>
     <p>Odskok na kraju daje <code>cubic-bezier(0.2, 0.8, 0.3, 1.3)</code>: kriva ritma čiji je drugi broj na kraju veći od 1, pa animacija na trenutak „pretera” i vrati se.</p>
@@ -774,7 +798,7 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
   napomene: {
     1: "Čitač ekrana pročita ovaj natpis, „Mina”, umesto četiri odvojena slova.",
     2: "Promenljiva <code>--i</code> zadata direktno na elementu. Imena CSS promenljivih uvek počinju sa dve crtice. Ovde je to redni broj slova: 0, 1, 2, 3.",
-    3: "<code>clamp(najmanje, poželjno, najviše)</code>: veličina prati širinu prozora (16vw), ali nikad nije manja od 5rem ni veća od 7.5rem.",
+    3: "Veličina slova se sama prilagođava ekranu: na telefonu je manja, na velikom ekranu veća. Za animaciju ovo nije važno, pa ne moraš da ga pamtiš.",
     4: "Najvažniji red u lekciji. <code>&lt;span&gt;</code> je inline element, a <code>transform</code> na inline elementima ne radi. <code>inline-block</code> ga pretvara u „kutiju” koja može da se pomera i okreće, a i dalje stoji u redu sa ostalim slovima.",
     5: "Ime <code>pada</code>, traje 0.9s, ritam je kriva sa odskokom, a <code>both</code> određuje <strong>stanje pre i posle</strong> animacije (<code>animation-fill-mode</code>): <strong>pre</strong> početka slovo već izgleda kao <code>from</code> (nevidljivo), a <strong>posle</strong> kraja ostaje kao <code>to</code>. Bez toga bi slova bljesnula pre nego što krenu da padaju.",
     6: "Kašnjenje se računa iz promenljive: 0 × 0.12s = 0s, 1 × 0.12s = 0.12s, 2 × 0.12s = 0.24s, 3 × 0.12s = 0.36s. Jedno pravilo za sva slova.",
@@ -784,6 +808,7 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
   pogodi: [
     {
       promena: "U <code>animation-delay</code> promeni <code>0.12s</code> u <code>0s</code>.",
+      gledaj: "redosled: levo slova kreću jedno za drugim, desno sva u istom trenutku.",
       izmena: [["calc(var(--i) * 0.12s)", "calc(var(--i) * 0s)"]],
       opcije: ["Slova padaju jedno po jedno, sporije.", "Sva slova padnu zajedno, kao jedna reč.", "Slova ne padnu uopšte."],
       tacno: 1,
@@ -792,6 +817,7 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
     },
     {
       promena: "U <code>from</code> promeni <code>rotate(-10deg)</code> u <code>rotate(-90deg)</code>.",
+      gledaj: "nagib slova dok padaju: desno su na početku položena na bok.",
       izmena: [["rotate(-10deg)", "rotate(-90deg)"]],
       opcije: ["Slova se prevrću dok padaju.", "Slova padaju koso i ostanu nakrivljena.", "Slova se okreću u krug bez kraja."],
       tacno: 0,
@@ -800,6 +826,7 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
     },
     {
       promena: "U <code>from</code> promeni <code>translateY(-0.7em)</code> u <code>translateY(0.7em)</code>.",
+      gledaj: "odakle slova dolaze: levo odozgo, desno odozdo.",
       izmena: [["translateY(-0.7em)", "translateY(0.7em)"]],
       opcije: ["Slova padaju sa još veće visine.", "Slova izranjaju odozdo.", "Ništa, smer ne zavisi od znaka."],
       tacno: 1,
@@ -808,9 +835,9 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
     }
   ],
   predlozi: [
-    "Promeni <code>0.12s</code> u <code>0.4s</code>: slova padaju sporije, jedno po jedno.",
-    "Promeni <code>1.3</code> u <code>1</code> u cubic-bezier krivoj. Gde je nestao odskok?",
-    "Napiši svoje ime: za svako slovo novi <code>span</code> sa sledećim brojem <code>--i</code>."
+    {"t": "Promeni <code>0.12s</code> u <code>0.4s</code>: slova padaju sporije, jedno po jedno.", "izmena": [["calc(var(--i) * 0.12s)", "calc(var(--i) * 0.4s)"]], "objasni": "Broj u <code>calc()</code> je razmak između dva slova. Sa 0.4s slovo „a” kreće tek posle 1.2s."},
+    {"t": "Promeni <code>1.3</code> u <code>1</code> u cubic-bezier krivoj. Gde je nestao odskok?", "izmena": [["cubic-bezier(0.2, 0.8, 0.3, 1.3)", "cubic-bezier(0.2, 0.8, 0.3, 1)"]], "objasni": "Odskok postoji samo kad je poslednji broj krive veći od 1. Sa tačno 1 slovo mirno stane."},
+    {"t": "Napiši svoje ime: za svako slovo novi <code>span</code> sa sledećim brojem <code>--i</code>.", "izmenaHtml": [["aria-label=\"Mina\"", "aria-label=\"Marko\""], ["<span style=\"--i: 0\" aria-hidden=\"true\">M</span><span style=\"--i: 1\" aria-hidden=\"true\">i</span><span style=\"--i: 2\" aria-hidden=\"true\">n</span><span style=\"--i: 3\" aria-hidden=\"true\">a</span>", "<span style=\"--i: 0\" aria-hidden=\"true\">M</span><span style=\"--i: 1\" aria-hidden=\"true\">a</span><span style=\"--i: 2\" aria-hidden=\"true\">r</span><span style=\"--i: 3\" aria-hidden=\"true\">k</span><span style=\"--i: 4\" aria-hidden=\"true\">o</span>"]], "objasni": "Primer sa imenom Marko. Svako slovo dobija svoj <code>span</code> i sledeći broj: 0, 1, 2, 3, 4. Promeni i <code>aria-label</code>. Ovo je izmena u HTML-u, pa se posle ubacivanja otvara kartica HTML."}
   ],
   vezbe: [
     {
@@ -924,7 +951,7 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
       linija: 10,
       popravi: [["transition: color 0.4s;", "transition: font-weight 0.4s, color 0.4s;"]],
       nagovestaj: "Ovaj red nije problem. Koje svojstvo kaže pregledaču šta da menja polako?",
-      zasto: "<code>transition</code> menja polako samo svojstva koja su u njemu navedena. Ovde je navedena samo boja (<code>color</code>), pa se debljina menja odjednom. Dodaj i <code>font-weight</code>: <code>transition: font-weight 0.4s, color 0.4s;</code>",
+      zasto: "<code>transition</code> menja polako samo svojstva koja su u njemu navedena. Ovde je navedena samo boja (<code>color</code>), pa se debljina menja odjednom. Zato u isti red treba dodati i <code>font-weight</code>, a dva svojstva se odvajaju zarezom. Ispravan red glasi: <code>transition: font-weight 0.4s, color 0.4s;</code>",
       provera: t => { const s = t.cs(".mina span"); const sv = s.transitionProperty.split(",").map(x => x.trim()); const tr = s.transitionDuration.split(",").map(t.sek); const i = sv.findIndex(x => x === "font-weight" || x === "all"); return i >= 0 && (tr[i] ?? tr[0]) > 0 ? true : "Debljina i dalje nije u tranziciji, pa se menja naglo."; },
       uspeh: "Tačno! Sada se i debljina menja glatko."
     },
@@ -985,6 +1012,7 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
   opis: "Procenti u @keyframes: udarac na početku ciklusa, pa mirovanje.",
   uvod: "U pesmi „Cink” reči kratko poskoče i bljesnu narandžasto, jedna za drugom, kao kašičica koja zazvoni o šolju. Ovde učimo kako procentima u @keyframes rasporediti vreme.",
   objasnjenje: `
+    <div class="podsetnik"><strong>Podsetnik: span</strong><p>Ovde je svaka <strong>reč</strong> „cink” u svom <code>&lt;span&gt;</code>, pa svaka može da zazvoni u svoje vreme (<code>--i</code> je redni broj reči). Pravilo <code>.cink span</code> bira samo te spanove, a ne ceo pasus. Bez <code>display: inline-block</code> reči ne bi mogle da skaču.</p></div>
     <p>Do sada smo imali samo <code>from</code> i <code>to</code>. Ali <code>@keyframes</code> prima bilo koje procente, i oni su <strong>tačke na vremenskoj liniji</strong> jednog ciklusa. Ciklus traje 2.4s, pa je 6% isto što i 0.144s, a 22% je 0.528s.</p>
     <p>Ceo udarac (skok, odskok, smirivanje) staje u prvih 22% ciklusa. Od 22% do 100% ništa se ne menja: to je <strong>tišina</strong> do sledećeg udarca. Tako dobijamo ritam bez JavaScript-a i bez dodatnog kašnjenja.</p>
     <div class="zapamti"><strong>Zapamti</strong><p>Kad više procenata ima iste vrednosti, piši ih zajedno, odvojene zarezom: <code>22%, 100% { ... }</code>.</p></div>
@@ -1071,6 +1099,8 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
   pogodi: [
     {
       promena: "U <code>animation-delay</code> promeni <code>0.3s</code> u <code>0s</code>.",
+      gledaj: "ritam: levo četiri udarca jedan za drugim, desno jedan zajednički udarac.",
+      brzina: 1,
       izmena: [["calc(var(--i) * 0.3s)", "calc(var(--i) * 0s)"]],
       opcije: ["Sve četiri reči udare zajedno, kao jedan zvuk.", "Reči udaraju sporije.", "Reči prestanu da skaču."],
       tacno: 0,
@@ -1079,6 +1109,8 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
     },
     {
       promena: "Promeni trajanje <code>2.4s</code> u <code>1.2s</code>.",
+      gledaj: "pauzu između dva niza udaraca: desno je upola kraća.",
+      brzina: 1,
       izmena: [["cink 2.4s", "cink 1.2s"]],
       opcije: ["Udarci postanu duži, a tišina ista.", "Sve se dešava dvaput brže, i tišina je upola kraća.", "Reči udare samo jednom."],
       tacno: 1,
@@ -1087,6 +1119,8 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
     },
     {
       promena: "Obriši <code>color: #e9690a;</code> iz kadra <code>6%</code>.",
+      gledaj: "boju u trenutku skoka: levo bljesne narandžasto, desno ostaje siva.",
+      brzina: 1,
       izmena: [["rotate(-5deg);\n    color: #e9690a;", "rotate(-5deg);"]],
       opcije: ["Reči i dalje skaču, ali više ne bljesnu narandžasto.", "Reči prestanu i da skaču.", "Reči postanu narandžaste zauvek."],
       tacno: 0,
@@ -1095,9 +1129,9 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
     }
   ],
   predlozi: [
-    "Promeni <code>22%, 100%</code> u <code>60%, 100%</code>: udarac se razvuče, tišina skrati.",
-    "Promeni korak kašnjenja <code>0.3s</code> u <code>0.6s</code> (pazi da 4 × 0.6s ne pređe ciklus).",
-    "Dodaj u <code>6%</code> i <code>scale(1.2)</code> u transform."
+    {"t": "Promeni <code>22%, 100%</code> u <code>60%, 100%</code>: udarac se razvuče, tišina skrati.", "izmena": [["  22%, 100% {", "  60%, 100% {"]], "objasni": "Kadar koji završava udarac se pomera sa 22% na 60%. Udarac sada traje duže, a tišina do sledećeg je kraća."},
+    {"t": "Promeni korak kašnjenja <code>0.3s</code> u <code>0.6s</code> (pazi da 4 × 0.6s ne pređe ciklus).", "izmena": [["calc(var(--i) * 0.3s)", "calc(var(--i) * 0.6s)"]], "objasni": "Poslednja reč kreće posle 3 × 0.6 = 1.8s, što još staje u ciklus od 2.4s. Sa 0.8s bi kretala tek posle 2.4s, u sledećem ciklusu."},
+    {"t": "Dodaj u <code>6%</code> i <code>scale(1.2)</code> u transform.", "izmena": [["    transform: translateY(-0.18em) rotate(-5deg);\n    color: #e9690a;", "    transform: translateY(-0.18em) rotate(-5deg) scale(1.2);\n    color: #e9690a;"]], "objasni": "Više funkcija u jednom <code>transform</code> piše se jedna za drugom, sa razmakom i bez zareza. Reč u skoku sada i poraste."}
   ],
   vezbe: [
     {
@@ -1266,6 +1300,8 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
   pogodi: [
     {
       promena: "U <code>.izdah</code> promeni <code>animation-delay: -2s</code> u <code>0s</code>.",
+      gledaj: "dva reda zajedno: levo je jedan debeo kad je drugi tanak, desno su uvek isti.",
+      brzina: 1,
       izmena: [["animation-delay: -2s;", "animation-delay: 0s;"]],
       opcije: ["Oba reda dišu zajedno, u istom ritmu.", "Drugi red kreće dve sekunde kasnije.", "Drugi red prestane da diše."],
       tacno: 0,
@@ -1274,6 +1310,8 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
     },
     {
       promena: "Promeni trajanje <code>4s</code> u <code>1.5s</code>.",
+      gledaj: "brzinu disanja: desno je skoro tri puta brže.",
+      brzina: 1,
       izmena: [["dah 4s", "dah 1.5s"]],
       opcije: ["Disanje postane sporije i mirnije.", "Disanje postane brzo, zadihano.", "Animacija se pusti samo jednom."],
       tacno: 1,
@@ -1282,6 +1320,8 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
     },
     {
       promena: "Promeni ritam <code>ease-in-out</code> u <code>linear</code>.",
+      gledaj: "trenutak kad su slova najrazmaknutija: levo uspore i mirno okrenu, desno naglo promene smer.",
+      brzina: 1,
       izmena: [["ease-in-out", "linear"]],
       opcije: ["Pokret postane mehanički, bez usporavanja na krajevima.", "Slova se menjaju u skokovima.", "Ništa se ne vidi drugačije."],
       tacno: 0,
@@ -1290,9 +1330,9 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
     }
   ],
   predlozi: [
-    "Promeni <code>-2s</code> u <code>0s</code>: redovi sada dišu zajedno.",
-    "Ubrzaj disanje na <code>2s</code>. Šta onda treba da bude kašnjenje drugog reda?",
-    "Umesto letter-spacing animiraj <code>font-size</code> između 2rem i 2.6rem."
+    {"t": "Promeni <code>-2s</code> u <code>0s</code>: redovi sada dišu zajedno.", "izmena": [["animation-delay: -2s;", "animation-delay: 0s;"]], "objasni": "Drugi red više ne kreće od sredine ciklusa, pa oba reda dišu zajedno."},
+    {"t": "Ubrzaj disanje na <code>2s</code>. Šta onda treba da bude kašnjenje drugog reda?", "izmena": [["dah 4s", "dah 2s"], ["animation-delay: -2s;", "animation-delay: -1s;"]], "objasni": "Ciklus je sada 2s. Da bi drugi red i dalje radio suprotno, kašnjenje mora da bude pola ciklusa: <code>-1s</code>."},
+    {"t": "Umesto letter-spacing animiraj <code>font-size</code> između 2rem i 2.6rem.", "izmena": [["    letter-spacing: -0.03em;\n    font-weight: 900;", "    font-size: 2rem;\n    font-weight: 900;"], ["    letter-spacing: 0.22em;\n    font-weight: 100;", "    font-size: 2.6rem;\n    font-weight: 100;"]], "objasni": "U oba kadra <code>letter-spacing</code> menjamo sa <code>font-size</code>. Slova sada rastu i smanjuju se umesto da se razmiču."}
   ],
   vezbe: [
     {
@@ -1369,6 +1409,7 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
   opis: "Tekst napisan dvaput klizi bez kraja i bez vidljivog spoja.",
   uvod: "Traka „pišem ✶ brišem ✶ pišem ponovo” klizi preko stranice i nikad se ne završi. Tajna: tekst je napisan dva puta, a pomeramo ga za tačno polovinu.",
   objasnjenje: `
+    <div class="podsetnik"><strong>Podsetnik: span</strong><p>Svaka fraza u traci je u svom <code>&lt;span&gt;</code>, a zvezdice su spanovi sa klasom <code>zvezda</code>. Spanovi ovde ne skaču, nego služe da CSS može da im da font, razmak i boju, i da zabrani prelamanje fraze u dva reda. Druga polovina teksta je ponovljena sa <code>aria-hidden="true"</code>, da je čitač ekrana ne pročita dvaput.</p></div>
     <p>Traka ima dva sloja: spoljni <code>.traka</code> je „prozor” koji krije sve što viri (<code>overflow: hidden</code>), a unutrašnji <code>.traka-sadrzaj</code> je dugačak red teksta koji se pomera ulevo.</p>
     <p>Sadržaj je napisan <strong>dvaput, jedan za drugim</strong>. Kad se red pomeri za tačno pola svoje širine (<code>translateX(-50%)</code>), na ekranu je druga polovina, a ona izgleda isto kao prva. U tom trenutku animacija skoči na početak, ali to oko ne vidi, jer je slika ista.</p>
     <div class="zapamti"><strong>Zapamti</strong><p>Procenat u <code>translateX</code> se računa od širine <strong>samog elementa</strong>, ne roditelja. Zato je važno <code>width: max-content</code>: red je širok koliko sav tekst u njemu.</p></div>
@@ -1445,6 +1486,8 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
   pogodi: [
     {
       promena: "U <code>.traka</code> obriši <code>overflow: hidden;</code>.",
+      gledaj: "ivice trake: desno tekst izlazi van nje (pomeri pregled u stranu).",
+      brzina: 1,
       izmena: [["  overflow: hidden;\n", ""]],
       opcije: ["Ništa se ne promeni.", "Tekst izlazi iz trake preko cele stranice i vidi se kako trik radi.", "Traka prestane da se kreće."],
       tacno: 1,
@@ -1453,6 +1496,8 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
     },
     {
       promena: "U <code>@keyframes</code> promeni <code>translateX(-50%)</code> u <code>translateX(-100%)</code>.",
+      gledaj: "desni kraj trake pred kraj kruga: desno nastane praznina, pa tekst skoči. Brzina je 4×, da ne čekaš.",
+      brzina: 4,
       izmena: [["translateX(-50%)", "translateX(-100%)"]],
       opcije: ["Traka ide dvaput brže, i dalje bez skoka.", "Pred kraj kruga traka ostane prazna, pa tekst skoči nazad.", "Traka krene na drugu stranu."],
       tacno: 1,
@@ -1461,10 +1506,10 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
     }
   ],
   predlozi: [
-    "Promeni <code>24s</code> u <code>8s</code>.",
-    "Promeni smer: neka <code>from</code> bude <code>-50%</code>, a <code>to</code> bude <code>0</code>.",
-    "Obriši drugu polovinu teksta (sve sa aria-hidden) i gledaj kraj ciklusa.",
-    "Obriši poslednja tri spana iz obe polovine: na širokom ekranu pred kraj ciklusa desno ostane prazno. Zašto?"
+    {"t": "Promeni <code>24s</code> u <code>8s</code>.", "izmena": [["traka 24s", "traka 8s"]], "objasni": "Trajanje je vreme za pola trake. Sa 8s klizi tri puta brže."},
+    {"t": "Promeni smer: neka <code>from</code> bude <code>-50%</code>, a <code>to</code> bude <code>0</code>.", "izmena": [["    transform: translateX(0);\n  }\n  to {\n    transform: translateX(-50%);", "    transform: translateX(-50%);\n  }\n  to {\n    transform: translateX(0);"]], "objasni": "Vrednosti u <code>from</code> i <code>to</code> zamene mesta, pa traka klizi udesno. (Isto radi i <code>animation-direction: reverse</code>.)"},
+    {"t": "Obriši drugu polovinu teksta (sve sa aria-hidden) i gledaj kraj ciklusa.", "izmenaHtml": [["<div class=\"traka\">\n  <div class=\"traka-sadrzaj\">\n    <span>pišem</span><span class=\"zvezda\">✶</span>\n    <span>brišem</span><span class=\"zvezda\">✶</span>\n    <span>pišem ponovo</span><span class=\"zvezda\">✶</span>\n    <span>čuvam kao pesma_final_FINAL2.html</span><span class=\"zvezda\">✶</span>\n    <span>zatvaram zagrade</span><span class=\"zvezda\">✶</span>\n    <span>brišem suvišne razmake</span><span class=\"zvezda\">✶</span>\n    <span>čekam da vidim gde će da pukne</span><span class=\"zvezda\">✶</span>\n\n    <span aria-hidden=\"true\">pišem</span><span class=\"zvezda\" aria-hidden=\"true\">✶</span>\n    <span aria-hidden=\"true\">brišem</span><span class=\"zvezda\" aria-hidden=\"true\">✶</span>\n    <span aria-hidden=\"true\">pišem ponovo</span><span class=\"zvezda\" aria-hidden=\"true\">✶</span>\n    <span aria-hidden=\"true\">čuvam kao pesma_final_FINAL2.html</span><span class=\"zvezda\" aria-hidden=\"true\">✶</span>\n    <span aria-hidden=\"true\">zatvaram zagrade</span><span class=\"zvezda\" aria-hidden=\"true\">✶</span>\n    <span aria-hidden=\"true\">brišem suvišne razmake</span><span class=\"zvezda\" aria-hidden=\"true\">✶</span>\n    <span aria-hidden=\"true\">čekam da vidim gde će da pukne</span><span class=\"zvezda\" aria-hidden=\"true\">✶</span>\n  </div>\n</div>", "<div class=\"traka\">\n  <div class=\"traka-sadrzaj\">\n    <span>pišem</span><span class=\"zvezda\">✶</span>\n    <span>brišem</span><span class=\"zvezda\">✶</span>\n    <span>pišem ponovo</span><span class=\"zvezda\">✶</span>\n    <span>čuvam kao pesma_final_FINAL2.html</span><span class=\"zvezda\">✶</span>\n    <span>zatvaram zagrade</span><span class=\"zvezda\">✶</span>\n    <span>brišem suvišne razmake</span><span class=\"zvezda\">✶</span>\n    <span>čekam da vidim gde će da pukne</span><span class=\"zvezda\">✶</span>\n  </div>\n</div>"]], "objasni": "Briše se cela druga polovina, svi redovi sa <code>aria-hidden</code>. Sačekaj kraj ciklusa: traka ostane prazna, pa tekst skoči. Kopija je ono što krije spoj."},
+    {"t": "Obriši poslednja tri spana iz obe polovine: na širokom ekranu pred kraj ciklusa desno ostane prazno. Zašto?", "izmenaHtml": [["<div class=\"traka\">\n  <div class=\"traka-sadrzaj\">\n    <span>pišem</span><span class=\"zvezda\">✶</span>\n    <span>brišem</span><span class=\"zvezda\">✶</span>\n    <span>pišem ponovo</span><span class=\"zvezda\">✶</span>\n    <span>čuvam kao pesma_final_FINAL2.html</span><span class=\"zvezda\">✶</span>\n    <span>zatvaram zagrade</span><span class=\"zvezda\">✶</span>\n    <span>brišem suvišne razmake</span><span class=\"zvezda\">✶</span>\n    <span>čekam da vidim gde će da pukne</span><span class=\"zvezda\">✶</span>\n\n    <span aria-hidden=\"true\">pišem</span><span class=\"zvezda\" aria-hidden=\"true\">✶</span>\n    <span aria-hidden=\"true\">brišem</span><span class=\"zvezda\" aria-hidden=\"true\">✶</span>\n    <span aria-hidden=\"true\">pišem ponovo</span><span class=\"zvezda\" aria-hidden=\"true\">✶</span>\n    <span aria-hidden=\"true\">čuvam kao pesma_final_FINAL2.html</span><span class=\"zvezda\" aria-hidden=\"true\">✶</span>\n    <span aria-hidden=\"true\">zatvaram zagrade</span><span class=\"zvezda\" aria-hidden=\"true\">✶</span>\n    <span aria-hidden=\"true\">brišem suvišne razmake</span><span class=\"zvezda\" aria-hidden=\"true\">✶</span>\n    <span aria-hidden=\"true\">čekam da vidim gde će da pukne</span><span class=\"zvezda\" aria-hidden=\"true\">✶</span>\n  </div>\n</div>", "<div class=\"traka\">\n  <div class=\"traka-sadrzaj\">\n    <span>pišem</span><span class=\"zvezda\">✶</span>\n    <span>brišem</span><span class=\"zvezda\">✶</span>\n    <span>pišem ponovo</span><span class=\"zvezda\">✶</span>\n    <span>čuvam kao pesma_final_FINAL2.html</span><span class=\"zvezda\">✶</span>\n\n    <span aria-hidden=\"true\">pišem</span><span class=\"zvezda\" aria-hidden=\"true\">✶</span>\n    <span aria-hidden=\"true\">brišem</span><span class=\"zvezda\" aria-hidden=\"true\">✶</span>\n    <span aria-hidden=\"true\">pišem ponovo</span><span class=\"zvezda\" aria-hidden=\"true\">✶</span>\n    <span aria-hidden=\"true\">čuvam kao pesma_final_FINAL2.html</span><span class=\"zvezda\" aria-hidden=\"true\">✶</span>\n  </div>\n</div>"]], "objasni": "Iz obe polovine se brišu ista tri spana. Polovina je sada kraća od širokog pregleda, pa pred kraj ciklusa desno ostane prazno. Zato pola trake mora da bude šire od ekrana."}
   ],
   vezbe: [
     {
@@ -1577,6 +1622,7 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
   opis: "text-underline-offset, i razlika između animacije i tranzicije.",
   uvod: "Linkovi u odeljku „Javi se” imaju narandžastu podvlaku koja se penje kroz slova i vraća se. Pređi mišem preko linka da se slova razmaknu.",
   objasnjenje: `
+    <div class="podsetnik"><strong>Podsetnik: span</strong><p>U svakom redu kontakta reč „Pošta” ili „Instagram” je u <code>&lt;span&gt;</code>, da bi CSS mogao da joj da manja, siva slova, drugačija od linka pored nje. Animira se link (<code>&lt;a&gt;</code>), a span je samo oznaka ispred njega.</p></div>
     <p>Podvlaka (<code>text-decoration</code>) ima nekoliko svojstava koja možemo da podesimo: debljinu, boju, i <strong>udaljenost od teksta</strong>, <code>text-underline-offset</code>. Kad je udaljenost negativna, linija ide gore, kroz sama slova. Animacijom te vrednosti linija putuje.</p>
     <p>Na istom elementu imamo i animaciju i tranziciju:</p>
     <ul>
@@ -1649,6 +1695,8 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
   pogodi: [
     {
       promena: "U kadru <code>40%</code> promeni <code>-0.35em</code> u <code>-1em</code>.",
+      gledaj: "najvišu tačku linije: levo prolazi kroz slova, desno ide iznad njih.",
+      brzina: 1,
       izmena: [["text-underline-offset: -0.35em;", "text-underline-offset: -1em;"]],
       opcije: ["Linija se penje iznad slova.", "Linija ostaje ispod slova.", "Linija nestaje."],
       tacno: 0,
@@ -1657,6 +1705,8 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
     },
     {
       promena: "Obriši <code>text-decoration-skip-ink: none;</code>.",
+      gledaj: "liniju dok prolazi kroz slova g, j, p i @: desno se prekida oko njih. Najbolje se vidi na 0.25×.",
+      brzina: 0.25,
       izmena: [["  text-decoration-skip-ink: none;\n", ""]],
       opcije: ["Linija postane deblja.", "Kad prolazi kroz slova, linija se kida oko njih.", "Ništa se ne promeni."],
       tacno: 1,
@@ -1665,6 +1715,8 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
     },
     {
       promena: "U drugom redu promeni <code>animation-delay: 0.6s</code> u <code>0s</code>.",
+      gledaj: "dve linije: levo se kreću jedna za drugom, desno zajedno.",
+      brzina: 1,
       izmena: [["animation-delay: 0.6s;", "animation-delay: 0s;"]],
       opcije: ["Obe linije se kreću istovremeno.", "Drugi red prestane da se kreće.", "Drugi red kreće 6 sekundi kasnije."],
       tacno: 0,
@@ -1673,9 +1725,9 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
     }
   ],
   predlozi: [
-    "Probaj <code>-0.6em</code> u koraku 40%: linija ide skroz gore.",
-    "Promeni <code>text-decoration-thickness</code> u <code>0.5em</code>: podvlaka postaje traka.",
-    "Dodaj treći <code>li</code> i daj mu <code>animation-delay: 1.2s</code>."
+    {"t": "Probaj <code>-0.6em</code> u koraku 40%: linija ide skroz gore.", "izmena": [["text-underline-offset: -0.35em;", "text-underline-offset: -0.6em;"]], "objasni": "Što je broj negativniji, linija je viša. Na −0.6em prolazi kroz gornji deo slova."},
+    {"t": "Promeni <code>text-decoration-thickness</code> u <code>0.5em</code>: podvlaka postaje traka.", "izmena": [["text-decoration-thickness: 2px;", "text-decoration-thickness: 0.5em;"]], "objasni": "Debljina u <code>em</code> raste sa slovima. Na 0.5em podvlaka je široka traka koja prolazi kroz reč."},
+    {"t": "Dodaj treći <code>li</code> i daj mu <code>animation-delay: 1.2s</code>.", "izmenaHtml": [["  <li><span>Instagram</span> <a href=\"#\">@mina.u.pokretu</a></li>", "  <li><span>Instagram</span> <a href=\"#\">@mina.u.pokretu</a></li>\n  <li><span>Sajt</span> <a href=\"#\">mina.rs</a></li>"]], "izmena": [[".kontakt-lista a:hover {", ".kontakt-lista li:nth-child(3) a {\n  animation-delay: 1.2s;\n}\n\n.kontakt-lista a:hover {"]], "objasni": "Dve izmene: novi <code>li</code> u HTML-u i novo pravilo u CSS-u. <code>:nth-child(3)</code> bira treći red liste, a 1.2s je dvaput više od drugog reda, pa pokret putuje niz listu."}
   ],
   vezbe: [
     {
@@ -1829,6 +1881,8 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
   pogodi: [
     {
       promena: "Promeni <code>steps(16)</code> u <code>linear</code>.",
+      gledaj: "desnu ivicu reda dok se otkriva: levo se pojavljuje ceo znak, desno se slova seku na pola.",
+      brzina: 1,
       izmena: [["steps(16)", "linear"]],
       opcije: ["Red se otkriva glatko, kao zavesa, i slova se seku na pola.", "Kucanje postane brže.", "Ništa se ne promeni."],
       tacno: 0,
@@ -1837,6 +1891,8 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
     },
     {
       promena: "Promeni <code>16ch</code> u <code>8ch</code>, na oba mesta.",
+      gledaj: "gde kucanje stane: desno na pola reda.",
+      brzina: 1,
       izmena: [["16ch", "8ch"]],
       opcije: ["Slova postanu upola manja.", "Kucanje stane na pola reda.", "Kucanje traje upola kraće, ali otkuca ceo red."],
       tacno: 1,
@@ -1845,6 +1901,8 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
     },
     {
       promena: "Obriši <code>box-sizing: content-box;</code>.",
+      gledaj: "poslednji znak, tačku, kad je red ceo: desno je kursor prekriva.",
+      brzina: 1,
       izmena: [["  box-sizing: content-box;\n", ""]],
       opcije: ["Kursor nestane.", "Poslednji znak se ne vidi, jer kursor zauzme njegovo mesto.", "Ništa se ne promeni."],
       tacno: 1,
@@ -1853,9 +1911,9 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
     }
   ],
   predlozi: [
-    "Promeni <code>steps(16)</code> u <code>steps(4)</code>. Šta se dešava sa slovima?",
-    "Obriši <code>alternate</code>: tekst se kuca, pa nestane odjednom.",
-    "Napiši svoj red teksta, prebroj znakove i promeni oba <code>16</code>."
+    {"t": "Promeni <code>steps(16)</code> u <code>steps(4)</code>. Šta se dešava sa slovima?", "izmena": [["steps(16)", "steps(4)"]], "objasni": "Sa 4 koraka svaki skok otkrije 4 znaka odjednom, pa to više ne liči na kucanje slovo po slovo."},
+    {"t": "Obriši <code>alternate</code>: tekst se kuca, pa nestane odjednom.", "izmena": [["infinite alternate,", "infinite,"]], "objasni": "Bez <code>alternate</code> animacija ide samo napred: posle kucanja red nestane u jednom kadru i kreće ispočetka."},
+    {"t": "Napiši svoj red teksta, prebroj znakove i promeni oba <code>16</code>.", "izmenaHtml": [["gde će da pukne.", "red po red."]], "izmena": [["16ch", "11ch"], ["steps(16)", "steps(11)"]], "objasni": "„red po red.” ima 11 znakova: slova, dva razmaka i tačka. Menjaju se tri mesta: <code>width</code>, <code>steps()</code> i širina u <code>@keyframes</code>."}
   ],
   vezbe: [
     {
@@ -1967,6 +2025,7 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
   opis: "SVG ispisuje tekst po krugu, CSS ga okreće.",
   uvod: "Poslednja i najteža lekcija: ovde se CSS animaciji pridružuje SVG. Oko portreta kruži natpis „pesnikinja ✶ digitalna umetnica ✶ programerka”. Ovde se dva jezika dele posao: SVG crta tekst po krugu, a CSS ceo krug okreće.",
   objasnjenje: `
+    <div class="podsetnik"><strong>Podsetnik: span</strong><p>Zvezdica u sredini kruga je jedan <code>&lt;span class="centar"&gt;</code>. Ona se ne okreće, nego je CSS samo postavi tačno u centar. Tekst u krugu nije u spanovima, nego u SVG oznaci <code>&lt;textPath&gt;</code>, jer običan HTML tekst ne može da prati krivu liniju.</p></div>
     <p>Sam CSS ne ume da postavi tekst po krivoj liniji, ali SVG ume. U SVG-u nacrtamo nevidljivu putanju (<code>&lt;path&gt;</code>) u obliku kruga i kažemo tekstu da ide po njoj (<code>&lt;textPath&gt;</code>).</p>
     <p>Onda CSS-om okrećemo <strong>ceo SVG</strong>, kao ploču na gramofonu. Koristimo ritam <code>linear</code>: brzina je ista sve vreme, pa se spoj između dva kruga ne primećuje.</p>
     <div class="zapamti"><strong>Zapamti</strong><p>U SVG-u boju teksta zadajemo sa <code>fill</code>, ne sa <code>color</code>.</p></div>
@@ -2036,6 +2095,8 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
   pogodi: [
     {
       promena: "Promeni trajanje <code>24s</code> u <code>4s</code>.",
+      gledaj: "brzinu prstena: desno se okrene ceo krug za 4 sekunde.",
+      brzina: 1,
       izmena: [["okret 24s", "okret 4s"]],
       opcije: ["Prsten se vrti brzo i tekst se teško čita.", "Prsten se vrti sporije.", "Prsten se okrene samo jednom."],
       tacno: 0,
@@ -2044,6 +2105,8 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
     },
     {
       promena: "Promeni ritam <code>linear</code> u <code>ease-in-out</code>.",
+      gledaj: "brzinu prstena: levo je uvek ista, desno ubrzava i usporava, skoro stane. Brzina je 4×, da vidiš više krugova.",
+      brzina: 4,
       izmena: [["okret 24s linear", "okret 24s ease-in-out"]],
       opcije: ["Ništa se ne vidi, krug je krug.", "Svaki krug polako krene i zakoči, pa se vidi gde krug počinje.", "Prsten se okreće u skokovima."],
       tacno: 1,
@@ -2052,6 +2115,8 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
     },
     {
       promena: "U HTML-u promeni <code>textLength=\"489\"</code> u <code>textLength=\"300\"</code>.",
+      gledaj: "mesto gde se kraj teksta spaja sa početkom: desno ostaje prazan deo kruga.",
+      brzina: 1,
       izmena: [],
       izmenaHtml: [['textLength="489"', 'textLength="300"']],
       opcije: ["Tekst se skupi i ostane prazan deo kruga.", "Tekst se razvuče preko kruga dvaput.", "Slova postanu veća."],
@@ -2061,9 +2126,9 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
     }
   ],
   predlozi: [
-    "Ubrzaj krug: <code>24s</code> zameni sa <code>6s</code>.",
-    "Okreni ga na drugu stranu: <code>rotate(-360deg)</code>.",
-    "Napiši svoj tekst u <code>textPath</code>. Ako je kraći ili duži, menjaj <code>textLength</code> da se krajevi spoje."
+    {"t": "Ubrzaj krug: <code>24s</code> zameni sa <code>6s</code>.", "izmena": [["okret 24s", "okret 6s"]], "objasni": "Ceo krug sada traje 6 sekundi, četiri puta brže."},
+    {"t": "Okreni ga na drugu stranu: <code>rotate(-360deg)</code>.", "izmena": [["rotate(360deg)", "rotate(-360deg)"]], "objasni": "Negativan ugao okreće suprotno od kazaljke na satu."},
+    {"t": "Napiši svoj tekst u <code>textPath</code>. Ako je kraći ili duži, menjaj <code>textLength</code> da se krajevi spoje.", "izmenaHtml": [["pesnikinja&#160;✶&#160;digitalna umetnica&#160;✶&#160;programerka&#160;✶&#160;", "dizajnerka&#160;✶&#160;ilustratorka&#160;✶&#160;dizajnerka&#160;✶&#160;ilustratorka&#160;✶&#160;"]], "objasni": "Novi tekst ide između <code>&lt;textPath&gt;</code> i <code>&lt;/textPath&gt;</code>, a razmaci se pišu kao <code>&amp;#160;</code>. Kratak tekst je ponovljen dvaput, da ga <code>textLength</code> ne razvuče previše."}
   ],
   vezbe: [
     {
@@ -2164,6 +2229,7 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
   opis: "Kako da animacije ne smetaju nikome: prefers-reduced-motion, pauza i čitači ekrana.",
   uvod: "Nekim ljudima pokret na ekranu smeta. Ovde učiš kako stranica sama sazna da korisnik želi manje pokreta, kako da tada smiri animacije i kako da razbijen tekst ostane čitljiv i čitaču ekrana.",
   objasnjenje: `
+    <div class="podsetnik"><strong>Podsetnik: span</strong><p>Primer koristi iste spanove kao lekcija Cink: svaka reč „cink” je u svom <code>&lt;span&gt;</code> i sama skače. Upit za „manje pokreta” gasi animaciju baš na tim spanovima, a reči ostaju na mestu i čitljive.</p></div>
     <p>Kod nekih ljudi pokret na ekranu izaziva vrtoglavicu ili mučninu, a nekima otežava čitanje i pažnju. Zato operativni sistemi imaju podešavanje koje gasi animacije, a pregledač to podešavanje javlja stranici. CSS može da ga pročita upitom <code>@media (prefers-reduced-motion: reduce)</code>.</p>
     <h3>Gde se to podešava</h3>
     <table class="tabela"><thead><tr><th>Sistem</th><th>Gde je podešavanje</th></tr></thead><tbody>
@@ -2265,6 +2331,8 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
   pogodi: [
     {
       promena: "Iz pravila u <code>@media</code> obriši oba <code>!important</code>, pa zamisli da je „manje pokreta” uključeno.",
+      gledaj: "Oba pregleda rade kao da je „manje pokreta” uključeno: levo sve miruje, desno cink skače.",
+      brzina: 1,
       izmena: [[" !important", ""]],
       simRM: true,
       opcije: ["Sve i dalje miruje.", "Cink opet skače, iako je „manje pokreta” uključeno.", "Stranica postane prazna."],
@@ -2273,6 +2341,8 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
     },
     {
       promena: "Napiši <code>reduced</code> umesto <code>reduce</code> u upitu, pa zamisli da je „manje pokreta” uključeno.",
+      gledaj: "Oba pregleda rade kao da je „manje pokreta” uključeno: levo sve miruje, desno cink skače.",
+      brzina: 1,
       izmena: [["prefers-reduced-motion: reduce", "prefers-reduced-motion: reduced"]],
       simRM: true,
       opcije: ["Radi isto, pregledač razume i reduced.", "Upit više nikad ne važi, pa cink skače i kod onih koji su tražili manje pokreta."],
@@ -2281,9 +2351,9 @@ animation-timing-function: linear(0, 0.063, 0.25, 0.563, 1 36.4%, 0.812, 0.75, 0
     }
   ],
   predlozi: [
-    "U Chrome-u otvori F12 › ⋮ › More tools › Rendering i uključi emulaciju prefers-reduced-motion. Šta se desi sa pregledom?",
-    "Napiši blažu verziju: u <code>@media</code> ostavi cink, ali samo da menja boju, bez skakanja.",
-    "Obriši red sa <code>transition</code> u <code>@media</code> i proveri da li se slova na hover i dalje polako šire."
+    {"t": "U Chrome-u otvori F12 › ⋮ › More tools › Rendering i uključi emulaciju prefers-reduced-motion. Šta se desi sa pregledom?", "objasni": "Ovo se radi u pregledaču, ne u kodu: F12, pa tri tačke (⋮) › More tools › Rendering, i u polju „Emulate CSS media feature prefers-reduced-motion” izaberi <code>reduce</code>. Cink u pregledu stane, a adresa se na hover širi odjednom, jer su ugašene i tranzicije."},
+    {"t": "Napiši blažu verziju: u <code>@media</code> ostavi cink, ali samo da menja boju, bez skakanja.", "izmena": [["    animation: none !important;\n    transition: none !important;\n  }\n}", "    animation: none !important;\n    transition: none !important;\n  }\n\n  .cink span {\n    animation: cink-boja 2.4s ease-out infinite !important;\n    animation-delay: calc(var(--i) * 0.3s) !important;\n  }\n}\n\n@keyframes cink-boja {\n  6% { color: #e9690a; }\n  22%, 100% { color: #b3b3b3; }\n}"]], "objasni": "Unutar upita dodajemo mirnu verziju: reči samo bljesnu bojom, bez skoka. <code>!important</code> je potreban jer ga ima i pravilo sa <code>*</code>, a <code>.cink span</code> je od njega jače. Razlika se vidi samo uz uključeno „manje pokreta” (npr. emulacija u Chrome-u)."},
+    {"t": "Obriši red sa <code>transition</code> u <code>@media</code> i proveri da li se slova na hover i dalje polako šire.", "izmena": [["    transition: none !important;\n", ""]], "objasni": "Sada upit gasi samo animacije, a širenje slova na hover ostaje polako. Uz uključeno „manje pokreta” cink miruje, a hover radi."}
   ],
   vezbe: [
     {
