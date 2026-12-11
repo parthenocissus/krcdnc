@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oživi SVG</title>
+<meta name="claude:search" content="Oživi SVG je alat u brauzeru koji SVG izvezen iz Illustratora pretvara u index.html i stil.css: veliki logo na sredini stranice i mali logo gore levo, sa hover efektom i animacijom okretanja. Student ubaci ili nalepi SVG, vidi pregled, kopira kod ili preuzme ZIP. Liči na konverter ili generator koda za veb dizajn, sa žutim zaglavljem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* VOICE: radionica, jasno i vedro, kao tutorijal sa časa.
+   IDEA: radni sto: ulaz levo, živi pregled sajta desno, kod ispod.
+   PICTURE: pregled index.html sa veliki/mali logom, u prozoru brauzera.
+   COLOUR and TYPE: žuta #ffb901 kao polje i dugmad, crno mastilo; Epilogue + Inter + JetBrains Mono.
+   LAYOUT: žuta traka sa naslovom, pa dve kolone (5/7), pa kod preko cele širine. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141310);--card:light-dark(#f7f6f1,#1d1c18);--ink:light-dark(#141414,#f2f0ea);--muted:light-dark(#66645e,#a9a69c);--line:light-dark(#e4e1d8,#34322b);--zuta:#ffb901;--zuta-meka:light-dark(#fff4d6,#2b2414);--crvena:light-dark(#c2410c,#ff8a5b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:Epilogue,Arial,sans-serif;font-weight:800;line-height:1.05;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,select,input{font:inherit;color:inherit}
+.dug{min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;font-weight:600}
+.dug.glavno{background:var(--zuta);border-color:var(--zuta);color:#141414}
+.dug:hover{background:var(--zuta-meka)}.dug.glavno:hover{background:#ffc93d}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+pre,.scroll{overflow-x:auto}code{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+@media (prefers-reduced-motion:reduce){*:not(.mini),*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.vrh{background:var(--zuta);color:#141414}
+.vrh .wrap{display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.vrh h1{font-size:clamp(40px,6vw,64px);letter-spacing:-0.02em}
+.vrh p{margin:10px 0 0;max-width:60ch;font-size:17px}
+.znacka{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;border:1.5px solid #141414;border-radius:99px;padding:6px 14px;white-space:nowrap}
+.vrh-oko{width:120px;flex:none}
+.vrh-oko .o{transform-box:fill-box;transform-origin:center;animation:trep 4s infinite}
+@keyframes trep{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@media(max-width:600px){.vrh-oko{display:none}}
+</style>
+<header class="band vrh">
+  <div class="wrap">
+    <div>
+      <h1>Oživi SVG</h1>
+      <p>Ubacite SVG iz Illustratora, sačuvan bilo kako. Dobićete <b>index.html</b> i <b>stil.css</b>: veliki logo na sredini, mali gore levo, sa hoverom i animacijom, spremne za vaš sajt.</p>
+      <p><span class="znacka">● Radi u brauzeru, fajl se nigde ne šalje</span></p>
+    </div>
+    <svg class="vrh-oko" viewBox="0 0 120 70" aria-hidden="true"><g class="o"><path d="M8 35 Q60 -12 112 35 Q60 82 8 35 Z" fill="none" stroke="#141414" stroke-width="3"/><circle cx="60" cy="35" r="14" fill="#141414"/><circle cx="60" cy="35" r="6" fill="#ffb901"/></g></svg>
+  </div>
+</header>
+
+<style>
+.alat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"fajl pregled" "efekti pregled" "bel pregled";column-gap:40px;row-gap:40px;align-items:start}
+.a-fajl{grid-area:fajl}.a-efekti{grid-area:efekti}.a-bel{grid-area:bel}.a-pregled{grid-area:pregled;align-self:stretch}
+.lepi{position:sticky;top:16px}
+@media(max-width:900px){.alat{grid-template-columns:minmax(0,1fr);grid-template-areas:"fajl" "pregled" "efekti" "bel"}.lepi{position:static}}
+.kor h2,.kod-glava h2{font-size:24px;display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.kor h2 b,.kod-glava h2 b{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--zuta);color:#141414;font:600 13px/1 Inter,Arial,sans-serif}
+.spust{display:grid;place-items:center;text-align:center;gap:8px;padding:28px 18px;border:2px dashed var(--ink);border-radius:16px;background:var(--card);cursor:pointer;transition:background .2s}
+.spust:hover,.spust.preko{background:var(--zuta-meka)}
+.spust strong{font-size:18px}.spust small{color:var(--muted);font-size:14px}
+.spust input{position:absolute;width:1px;height:1px;opacity:0}
+.red{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.red .mali-tekst{color:var(--muted);font-size:14px}
+details.nalepi{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+details.nalepi summary{cursor:pointer;padding:12px 16px;font-weight:600}
+details.nalepi>div{padding:0 16px 16px}
+textarea{width:100%;min-height:150px;font:13px/1.45 "JetBrains Mono",ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);resize:vertical;tab-size:4}
+.opc{display:grid;gap:4px}
+.opc label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer}
+.opc label+label{border-top:1px solid var(--line)}
+.opc input[type=checkbox]{width:20px;height:20px;accent-color:#141414;margin:2px 0 0;flex:none}
+.opc span small{display:block;color:var(--muted);font-size:14px}
+.opc input[type=text]{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);font-size:16px;width:9em;margin-top:6px}
+.beleske{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.beleske li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 40px;position:relative;font-size:15px}
+.beleske li::before{content:"";position:absolute;left:15px;top:18px;width:11px;height:11px;border-radius:50%;background:var(--zuta)}
+.beleske li.paznja::before{background:var(--crvena)}
+.beleske li.greska{border-color:var(--crvena)}
+.beleske li.greska::before{background:var(--crvena)}
+.beleske code{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:0 4px}
+</style>
+<main class="band" style="padding-top:clamp(24px,3vw,40px)">
+<div class="wrap alat">
+
+  <section class="kor a-fajl" aria-labelledby="h-fajl">
+    <h2 id="h-fajl"><b>1</b> SVG fajl</h2>
+    <label class="spust" id="spust">
+      <input type="file" id="fajl" accept=".svg,.svgz,image/svg+xml">
+      <svg width="54" height="32" viewBox="0 0 120 70" aria-hidden="true"><path d="M8 35 Q60 -12 112 35 Q60 82 8 35 Z" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="60" cy="35" r="15" fill="#ffb901"/><circle cx="60" cy="35" r="6" fill="currentColor"/></svg>
+      <strong>Prevucite SVG ovde</strong>
+      <small>ili kliknite da izaberete fajl (.svg ili .svgz)</small>
+    </label>
+    <div class="red">
+      <span class="mali-tekst">Primer:</span>
+      <button class="dug" type="button" data-primer="oko">Oko</button>
+      <button class="dug" type="button" data-primer="oblici">Četiri oblika</button>
+    </div>
+    <details class="nalepi">
+      <summary>…ili nalepite SVG kod</summary>
+      <div>
+        <textarea id="kod-ulaz" spellcheck="false" placeholder="<svg …> … </svg>  (npr. iz Illustratora: SVG Options › SVG Code…)"></textarea>
+        <div class="red"><button class="dug glavno" type="button" id="ozivi-kod">Oživi ovaj kod</button></div>
+      </div>
+    </details>
+    <details class="nalepi">
+      <summary>Napredno</summary>
+      <div class="opc">
+        <label><input type="checkbox" id="o-skrati" checked><span>Skrati prazan prostor oko crteža<small>kad je artboard mnogo veći od crteža, kao Fit to Artwork Bounds</small></span></label>
+        <label><span style="padding-left:32px">Prefiks klasa <small>ako se imena oblika sudaraju sa klasama vašeg sajta</small><input type="text" id="o-prefiks" placeholder="npr. mina" autocomplete="off" spellcheck="false"></span></label>
+      </div>
+    </details>
+  </section>
+
+<style>
+.prozor{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.traka{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#1f1e1b;color:#e9e6dc;font-size:13px}
+.traka i{width:11px;height:11px;border-radius:50%;background:#ff6159;flex:none}.traka i:nth-child(2){background:#ffbd2e}.traka i:nth-child(3){background:#28c840}
+.traka .ime{margin-left:8px;background:#34322d;border-radius:6px;padding:2px 10px;font-family:"JetBrains Mono",monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.traka .sirina{margin-left:auto;display:flex;gap:4px;flex:none}
+.traka .sirina button{background:transparent;color:#e9e6dc;border:1px solid #4a4840;border-radius:6px;min-height:28px;padding:0 10px;cursor:pointer;font-size:13px}
+.traka .sirina button[aria-pressed=true]{background:var(--zuta);color:#141414;border-color:var(--zuta)}
+.platno{display:flex;justify-content:center;background:light-dark(#e9e7df,#0e0d0b)}
+#pregled{display:block;width:100%;height:clamp(340px,40vw,500px);border:0;background:#fff;transition:width .3s}
+.brojke{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;margin-top:16px;align-items:stretch}
+.brojka{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.brojka b{display:block;font:800 clamp(17px,1.7vw,22px)/1.15 Epilogue,Arial,sans-serif}
+.brojka span{font-size:13px;color:var(--muted)}
+.original{width:96px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;display:grid;place-items:center;text-align:center;font-size:11px;color:#66645e}
+.original img{max-width:100%;max-height:52px}
+@media(max-width:600px){.brojke{grid-template-columns:repeat(2,minmax(0,1fr))}.original{width:auto}}
+</style>
+  <section class="kor a-pregled" aria-labelledby="h-pre">
+    <div class="lepi">
+      <h2 id="h-pre"><b>2</b> Pregled</h2>
+      <div class="prozor">
+        <div class="traka"><i></i><i></i><i></i><span class="ime" id="ime-fajla">index.html</span>
+          <span class="sirina"><button type="button" data-w="100%" aria-pressed="true">Računar</button><button type="button" data-w="390px" aria-pressed="false">Telefon</button></span></div>
+        <div class="platno"><iframe id="pregled" title="Pregled generisanog index.html"></iframe></div>
+      </div>
+      <div class="brojke">
+        <div class="brojka"><b id="b-oblici">0</b><span>oblika</span></div>
+        <div class="brojka"><b id="b-klase">0</b><span>klasa u CSS-u</span></div>
+        <div class="brojka"><b id="b-kb">0 KB</b><span id="b-kb-opis">SVG pre → posle</span></div>
+        <div class="original" title="Ovako je izgledao ubačeni fajl"><img id="orig" alt="Originalni SVG"><span>original</span></div>
+      </div>
+    </div>
+  </section>
+
+<style>
+.uputa{margin:-4px 0 18px;color:var(--muted);font-size:15px}
+.grupa-nas{font:600 16px/1.3 Inter,Arial,sans-serif;margin:0 0 10px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.grupa-nas small{font-weight:400;color:var(--muted);font-size:13px}
+.kartice{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-bottom:22px}
+.kartica{display:grid;gap:7px;justify-items:center;padding:8px 6px 9px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font:500 13px/1.2 Inter,Arial,sans-serif;color:var(--ink);text-align:center}
+.kartica:hover{border-color:var(--ink)}
+.kartica[aria-checked=true]{border-color:var(--zuta);background:var(--zuta-meka);box-shadow:inset 0 0 0 1px var(--zuta)}
+.mini-okvir{height:56px;width:100%;display:grid;place-items:center;background:#fff;border-radius:8px;overflow:hidden}
+.mini{height:30px;width:auto;max-width:76px;display:block}
+.editor{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px}
+.ed-glava{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ed-glava label{font-weight:600}.ed-glava small{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
+.dug.malo{min-height:36px;padding:0 12px;font-size:14px}
+#ed{min-height:320px;font-size:13.5px;line-height:1.55}
+.cipovi{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}
+.cipovi button{font:13px "JetBrains Mono",ui-monospace,monospace;min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);cursor:pointer}
+.cipovi button:hover{border-color:var(--ink)}
+.ed-stanje{margin:10px 0 0;font-size:14px;color:var(--muted);min-height:1.4em}
+.ed-stanje.paznja{color:var(--crvena)}
+</style>
+  <section class="kor a-efekti" aria-labelledby="h-ef">
+    <h2 id="h-ef"><b>3</b> Efekti</h2>
+    <p class="uputa">Izaberite jedan hover i jednu animaciju. Kod efekta se upisuje u editor ispod, a tamo ga možete menjati ili napisati svoj.</p>
+    <h3 class="grupa-nas">Hover <small>pređite mišem preko kartice</small></h3>
+    <div class="kartice" id="k-hover" role="radiogroup" aria-label="Hover efekat"></div>
+    <h3 class="grupa-nas">Animacija</h3>
+    <div class="kartice" id="k-anim" role="radiogroup" aria-label="Animacija"></div>
+    <div class="editor">
+      <div class="ed-glava"><label for="ed">Kod efekata<small>ide u stil.css, deo 4</small></label><button class="dug malo" type="button" id="ed-vrati" hidden>Vrati moj kod</button></div>
+      <textarea id="ed" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea>
+      <div class="cipovi"><span>Dodaj pravilo za:</span><span id="cipovi" style="display:contents"></span></div>
+      <p class="ed-stanje" id="ed-stanje" role="status"></p>
+    </div>
+  </section>
+
+  <section class="kor a-bel" aria-labelledby="h-bel">
+    <h2 id="h-bel" style="font-size:20px">Šta je generator uradio</h2>
+    <ul class="beleske" id="beleske"><li>Učitavam primer…</li></ul>
+  </section>
+
+</div>
+</main>
+
+<style>
+.kod-glava{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.jezicci{display:flex;flex-wrap:wrap;gap:6px}
+.jezicci button{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-weight:600;font-size:15px}
+.jezicci button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.blokovi{display:grid;gap:14px;margin-top:12px}
+.blokovi .uvod{margin:4px 0 0;color:var(--muted);font-size:15px}
+.kod-okvir .opis b{color:var(--ink)}
+.kod-okvir{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.kod-okvir .opis{padding:12px 120px 0 18px;color:var(--muted);font-size:14px;margin:0;min-height:44px}
+.kod-okvir pre{margin:0;padding:14px 18px 20px;max-height:560px;overflow:auto;font-size:13.5px;line-height:1.55;tab-size:4}
+.kod-okvir .kopiraj{position:absolute;top:10px;right:12px;min-height:36px;padding:0 14px;font-size:14px;background:var(--bg)}
+pre .t{color:light-dark(#8a5a00,#ffb901)}pre .a{color:light-dark(#b4432b,#ff9a7a)}pre .v{color:var(--ink)}pre .k{color:var(--muted);font-style:italic}
+.preuzmi{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.poruka{font-size:14px;color:var(--muted);min-height:1.5em;margin-top:10px}
+</style>
+<section class="band" aria-labelledby="h-kod" style="padding-top:0">
+  <div class="wrap">
+    <div class="kod-glava">
+      <h2 id="h-kod" style="margin:0"><b>4</b> Kod za vaš sajt</h2>
+      <div class="preuzmi">
+        <button class="dug glavno" type="button" id="dl-zip">Preuzmi ZIP</button>
+        <button class="dug" type="button" id="dl-html">index.html</button>
+        <button class="dug" type="button" id="dl-css">stil.css</button>
+      </div>
+    </div>
+    <div class="jezicci" role="tablist">
+      <button type="button" role="tab" data-tab="html" aria-selected="true">index.html</button>
+      <button type="button" role="tab" data-tab="css" aria-selected="false">stil.css</button>
+      <button type="button" role="tab" data-tab="logo" aria-selected="false">Samo logo</button>
+    </div>
+    <div class="blokovi" id="kod-blokovi"></div>
+    <p class="poruka" id="poruka" role="status"></p>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+footer p{margin:0}
+</style>
+<footer class="band" style="padding-block:28px">
+  <div class="wrap"><p>Uroš Krčadinac i Željko Petrović, <em>Veb dizajn i internet umetnost</em>, 2026.</p></div>
+</footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+/* ================= Primeri ================= */
+const PRIMERI = {
+  oko: { ime: 'oko.svg', tekst: `<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 28.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 120 70" style="enable-background:new 0 0 120 70;" xml:space="preserve">
+<path id="obris" fill="none" stroke="#000000" stroke-width="2.5" stroke-miterlimit="10" d="M8,35c34.7-31.3,69.3-31.3,104,0
+	c-34.7,31.3-69.3,31.3-104,0z"/>
+<circle id="duzica" fill="#FFB901" cx="60" cy="35" r="14"/>
+<circle id="zenica" cx="60" cy="35" r="6"/>
+</svg>` },
+  oblici: { ime: 'crtez.svg', tekst: `<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 24.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 841.9 595.3" style="enable-background:new 0 0 841.9 595.3;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#ED2024;}
+	.st1{fill:#6ABD45;stroke:#283893;stroke-width:12;stroke-miterlimit:10;}
+	.st2{fill:none;stroke:#F2E704;stroke-width:12;stroke-miterlimit:10;}
+	.st3{fill:none;stroke:#000000;stroke-width:12;stroke-linecap:round;stroke-miterlimit:10;}
+</style>
+<rect x="155.6" y="103.7" class="st0" width="258.5" height="153.5"/>
+<ellipse class="st1" cx="578.1" cy="284" rx="104.9" ry="108.5"/>
+<line class="st2" x1="191.5" y1="366.4" x2="586.6" y2="70.6"/>
+<path class="st3" d="M202.8,303c0,0,40.8,103.5,143.7,69.7s95.8,55.6,95.8,55.6s-7,72.5,58.5,41.5"/>
+</svg>` }
+};
+
+/* ================= Konstante ================= */
+const SVGNS = 'http://www.w3.org/2000/svg', XLINK = 'http://www.w3.org/1999/xlink';
+const PRES = new Set(('fill fill-opacity fill-rule stroke stroke-width stroke-linecap stroke-linejoin stroke-miterlimit stroke-dasharray stroke-dashoffset stroke-opacity opacity clip-path clip-rule mask filter display visibility color font-family font-size font-weight font-style font-variant font-stretch letter-spacing word-spacing text-anchor text-decoration dominant-baseline alignment-baseline baseline-shift writing-mode direction unicode-bidi stop-color stop-opacity flood-color flood-opacity lighting-color color-interpolation color-interpolation-filters shape-rendering text-rendering image-rendering overflow paint-order vector-effect marker-start marker-mid marker-end pointer-events cursor clip enable-background kerning glyph-orientation-horizontal glyph-orientation-vertical color-rendering color-profile').split(' '));
+const SAMO_CSS = new Set(['mix-blend-mode', 'isolation']);
+const BEZ_JEDINICE = new Set(['font-size', 'letter-spacing', 'word-spacing']);
+const DEFS = new Set(['defs', 'symbol', 'linearGradient', 'radialGradient', 'clipPath', 'mask', 'pattern', 'filter', 'marker']);
+const FE = 'feBlend feColorMatrix feComponentTransfer feComposite feConvolveMatrix feDiffuseLighting feDisplacementMap feDistantLight feDropShadow feFlood feFuncA feFuncB feFuncG feFuncR feGaussianBlur feImage feMerge feMergeNode feMorphology feOffset fePointLight feSpecularLighting feSpotLight feTile feTurbulence'.split(' ');
+const DOZVOLJENI = new Set(['svg', 'g', 'path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'text', 'tspan', 'textPath', 'image', 'use', 'stop', ...DEFS, ...FE]);
+const RASPAKUJ = new Set(['switch', 'a']);
+const TEKST = new Set(['text', 'tspan', 'textPath']);
+const BEZ_DECE = new Set(['path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'image', 'use']);
+const PUNI = new Set(['path', 'rect', 'circle', 'ellipse', 'polygon', 'polyline', 'text']);
+const ATR_VISAK = new Set(['id', 'class', 'style', 'version', 'baseProfile', 'xmlns', 'requiredExtensions', 'requiredFeatures', 'systemLanguage', 'externalResourcesRequired']);
+const OSNOVA = { g: 'grupa', path: 'putanja', rect: 'pravougaonik', circle: 'krug', ellipse: 'elipsa', line: 'linija', polyline: 'izlomljena', polygon: 'poligon', text: 'tekst', tspan: 'tekst-deo', textPath: 'tekst-putanja', image: 'slika', use: 'kopija', svg: 'crtez' };
+const REF_OSNOVA = { linearGradient: 'prelaz', radialGradient: 'prelaz', clipPath: 'isecak', mask: 'maska', filter: 'filter', pattern: 'sablon', marker: 'marker', symbol: 'simbol' };
+const REZERVISANO = new Set(['logo', 'mali', 'veliki', 'naslovna', 'znak']);
+const OPSTI_SLOJ = /^(layer|sloj|слој|слой|ebene|calque|capa|livello|laag|warstwa|vrstva|réteg|katman|lager|kerros|camada|vrstvu)[\s_-]*\d*$/i;
+const CIR = { а:'a',б:'b',в:'v',г:'g',д:'d',ђ:'dj',е:'e',ё:'e',ж:'z',з:'z',и:'i',й:'j',ј:'j',к:'k',л:'l',љ:'lj',м:'m',н:'n',њ:'nj',о:'o',п:'p',р:'r',с:'s',т:'t',ћ:'c',у:'u',ф:'f',х:'h',ц:'c',ч:'c',џ:'dz',ш:'s',щ:'sc',ъ:'',ы:'y',ь:'',э:'e',ю:'ju',я:'ja',đ:'dj',ß:'ss',æ:'ae',ø:'o',ł:'l' };
+
+class Greska extends Error {}
+
+/* ================= Pomoćne ================= */
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const escA = s => esc(s).replace(/"/g, '&quot;');
+const kb = n => (n / 1024).toLocaleString('sr-RS', { maximumFractionDigits: n < 10240 ? 1 : 0 }) + ' KB';
+const broj = n => { const r = Math.round(n * 10) / 10; return String(Object.is(r, -0) ? 0 : r); };
+const slug = s => s.toLowerCase().replace(/[^\u0000-\u007f]/g, c => CIR[c] ?? c).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const dekodirajIme = s => s.replace(/_x([0-9a-f]{2,4})_/gi, (m, h) => String.fromCharCode(parseInt(h, 16)));
+
+/* ================= 1. Čitanje fajla ================= */
+async function procitajFajl(file) {
+  let b = new Uint8Array(await file.arrayBuffer());
+  const info = { velicina: b.length, kompresovan: false };
+  if (b[0] === 0x1f && b[1] === 0x8b) {
+    if (!('DecompressionStream' in window)) throw new Greska('Ovaj brauzer ne ume da otpakuje .svgz. Izvezite običan SVG (bez kompresije).');
+    const s = new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'));
+    b = new Uint8Array(await new Response(s).arrayBuffer());
+    info.kompresovan = true;
+  }
+  const glava = new TextDecoder('latin1').decode(b.slice(0, 12));
+  if (glava.startsWith('%PDF') || glava.startsWith('%!PS')) throw new Greska('Ovo je Illustrator (.ai) ili PDF fajl, a ne SVG. U Illustratoru: File › Export › Export As… › SVG.');
+  if (glava.slice(1, 4) === 'PNG' || (b[0] === 0xff && b[1] === 0xd8) || glava.startsWith('GIF8') || glava.slice(8, 12) === 'WEBP') throw new Greska('Ovo je rasterska slika (PNG, JPG…), a ne SVG. Logo treba da bude vektor: izvezite ga iz Illustratora kao SVG.');
+  let kod = 'utf-8', od = 0;
+  if (b[0] === 0xef && b[1] === 0xbb && b[2] === 0xbf) od = 3;
+  else if (b[0] === 0xff && b[1] === 0xfe) { kod = 'utf-16le'; od = 2; }
+  else if (b[0] === 0xfe && b[1] === 0xff) { kod = 'utf-16be'; od = 2; }
+  else if (b[0] === 0x3c && b[1] === 0) kod = 'utf-16le';
+  else if (b[0] === 0 && b[1] === 0x3c) kod = 'utf-16be';
+  else {
+    const m = new TextDecoder('latin1').decode(b.slice(0, 300)).match(/encoding\s*=\s*["']([\w.:-]+)["']/i);
+    if (m) kod = m[1].toLowerCase();
+  }
+  if (/^utf-?16$/.test(kod)) kod = 'utf-16le';
+  try { info.tekst = new TextDecoder(kod, { fatal: kod === 'utf-8' }).decode(b.slice(od)); }
+  catch (e) { kod = 'windows-1252'; info.tekst = new TextDecoder(kod).decode(b.slice(od)); }
+  info.kodiranje = kod;
+  return info;
+}
+
+/* ================= 2. Parsiranje ================= */
+function parsiraj(tekst, b) {
+  let t = tekst.replace(/^﻿/, '');
+  const ent = {};
+  t.replace(/<!ENTITY\s+([^\s%]+)\s+(["'])([\s\S]*?)\2\s*>/g, (m, k, q, v) => { ent[k] = v; return m; });
+  t = t.replace(/<!DOCTYPE[^\[>]*(\[[\s\S]*?\])?\s*>/gi, '');
+  const brEnt = Object.keys(ent).length;
+  if (brEnt) for (let i = 0; i < 3; i++) t = t.replace(/&([A-Za-z_][\w.-]*);/g, (m, k) => k in ent ? ent[k] : m);
+  b.entiteti = brEnt;
+  t = t.replace(/<\?[\s\S]*?\?>/g, '').trim();
+  if (!/<svg[\s>]/i.test(t)) throw new Greska('U ovom fajlu nema <svg> elementa. Da li je to zaista SVG izvezen iz Illustratora?');
+  let doc = new DOMParser().parseFromString(t, 'image/svg+xml'), svg = doc.documentElement;
+  if (doc.getElementsByTagName('parsererror').length || !svg || svg.localName !== 'svg' || svg.namespaceURI !== SVGNS) {
+    doc = new DOMParser().parseFromString(t, 'text/html');
+    svg = doc.querySelector('svg');
+    if (!svg) throw new Greska('SVG ne može da se pročita. Izvezite ga ponovo iz Illustratora.');
+    b.blago = true;
+  }
+  return svg;
+}
+
+/* CSS iz <style> i style="" atributa */
+function deklaracije(s) {
+  const out = []; let d = 0, q = '', cur = '';
+  const kraj = () => { const i = cur.indexOf(':'); if (i > 0) { const p = cur.slice(0, i).trim().toLowerCase(), v = cur.slice(i + 1).replace(/!important/i, '').trim(); if (p && v) out.push([p, v]); } cur = ''; };
+  for (const c of s) {
+    if (q) { if (c === q) q = ''; cur += c; continue; }
+    if (c === '"' || c === "'") { q = c; cur += c; continue; }
+    if (c === '(') d++; else if (c === ')') d--;
+    if (c === ';' && d <= 0) { kraj(); continue; }
+    cur += c;
+  }
+  kraj();
+  return out;
+}
+function pravila(css, b) {
+  const t = css.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/\/\*[\s\S]*?\*\//g, '');
+  const out = []; let i = 0;
+  while (i < t.length) {
+    const o = t.indexOf('{', i); if (o < 0) break;
+    const sel = t.slice(i, o).trim();
+    let d = 1, j = o + 1;
+    while (j < t.length && d) { if (t[j] === '{') d++; else if (t[j] === '}') d--; j++; }
+    const telo = t.slice(o + 1, j - 1);
+    if (sel.startsWith('@')) { if (/^@(font-face|import)/i.test(sel)) b.fontovi = true; else if (/^@(media|supports)/i.test(sel)) out.push(...pravila(telo, b)); }
+    else if (sel) out.push({ sel, dekl: deklaracije(telo) });
+    i = j;
+  }
+  return out;
+}
+
+/* ================= 3. Analiza: od Illustratorovog SVG-a do modela ================= */
+function analiziraj(svg, prefiks, b) {
+  // 3a. pravila iz <style>
+  const sva = [];
+  for (const st of svg.querySelectorAll('style')) sva.push(...pravila(st.textContent, b));
+  for (const p of sva) { try { p.el = new Set(svg.querySelectorAll(p.sel)); } catch (e) { p.el = new Set(); } }
+  b.unutrasnjiCss = sva.length;
+
+  // 3b. id-jevi na koje se nešto poziva (gradijenti, isečci, simboli…)
+  const refs = new Set();
+  const skupiRef = v => { for (const m of v.matchAll(/url\(\s*['"]?#([^'")\s]+)/g)) refs.add(m[1]); };
+  for (const el of svg.querySelectorAll('*')) for (const a of el.attributes) {
+    if (a.localName === 'href' && a.value.trim().startsWith('#')) refs.add(a.value.trim().slice(1));
+    else skupiRef(a.value);
+  }
+  for (const p of sva) for (const [, v] of p.dekl) skupiRef(v);
+  const idMapa = new Map(), brojac = {}, zauzeto = new Set();
+  const novoIme = osn => { brojac[osn] = (brojac[osn] || 0) + 1; let n; do { n = `${osn}-${brojac[osn]}`; } while (zauzeto.has(n) && ++brojac[osn]); zauzeto.add(n); return n; };
+  for (const el of svg.querySelectorAll('[id]')) {
+    const id = el.getAttribute('id');
+    if (!refs.has(id) || idMapa.has(id)) continue;
+    let osn = REF_OSNOVA[el.localName] || 'oblik';
+    if (el.localName === 'symbol') { const s = slug(dekodirajIme(id).replace(/_\d+_$/, '')); if (s && !/^\d/.test(s)) osn = s; }
+    idMapa.set(id, novoIme(osn));
+  }
+  const refStr = v => v.replace(/url\(\s*(['"]?)#([^'")\s]+)\1\s*\)/g, (m, q, id) => idMapa.has(id) ? `url(#\u0001${id}\u0002)` : m);
+
+  // 3c. stil jednog elementa: atributi < <style> < style=""
+  const stil = (el, broji = true) => {
+    const m = new Map(), n = broji ? 1 : 0;
+    for (const a of el.attributes) if (!a.prefix && PRES.has(a.name)) { m.set(a.name, a.value.trim()); b.izAtributa += n; }
+    for (const p of sva) if (p.el.has(el)) for (const [k, v] of p.dekl) { m.delete(k); m.set(k, v); b.izKlasa += n; }
+    const s = el.getAttribute('style');
+    if (s) for (const [k, v] of deklaracije(s)) { if (k === 'enable-background') continue; m.delete(k); m.set(k, v); b.izStyle += n; }
+    return m;
+  };
+
+  // 3d. imena klasa
+  const klase = new Set(), brKlasa = {};
+  const jedinstveno = osn => {
+    if (!klase.has(osn)) { klase.add(osn); return osn; }
+    let i = 2, n; do { n = `${osn}-${i++}`; } while (klase.has(n)); klase.add(n); return n;
+  };
+  const generisano = osn => { brKlasa[osn] = (brKlasa[osn] || 0) + 1; let n; do { n = `${osn}-${brKlasa[osn]}`; } while (klase.has(n) && ++brKlasa[osn]); klase.add(n); return n; };
+  const pre = prefiks ? prefiks + '-' : '';
+  const imeKlase = (el, tag) => {
+    let raw = el.getAttribute('data-name') || el.getAttribute('id') || '';
+    raw = dekodirajIme(raw).trim();
+    let s = '';
+    raw = raw.replace(/_\d+_$/, '');
+    if (raw && !/^<.*>$/.test(raw) && !/^(SVGID|XMLID)_\d+_?$/i.test(raw)) {
+      if (OPSTI_SLOJ.test(raw)) { if (tag === 'g') return pre + generisano('sloj'); }
+      else s = slug(raw);
+    }
+    if (s) {
+      if (/^\d/.test(s)) s = (OSNOVA[tag] || 'oblik') + '-' + s;
+      if (REZERVISANO.has(s)) s += '-oblik';
+      b.imenovani++;
+      return pre + jedinstveno(s);
+    }
+    if (tag === 'tspan' || tag === 'textPath') return null;
+    b.bezImena++;
+    let osn = OSNOVA[tag] || 'oblik';
+    if (tag === 'use') { const h = (el.getAttribute('href') || el.getAttributeNS(XLINK, 'href') || el.getAttribute('xlink:href') || '').slice(1); if (idMapa.has(h)) osn = idMapa.get(h).replace(/-\d+$/, ''); }
+    return pre + generisano(osn);
+  };
+
+  // 3e. rekurzivno prevođenje
+  const prevedi = (node, out, uDefs, fillGore, roditelj) => {
+    if (node.nodeType === 3 || node.nodeType === 4) { if (TEKST.has(roditelj)) out.push({ tekst: node.nodeValue }); return; }
+    if (node.nodeType !== 1) return;
+    const tag = node.localName;
+    if (tag.includes(':') || (node.namespaceURI && node.namespaceURI !== SVGNS)) { b.illustrator += node.outerHTML?.length || 0; return; }
+    if (tag === 'foreignObject') { b.illustrator += node.outerHTML?.length || 0; return; }
+    if (tag === 'script') { b.skripte++; return; }
+    if (/^(font|font-face|glyph|missing-glyph|hkern|vkern|font-face-src|font-face-uri|altGlyphDef)$/.test(tag)) { b.svgFont = true; return; }
+    if (RASPAKUJ.has(tag)) { for (const k of node.childNodes) prevedi(k, out, uDefs, fillGore, roditelj); return; }
+    if (!DOZVOLJENI.has(tag)) { if (!/^(metadata|title|desc|style|sodipodi|namedview)$/.test(tag)) b.nepoznato.add(tag); return; }
+
+    const deklar = stil(node);
+    const el = { tag, atr: [], deca: [], css: [], kl: null, ref: null };
+    for (const a of node.attributes) {
+      const n = a.name, l = a.localName;
+      if (/^on/i.test(l)) { b.skripte++; continue; }
+      if (l === 'href' && (!a.prefix || a.prefix === 'xlink' || a.namespaceURI === XLINK)) {
+        const v = a.value.trim();
+        if (/^javascript:/i.test(v)) { b.skripte++; continue; }
+        if (v.startsWith('#')) { const id = v.slice(1); el.atr.push(['href', idMapa.has(id) ? `#\u0001${id}\u0002` : v]); }
+        else if (/^data:/i.test(v)) { el.atr.push(['href', v]); b.ugradjeno += v.length; }
+        else { el.atr.push(['href', v]); b.spoljne.add(v); }
+        continue;
+      }
+      if (a.prefix || n.includes(':') || n.startsWith('xmlns') || n.startsWith('data-') || ATR_VISAK.has(n) || PRES.has(n) || n === 'enable-background') continue;
+      el.atr.push([n, a.value.replace(/\s+/g, ' ').trim()]);
+    }
+    const id = node.getAttribute('id');
+    if (id && idMapa.has(id)) el.ref = id;
+
+    const definicija = uDefs || DEFS.has(tag);
+    if (definicija) {
+      const ostatak = [];
+      for (const [k, v] of deklar) {
+        if (k === 'enable-background' || k.startsWith('-')) continue;
+        if (PRES.has(k)) el.atr.push([k, refStr(v)]); else ostatak.push(`${k}:${v}`);
+      }
+      if (ostatak.length) el.atr.push(['style', ostatak.join(';')]);
+    } else {
+      for (const [k, v] of deklar) {
+        if (k === 'enable-background' || k.startsWith('-') || k === 'kerning') continue;
+        if (k === 'overflow') { if (tag === 'use') el.atr.push(['overflow', v]); continue; }
+        if (/url\(/i.test(v)) { if (PRES.has(k)) el.atr.push([k, refStr(v)]); continue; }
+        let vr = v.replace(/#[0-9a-f]{3,8}\b/gi, h => h.toLowerCase());
+        if (BEZ_JEDINICE.has(k) && /^-?[\d.]+$/.test(vr)) vr += 'px';
+        if (k === 'font-family' && !/(serif|sans-serif|monospace|cursive|fantasy|system-ui)\s*$/i.test(vr)) vr += ', sans-serif';
+        el.css.push([k, vr]);
+      }
+      if (tag === 'text') b.tekst++;
+    }
+    const imaFill = fillGore || deklar.has('fill');
+    if (!definicija && PUNI.has(tag) && !imaFill) el.css.unshift(['fill', '#000000']);
+
+    // Illustratorova "extraneous" grupa bez ičega: preskoči omotač
+    const prazna = tag === 'g' && !el.ref && !deklar.size && !node.getAttribute('transform') && !node.getAttribute('id') && !node.getAttribute('data-name');
+    if (prazna && (node.getAttribute('i:extraneous') === 'self' || node.parentNode?.localName === 'switch')) {
+      for (const k of node.childNodes) prevedi(k, out, uDefs, imaFill, roditelj);
+      return;
+    }
+    if (!definicija) {
+      el.kl = (tag === 'tspan' || tag === 'textPath') && !el.css.length && !node.getAttribute('id') ? null : imeKlase(node, tag);
+      if (PUNI.has(tag) || tag === 'line' || tag === 'image' || tag === 'use') b.oblici++;
+    }
+    if (tag === 'image') b.slike++;
+    for (const k of node.childNodes) prevedi(k, el.deca, definicija, imaFill, tag);
+    if (tag === 'g' && !el.deca.length) return;
+    out.push(el);
+    // oblik ne može da ima decu (npr. nezatvoren <rect> u ručno menjanom fajlu): deca idu posle njega
+    if (BEZ_DECE.has(tag) && el.deca.length) { out.push(...el.deca.filter(d => d.tag)); el.deca = []; }
+  };
+
+  const koren = [];
+  const fillKoren = stil(svg, false).has('fill');
+  for (const k of svg.childNodes) prevedi(k, koren, false, fillKoren, 'svg');
+  b.reference = idMapa.size;
+  return { deca: koren, idMapa };
+}
+
+/* ================= 4. viewBox ================= */
+const JED = { px: 1, pt: 4 / 3, pc: 16, mm: 96 / 25.4, cm: 96 / 2.54, in: 96 };
+function viewBoxIz(svg) {
+  const v = (svg.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number);
+  if (v.length === 4 && v.every(isFinite) && v[2] > 0 && v[3] > 0) return v;
+  const d = a => { const m = (svg.getAttribute(a) || '').trim().match(/^([\d.]+)\s*(px|pt|pc|mm|cm|in)?$/i); return m ? parseFloat(m[1]) * (JED[(m[2] || 'px').toLowerCase()]) : 0; };
+  const w = d('width'), h = d('height');
+  return w > 0 && h > 0 ? [0, 0, w, h, 'wh'] : null;
+}
+
+/* ================= 5. Pisanje koda ================= */
+function serijalizuj(model, prefiks) {
+  const res = v => v.replace(/\u0001([^\u0002]*)\u0002/g, (m, id) => prefiks + model.idMapa.get(id));
+  const atributi = n => {
+    const a = [];
+    if (n.kl) a.push(`class="${n.kl}"`);
+    if (n.ref) a.push(`id="${prefiks}${model.idMapa.get(n.ref)}"`);
+    for (const [k, v] of n.atr) a.push(`${k}="${escA(res(v))}"`);
+    return a.length ? ' ' + a.join(' ') : '';
+  };
+  const uRedu = n => n.tekst != null ? esc(n.tekst) : `<${n.tag}${atributi(n)}>${n.deca.map(uRedu).join('')}</${n.tag}>`;
+  const cvor = (n, d) => {
+    const u = '\t'.repeat(d);
+    if (TEKST.has(n.tag)) return u + uRedu(n);
+    if (!n.deca.length) return `${u}<${n.tag}${atributi(n)}/>`;
+    return `${u}<${n.tag}${atributi(n)}>\n${n.deca.map(k => cvor(k, d + 1)).join('\n')}\n${u}</${n.tag}>`;
+  };
+  return d => model.deca.map(k => cvor(k, d)).join('\n');
+}
+
+function cssOblika(model) {
+  const grupe = new Map();
+  const obidji = n => {
+    if (n.kl && n.css.length) {
+      const kljuc = n.css.map(([k, v]) => `\t${k}: ${v};`).join('\n');
+      if (!grupe.has(kljuc)) grupe.set(kljuc, []);
+      grupe.get(kljuc).push('.' + n.kl);
+    }
+    (n.deca || []).forEach(obidji);
+  };
+  model.deca.forEach(obidji);
+  let br = 0;
+  const pravilo = [...grupe].map(([telo, sel]) => { br += sel.length; return `${sel.join(',\n')} {\n${telo}\n}`; }).join('\n\n');
+  return { css: pravilo, klasa: br };
+}
+
+/* ================= 6. Merenje: gde je crtež zaista ================= */
+async function izmeri(markup, css, vb) {
+  const s = 1000 / Math.max(vb[2], vb[3]);
+  const cw = Math.max(1, Math.round(vb[2] * s)), ch = Math.max(1, Math.round(vb[3] * s));
+  const src = `<svg xmlns="${SVGNS}" xmlns:xlink="${XLINK}" width="${cw}" height="${ch}" viewBox="${vb.slice(0, 4).join(' ')}" preserveAspectRatio="none"><style>${css}</style>${markup}</svg>`;
+  const url = URL.createObjectURL(new Blob([src], { type: 'image/svg+xml' }));
+  try {
+    const img = new Image();
+    await new Promise((ok, ne) => { img.onload = ok; img.onerror = ne; img.src = url; });
+    const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(img, 0, 0, cw, ch);
+    const p = g.getImageData(0, 0, cw, ch).data;
+    let x0 = cw, y0 = ch, x1 = -1, y1 = -1;
+    for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) if (p[(y * cw + x) * 4 + 3] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    if (x1 < 0) return { prazno: true };
+    return { x: vb[0] + x0 / s, y: vb[1] + y0 / s, w: (x1 + 1 - x0) / s, h: (y1 + 1 - y0) / s, s };
+  } catch (e) { return null; } finally { URL.revokeObjectURL(url); }
+}
+function bboxIzDom(markup, css) {
+  const d = document.createElement('div');
+  d.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden';
+  d.innerHTML = `<svg xmlns="${SVGNS}" width="2000" height="2000"><style>${css}</style><g>${markup}</g></svg>`;
+  document.body.appendChild(d);
+  try { const r = d.querySelector('svg > g').getBBox(); return r.width > 0 && r.height > 0 ? [r.x, r.y, r.width, r.height] : null; }
+  catch (e) { return null; } finally { d.remove(); }
+}
+
+/* ================= 7. Fajlovi za studente ================= */
+function napraviIndex(ime, veliki, mali, vb) {
+  return `<!DOCTYPE html>
+<html lang="sr">
+
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>${esc(ime)}</title>
+
+		<!-- Spoljni CSS fajl: tu su boje, veličine, hover i animacija -->
+		<link rel="stylesheet" href="stil.css">
+	</head>
+
+	<body>
+
+		<!-- MALI LOGO, gore levo. Ovo zaglavlje kopirajte i u ostale
+		     stranice sajta (grid.html, projekat.html…). Klik vodi na naslovnu. -->
+		<header>
+			<a href="index.html" class="znak" aria-label="Naslovna">
+				<svg class="logo mali" viewBox="${vb}">
+${mali}
+				</svg>
+			</a>
+		</header>
+
+		<!-- VELIKI LOGO, na sredini naslovne. Ceo SVG je link:
+		     promenite grid.html ako se vaša stranica sa radovima zove drugačije. -->
+		<main class="naslovna">
+			<a href="grid.html" aria-label="Uđi u portfolio">
+				<svg class="logo veliki" viewBox="${vb}">
+${veliki}
+				</svg>
+			</a>
+		</main>
+
+	</body>
+
+</html>
+`;
+}
+function napraviCss(ime, oblici, efekti) {
+  const ef = efekti.trim();
+  let s = `/* =========================================
+   Oživi SVG: ${ime}
+   Logo je dvaput u index.html: veliki na
+   sredini i mali gore levo. Kod oblika je isti,
+   a veličinu im daje CSS (klase .veliki i .mali).
+   ========================================= */
+
+
+/* =========================================
+   1. Stranica
+   ========================================= */
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background-color: #ffffff;
+}
+
+
+/* =========================================
+   2. Logo: isti SVG, dve veličine
+   ========================================= */
+
+.logo {
+	display: block;
+}
+
+.mali {
+	height: 32px;             /* zadajemo samo visinu… */
+	width: auto;              /* …a širinu brauzer izračuna iz viewBox-a */
+}
+
+.veliki {
+	width: min(70vw, 520px);  /* nikad šire od 520px, ni od 70% prozora */
+	height: auto;             /* visinu izračuna iz viewBox-a */
+	max-height: 70vh;         /* uspravan logo ne izlazi iz prozora */
+}
+
+
+/* =========================================
+   3. Zaglavlje i naslovna
+   ========================================= */
+
+header {
+	position: fixed;          /* mali logo ostaje gore i kad skrolujete */
+	top: 0;
+	left: 0;
+	padding: 28px 5vw;
+	z-index: 10;
+}
+
+.znak {
+	display: block;
+}
+
+.naslovna {
+	display: flex;
+	align-items: center;      /* veliki logo centriran po visini */
+	justify-content: center;  /* i po širini */
+	min-height: 100vh;        /* bar visoko koliko i prozor */
+	overflow: hidden;         /* kad se logo okreće, uglovi njegovog okvira izađu iz
+	                             prozora; bez ovoga bi trepnuo scroll bar */
+}
+
+
+/* =========================================
+   4. Efekti: hover i animacija
+   Pravila za .logo važe i za veliki i za mali.
+   ========================================= */
+
+${ef || '/* Bez efekata. */'}
+
+
+/* =========================================
+   5. Oblici iz crteža
+   Svaki oblik ima svoju klasu. Ovde menjajte
+   boje (fill), linije (stroke) i providnost.
+   ========================================= */
+
+${oblici || '/* Crtež nema boja: svi oblici su crni. */'}
+`;
+  if (/animation/.test(ef)) s += `
+
+/* =========================================
+   6. Manje pokreta (prefers-reduced-motion)
+   Ako je u sistemu uključeno "manje pokreta", brauzer to
+   javlja stranici. Tada bi ovo pravilo ugasilo animaciju:
+
+@media (prefers-reduced-motion: reduce) {
+	.logo {
+		animation: none;
+	}
+}
+
+   Pravilo je u komentaru, jer je na mnogim računarima u
+   učionicama ta opcija uključena, pa se animacija ne bi
+   videla. Na pravom sajtu je dobro uključiti ga.
+   ========================================= */
+`;
+  return s;
+}
+
+/* ================= 7b. Efekti: hover i animacije ================= */
+const HOVER = [
+  { id: 'bez', ime: 'Bez hovera', css: '' },
+  { id: 'providnost', ime: 'Providnost', css: `/* Hover: kad je miš iznad loga, on postane malo providan.
+   transition je na osnovnom pravilu, pa promena traje 0,4 s
+   i kad miš dođe i kad ode. */
+.logo {
+	transition: opacity 0.4s ease;
+}
+
+.logo:hover {
+	opacity: 0.8;
+}` },
+  { id: 'uvecanje', ime: 'Uvećanje', css: `/* Hover: logo se malo uveća.
+   scale je kraći zapis za transform: scale(), pa se
+   ne sudara sa animacijom koja koristi transform. */
+.logo {
+	transition: scale 0.3s ease;
+}
+
+.logo:hover {
+	scale: 1.1;
+}` },
+  { id: 'naginjanje', ime: 'Naginjanje', css: `/* Hover: logo se nagne ulevo.
+   rotate je kraći zapis za transform: rotate(). */
+.logo {
+	transition: rotate 0.3s ease;
+}
+
+.logo:hover {
+	rotate: -8deg;
+}` },
+  { id: 'podizanje', ime: 'Podizanje', css: `/* Hover: logo se podigne i baci senku.
+   translate pomera (0 vodoravno, -6% uspravno),
+   a drop-shadow pravi senku po obliku crteža. */
+.logo {
+	transition: translate 0.3s ease, filter 0.3s ease;
+}
+
+.logo:hover {
+	translate: 0 -6%;
+	filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.25));
+}` },
+  { id: 'vrtnja', ime: 'Okret', css: `/* Hover: logo napravi ceo krug dok je miš iznad njega,
+   i vrati se kad miš ode. */
+.logo {
+	transition: rotate 0.8s ease-in-out;
+}
+
+.logo:hover {
+	rotate: 360deg;
+}` },
+  { id: 'negativ', ime: 'Negativ', css: `/* Hover: boje se izvrnu, kao na negativu fotografije. */
+.logo {
+	transition: filter 0.3s ease;
+}
+
+.logo:hover {
+	filter: invert(1);
+}` }
+];
+const ANIM = [
+  { id: 'bez', ime: 'Bez animacije', css: '' },
+  { id: 'okret', ime: 'Okret', css: `/* Animacija: logo stoji, pa se s vremena na vreme okrene.
+   Od 0% do 85% vremena miruje, a od 85% do 100% napravi ceo krug. */
+.logo {
+	animation: okret 8s ease-in-out infinite;
+}
+
+@keyframes okret {
+	0%, 85% {
+		transform: rotate(0deg);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
+}` },
+  { id: 'puls', ime: 'Puls', css: `/* Animacija: logo se lagano širi i skuplja, kao da diše. */
+.logo {
+	animation: puls 2s ease-in-out infinite;
+}
+
+@keyframes puls {
+	0%, 100% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(1.06);
+	}
+}` },
+  { id: 'lebdenje', ime: 'Lebdenje', css: `/* Animacija: logo lebdi gore-dole.
+   Procenat je u odnosu na visinu loga, pa radi i za mali i za veliki. */
+.logo {
+	animation: lebdenje 3s ease-in-out infinite;
+}
+
+@keyframes lebdenje {
+	0%, 100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-6%);
+	}
+}` },
+  { id: 'ljuljanje', ime: 'Ljuljanje', css: `/* Animacija: logo se ljulja levo-desno.
+   alternate: ide od "from" do "to", pa nazad. */
+.logo {
+	animation: ljuljanje 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes ljuljanje {
+	from {
+		transform: rotate(-6deg);
+	}
+	to {
+		transform: rotate(6deg);
+	}
+}` },
+  { id: 'treptaj', ime: 'Treptaj', css: `/* Animacija: ceo logo se spljošti po visini, kao oko koje trepne.
+   Treptaj traje od 92% do 100% od 4 sekunde. */
+.logo {
+	animation: treptaj 4s infinite;
+}
+
+@keyframes treptaj {
+	0%, 92%, 100% {
+		transform: scaleY(1);
+	}
+	96% {
+		transform: scaleY(0.1);
+	}
+}` },
+  { id: 'skok', ime: 'Skok', css: `/* Animacija: logo skoči, pa se odmara. */
+.logo {
+	animation: skok 2s ease-in-out infinite;
+}
+
+@keyframes skok {
+	0%, 40%, 100% {
+		transform: translateY(0);
+	}
+	20% {
+		transform: translateY(-15%);
+	}
+}` },
+  { id: 'drmanje', ime: 'Drmanje', css: `/* Animacija: logo se s vremena na vreme kratko strese. */
+.logo {
+	animation: drmanje 5s infinite;
+}
+
+@keyframes drmanje {
+	0%, 84%, 100% {
+		transform: translateX(0);
+	}
+	87%, 93% {
+		transform: translateX(-4%);
+	}
+	90%, 96% {
+		transform: translateX(4%);
+	}
+}` },
+  { id: 'pojava', ime: 'Pojavljivanje', css: `/* Animacija: logo se pojavi jednom, kad se stranica učita.
+   Nema "infinite", a "both" čuva početno i krajnje stanje. */
+.logo {
+	animation: pojava 1s ease-out both;
+}
+
+@keyframes pojava {
+	from {
+		opacity: 0;
+		transform: scale(0.8);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}`, demo: `.logo { animation: pojava-demo 2.4s ease-out infinite; }
+@keyframes pojava-demo { 0% { opacity: 0; transform: scale(0.8); } 40%, 100% { opacity: 1; transform: scale(1); } }` },
+  { id: 'duga', ime: 'Duga', css: `/* Animacija: boje loga putuju kroz ceo krug boja.
+   (Crno, belo i sivo se ne menjaju.) */
+.logo {
+	animation: duga 6s linear infinite;
+}
+
+@keyframes duga {
+	from {
+		filter: hue-rotate(0deg);
+	}
+	to {
+		filter: hue-rotate(360deg);
+	}
+}` }
+];
+const GRUPE = { hover: HOVER, anim: ANIM };
+const skopiraj = (css, sel) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\.logo(:hover)?(?![\w-])/g, (m, h) => h ? `${sel}:hover .logo, ${sel}:focus-visible .logo` : `${sel} .logo`);
+
+/* ================= 8. Glavni tok ================= */
+const stanje = { izvor: null, rez: null, tab: 'html', merenja: new Map() };
+window.__ozivi = stanje;
+const opcije = () => ({ skrati: $('#o-skrati').checked, prefiks: slug($('#o-prefiks').value) });
+
+async function ozivi() {
+  const iz = stanje.izvor; if (!iz) return;
+  const o = opcije();
+  const b = { izAtributa: 0, izKlasa: 0, izStyle: 0, illustrator: 0, skripte: 0, svgFont: false, nepoznato: new Set(), spoljne: new Set(), ugradjeno: 0, slike: 0, tekst: 0, oblici: 0, imenovani: 0, bezImena: 0, reference: 0, entiteti: 0, blago: false, fontovi: false };
+  const bel = [];
+  try {
+    const svg = parsiraj(iz.tekst, b);
+    const model = analiziraj(svg, o.prefiks, b);
+    const ser = serijalizuj(model, '');
+    const { css: oblikCss, klasa } = cssOblika(model);
+    let vb = viewBoxIz(svg), vbIzvor = vb ? (vb[4] || 'vb') : null;
+    if (!vb) { const bb = bboxIzDom(ser(0), oblikCss); if (!bb) throw new Greska('U crtežu nema ničega što može da se nacrta.'); vb = bb; vbIzvor = 'bbox'; }
+    vb = vb.slice(0, 4);
+    const pocetni = vb.slice();
+    let mer = null;
+    if (o.skrati) {
+      const kljuc = iz.tekst + '|' + o.prefiks;
+      if (!stanje.merenja.has(kljuc)) stanje.merenja.set(kljuc, await izmeri(ser(0), oblikCss, vb));
+      mer = stanje.merenja.get(kljuc);
+      if (mer && !mer.prazno) {
+        // Skraćujemo samo kad je artboard očigledno prevelik (crtež zauzima manje od 60% površine),
+        // a brojeve zaokružujemo na cele jedinice, da viewBox bude čitljiv (npr. "144 54 557 441").
+        const marg = Math.max(2 / mer.s, 0.02 * Math.max(mer.w, mer.h));
+        const k = Math.max(mer.w, mer.h) >= 40 ? 1 : 10;
+        const nx = Math.floor((mer.x - marg) * k) / k, ny = Math.floor((mer.y - marg) * k) / k;
+        const nw = Math.ceil((mer.x + mer.w + marg - nx) * k) / k, nh = Math.ceil((mer.y + mer.h + marg - ny) * k) / k;
+        const vise = mer.w * mer.h < 0.6 * vb[2] * vb[3];
+        if (vise) vb = [nx, ny, nw, nh];
+      }
+    }
+    if (stanje.izvor !== iz) return;
+    const vbTekst = vb.map(broj).join(' ');
+    const veliki = serijalizuj(model, 'veliki-')(5), mali = serijalizuj(model, 'mali-')(5);
+    const ime = iz.ime.replace(/\.(svgz?|txt)$/i, '') || 'logo';
+    const html = napraviIndex(ime, veliki, mali, vbTekst);
+    const css = napraviCss(iz.ime, oblikCss, $('#ed').value);
+    stanje.osnova = { ime: iz.ime, oblikCss };
+    // male kopije loga za kartice sa efektima
+    const mini = `<svg xmlns="${SVGNS}" xmlns:xlink="${XLINK}" width="${broj(vb[2])}" height="${broj(vb[3])}" viewBox="${vbTekst}"><style>${oblikCss}</style>${ser(0)}</svg>`;
+    if (stanje.miniUrl) URL.revokeObjectURL(stanje.miniUrl);
+    stanje.miniUrl = URL.createObjectURL(new Blob([mini], { type: 'image/svg+xml' }));
+    document.querySelectorAll('img.mini').forEach(im => { im.src = stanje.miniUrl; });
+    const sveKlase = []; const skupi = n => { if (n.kl) sveKlase.push(n.kl); (n.deca || []).forEach(skupi); }; model.deca.forEach(skupi);
+    $('#cipovi').innerHTML = ['logo', 'veliki', 'mali', ...new Set(sveKlase)].slice(0, 40).map(k => `<button type="button" data-k="${escA(k)}">.${esc(k)}</button>`).join('');
+    const ise = n => n.replace(/^\t{5}/gm, '\t');
+    const samoV = `<svg class="logo veliki" viewBox="${vbTekst}">\n${ise(veliki)}\n</svg>`;
+    const samoM = `<svg class="logo mali" viewBox="${vbTekst}">\n${ise(mali)}\n</svg>`;
+    const posle = new Blob([samoV]).size;
+    stanje.rez = { html, css, samoV, samoM, ime: slug(ime) || 'logo' };
+
+    // beleške
+    const opis = [iz.kompresovan ? 'kompresovan SVG (.svgz)' : null, /tiny/i.test(svg.getAttribute('baseProfile') || '') ? 'SVG Tiny ' + (svg.getAttribute('version') || '') : (svg.getAttribute('version') ? 'SVG ' + svg.getAttribute('version') : null), iz.kodiranje && !/^utf-8$/i.test(iz.kodiranje) ? 'kodiranje ' + iz.kodiranje.toUpperCase() : null].filter(Boolean);
+    const visak = [];
+    if (/<\?xml/i.test(iz.tekst)) visak.push('<?xml … ?>');
+    if (/<!DOCTYPE/i.test(iz.tekst)) visak.push('<!DOCTYPE …>');
+    if (/<!--/.test(iz.tekst)) visak.push('komentar');
+    for (const a of ['version', 'baseProfile', 'id', 'x', 'y', 'width', 'height', 'xmlns', 'xmlns:xlink', 'xml:space']) if (svg.hasAttribute(a)) visak.push(a === 'id' ? `id="${svg.getAttribute('id')}"` : a);
+    if (/enable-background/.test(svg.getAttribute('style') || '')) visak.push('enable-background');
+    if (svg.querySelector('metadata, title, desc')) visak.push('metadata/title');
+    bel.push(['ok', `Pročitan <b>${esc(iz.ime)}</b>${opis.length ? ' (' + esc(opis.join(', ')) + ')' : ''}. ` + (visak.length ? `Obrisan višak koji HTML-u ne treba: ${visak.map(v => '<code>' + esc(v) + '</code>').join(', ')}.` : 'Fajl je već bio čist.')]);
+    if (b.blago) bel.push(['paznja', 'Fajl nije bio ispravan XML (možda je ručno menjan), pa je pročitan blažim pravilima. Proverite da li pregled liči na original.']);
+    if (b.entiteti) bel.push(['ok', `Stilovi zapisani kao entiteti (<code>&amp;st0;</code>, ukupno ${b.entiteti}) su razrešeni.`]);
+    const izvori = [b.izAtributa && 'atributa (<code>fill="…"</code>)', b.izKlasa && 'unutrašnjeg CSS-a (<code>.st0</code>, <code>.st1</code>…)', b.izStyle && 'atributa <code>style</code>'].filter(Boolean);
+    if (izvori.length) bel.push(['ok', `Boje i linije prebačene su u <b>stil.css</b>, iz ${izvori.join(', ')}. U SVG-u su ostali samo oblici, klase i <code>viewBox</code>.`]);
+    if (b.illustrator > 200) bel.push(['ok', `Obrisani su podaci za uređivanje u Illustratoru (Preserve Illustrator Editing Capabilities), oko ${kb(b.illustrator)}.`]);
+    if (vbIzvor === 'wh') bel.push(['paznja', 'SVG nije imao <code>viewBox</code>, pa je napravljen iz <code>width</code> i <code>height</code>. Sledeći put uključite <i>Responsive</i> pri izvozu.']);
+    if (vbIzvor === 'bbox') bel.push(['paznja', 'SVG nije imao ni <code>viewBox</code> ni veličinu, pa je <code>viewBox</code> izračunat iz granica crteža.']);
+    if (mer?.prazno) bel.push(['paznja', 'Na artboardu se ništa ne vidi. Da li je crtež van artborda ili potpuno providan?']);
+    else if (o.skrati && vb !== pocetni && vb.join() !== pocetni.join()) bel.push(['ok', `Artboard je bio mnogo veći od crteža, pa je <code>viewBox</code> skraćen: <code>${pocetni.map(broj).join(' ')}</code> → <code>${vbTekst}</code>. Isti <code>viewBox</code> imaju i veliki i mali logo. Logo se zato ne smanjuje zbog praznog prostora, a okreće se oko svoje sredine.`]);
+    else if (o.skrati && mer === null) bel.push(['paznja', 'Granice crteža nisu mogle da se izmere u ovom brauzeru, pa je <code>viewBox</code> ostao isti.']);
+    if (b.imenovani && !b.bezImena) bel.push(['ok', 'Imena slojeva postala su klase. Bravo za imenovane slojeve!']);
+    else if (b.bezImena) bel.push([b.imenovani ? 'ok' : 'paznja', `${b.imenovani ? 'Imenovani slojevi postali su klase, a o' : 'O'}blici bez imena dobili su opšta imena (<code>krug-1</code>, <code>putanja-2</code>…). Savet: imenujte slojeve u panelu Layers, pa izvezite ponovo sa <i>Object IDs: Layer Names</i>.`]);
+    if (b.reference) bel.push(['ok', `Gradijenti, isečci i simboli (${b.reference}) dobili su posebna imena za veliki (<code>veliki-…</code>) i mali logo (<code>mali-…</code>), da se ne sudaraju na istoj stranici.`]);
+    if (b.tekst) bel.push(['paznja', `Tekst nije pretvoren u krive (${b.tekst}). Na drugom računaru font može da izgleda drugačije. U Illustratoru: Type › Create Outlines, pa izvezite ponovo.`]);
+    if (b.svgFont || b.fontovi) bel.push(['paznja', 'Fontovi ugrađeni u SVG (Fonts: SVG) su obrisani: brauzeri ih ne prikazuju. Pretvorite tekst u krive.']);
+    if (b.spoljne.size) bel.push(['paznja', `Crtež koristi spoljnu sliku: ${[...b.spoljne].map(s => '<code>' + esc(s) + '</code>').join(', ')}. Stavite je u isti folder kao index.html, ili pri izvozu izaberite <i>Image Location: Embed</i>.`]);
+    if (b.ugradjeno > 20000) bel.push(['paznja', `U crtežu je ugrađena rasterska slika (${kb(b.ugradjeno)}). Logo bi trebalo da bude vektor.`]);
+    if (b.skripte) bel.push(['paznja', 'Iz SVG-a je obrisan JavaScript (skripte i atributi poput <code>onclick</code>).']);
+    if (b.nepoznato.size) bel.push(['paznja', `Neki elementi su izostavljeni: ${[...b.nepoznato].map(s => '<code>' + esc(s) + '</code>').join(', ')}.`]);
+    if (b.oblici > 400) bel.push(['paznja', `Crtež ima ${b.oblici} oblika, pa je kod dugačak. Probajte Object › Path › Simplify ili manje detalja.`]);
+    if (!b.oblici) bel.push(['paznja', 'U crtežu nema oblika. Da li je izvezen pravi artboard?']);
+
+    $('#b-oblici').textContent = b.oblici;
+    $('#b-klase').textContent = klasa;
+    $('#b-kb').textContent = `${kb(iz.velicina)} → ${kb(posle)}`;
+    $('#ime-fajla').textContent = `${stanje.rez.ime}/index.html`;
+    prikaziBeleske(bel);
+    osveziPregled();
+    prikaziKod();
+  } catch (e) {
+    console.error(e);
+    prikaziBeleske([['greska', esc(e instanceof Greska ? e.message : 'Nešto nije u redu sa ovim fajlom: ' + (e.message || e))]]);
+  }
+}
+
+function prikaziBeleske(l) { $('#beleske').innerHTML = l.map(([k, t]) => `<li class="${k}">${t}</li>`).join(''); }
+
+function osveziPregled() {
+  const r = stanje.rez; if (!r) return;
+  const doc = r.html.replace('<link rel="stylesheet" href="stil.css">', `<style id="stil">${r.css}</style>`).replace(/(<a\b[^>]*\shref=")[^"]*(")/g, '$1#$2');
+  $('#pregled').srcdoc = doc;
+}
+
+/* Efekti: kartice, editor, primena */
+function napraviKartice() {
+  let demo = '';
+  for (const [g, lista] of Object.entries(GRUPE)) {
+    $('#k-' + g).innerHTML = lista.map(e => `<button type="button" class="kartica k-${g}-${e.id}" role="radio" aria-checked="${stanje.efekti[g] === e.id}" data-g="${g}" data-id="${e.id}"><span class="mini-okvir"><img class="logo mini" alt=""></span><span>${esc(e.ime)}</span></button>`).join('');
+    for (const e of lista) if (e.css) demo += skopiraj(e.demo || e.css, `.k-${g}-${e.id}`) + '\n';
+  }
+  const st = document.createElement('style'); st.textContent = demo; document.head.appendChild(st);
+}
+function kodIzIzbora() {
+  const h = HOVER.find(e => e.id === stanje.efekti.hover).css, a = ANIM.find(e => e.id === stanje.efekti.anim).css;
+  return [h, a].filter(Boolean).join('\n\n\n') || '/* Bez efekata. Ovde možete da napišete svoj :hover ili @keyframes. */';
+}
+function izaberi(g, id) {
+  if (stanje.rucno && $('#ed').value.trim()) { stanje.zapamceni = $('#ed').value; $('#ed-vrati').hidden = false; }
+  stanje.efekti[g] = id;
+  document.querySelectorAll(`#k-${g} .kartica`).forEach(k => k.setAttribute('aria-checked', k.dataset.id === id));
+  $('#ed').value = kodIzIzbora();
+  stanje.rucno = false;
+  edStanje(stanje.zapamceni ? 'Kod je zamenjen izabranim efektima. Vaš prethodni kod vraća dugme „Vrati moj kod“.' : '');
+  primeniEfekte();
+}
+function edStanje(t, paznja) { const e = $('#ed-stanje'); e.textContent = t; e.classList.toggle('paznja', !!paznja); }
+function primeniEfekte() {
+  const r = stanje.rez, o = stanje.osnova; if (!r || !o) return;
+  const ef = $('#ed').value;
+  r.css = napraviCss(o.ime, o.oblikCss, ef);
+  const otv = (ef.match(/\{/g) || []).length, zat = (ef.match(/\}/g) || []).length;
+  if (otv !== zat) edStanje(`Proverite vitičaste zagrade: otvorenih { ima ${otv}, zatvorenih } ima ${zat}.`, true);
+  else if (stanje.rucno) edStanje('Menjate kod ručno. Pregled se osvežava dok kucate.');
+  let ok = false;
+  try { const st = $('#pregled').contentDocument?.getElementById('stil'); if (st) { st.textContent = r.css; ok = true; } } catch (e) {}
+  if (!ok) osveziPregled();
+  if (stanje.tab === 'css') prikaziKod();
+}
+
+/* ================= 9. Kod i bojenje ================= */
+function bojiHtml(src) {
+  return src.replace(/<!--[\s\S]*?-->|<\/?[A-Za-z][^>]*>|[^<]+|</g, tok => {
+    if (tok.startsWith('<!--')) return `<span class="k">${esc(tok)}</span>`;
+    const m = tok.match(/^(<\/?)([A-Za-z][\w:.-]*)([\s\S]*?)(\/?>)$/);
+    if (!m) return esc(tok);
+    const at = esc(m[3]).replace(/([\w:.-]+)(=)("[^"]*")/g, '<span class="a">$1</span>$2<span class="v">$3</span>');
+    return `<span class="t">${esc(m[1] + m[2])}</span>${at}<span class="t">${esc(m[4])}</span>`;
+  });
+}
+function bojiCss(src) {
+  return src.replace(/\/\*[\s\S]*?\*\/|[^{};\/]+(?=\{)|[\w-]+\s*:[^;{}]*;?|[\s\S]/g, tok => {
+    if (tok.startsWith('/*')) return `<span class="k">${esc(tok)}</span>`;
+    if (/^[\w-]+\s*:/.test(tok) && !/\{/.test(tok)) { const i = tok.indexOf(':'); return `<span class="a">${esc(tok.slice(0, i))}</span>${esc(tok.slice(i))}`; }
+    if (tok.length > 1 && !/[;:]$/.test(tok.trim())) return `<span class="t">${esc(tok)}</span>`;
+    return esc(tok);
+  });
+}
+function blokovi() {
+  const r = stanje.rez; if (!r) return [];
+  if (stanje.tab === 'css') return [{ opis: 'Ceo stil: raspored, veličine, hover, animacija i boje svakog oblika.', tekst: r.css, css: true }];
+  if (stanje.tab === 'logo') return [
+    { naslov: 'Veliki logo', opis: 'za naslovnu, na sredini stranice', tekst: r.samoV },
+    { naslov: 'Mali logo', opis: 'za zaglavlje svih stranica, gore levo', tekst: r.samoM }
+  ];
+  return [{ opis: 'Cela naslovna: mali logo u zaglavlju i veliki na sredini. Ide u folder sa stil.css.', tekst: r.html }];
+}
+function prikaziKod() {
+  const bl = blokovi();
+  const uvod = stanje.tab === 'logo' ? '<p class="uvod">Kod je isti, razlikuje se samo klasa: <code>veliki</code> ili <code>mali</code>. Veličinu određuje stil.css.</p>' : '';
+  $('#kod-blokovi').innerHTML = uvod + bl.map((b, i) => `<div class="kod-okvir">
+      <p class="opis">${b.naslov ? `<b>${b.naslov}</b>, ` : ''}${b.opis}</p>
+      <button class="dug kopiraj" type="button" data-i="${i}">Kopiraj</button>
+      <pre><code>${b.tekst.length > 300000 ? esc(b.tekst) : (b.css ? bojiCss(b.tekst) : bojiHtml(b.tekst))}</code></pre>
+    </div>`).join('');
+}
+
+/* ================= 10. Kopiranje i preuzimanje ================= */
+const poruka = t => { $('#poruka').textContent = t; };
+async function kopiraj(t) {
+  try { await navigator.clipboard.writeText(t); return true; }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} ta.remove(); return ok;
+  }
+}
+let preuzimanja = null;
+const uClaudeu = !!(window.claude && typeof window.claude.use === 'function');
+if (uClaudeu) preuzimanja = window.claude.use('downloads').catch(() => null);
+async function sacuvaj(ime, podaci) {
+  if (uClaudeu) {
+    poruka('Pripremam fajl…');
+    const ns = await preuzimanja;
+    if (!ns) { poruka('Ovde preuzimanje nije dostupno. Kopirajte kod dugmetom Kopiraj i sačuvajte ga u Sublime Textu.'); return; }
+    try { await ns.save({ filename: ime, data: podaci }); poruka(`Sačuvano: ${ime}`); }
+    catch (e) { poruka(e?.code === 'declined' ? 'Preuzimanje je otkazano.' : 'Preuzimanje nije uspelo. Kopirajte kod dugmetom Kopiraj.'); }
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(podaci instanceof Blob ? podaci : new Blob([podaci], { type: 'text/plain' }));
+  a.download = ime; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  poruka(`Preuzeto: ${ime}`);
+}
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = d => { let c = 0xffffffff; for (let i = 0; i < d.length; i++) c = CRC[(c ^ d[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+function zip(fajlovi) {
+  const enc = new TextEncoder(), delovi = [], centar = []; let pom = 0;
+  const d = new Date(), vreme = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), datum = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  for (const f of fajlovi) {
+    const ime = enc.encode(f.ime), pod = enc.encode(f.tekst), crc = crc32(pod);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(10, vreme, true); h.setUint16(12, datum, true);
+    h.setUint32(14, crc, true); h.setUint32(18, pod.length, true); h.setUint32(22, pod.length, true); h.setUint16(26, ime.length, true);
+    delovi.push(new Uint8Array(h.buffer), ime, pod);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(12, vreme, true); c.setUint16(14, datum, true);
+    c.setUint32(16, crc, true); c.setUint32(20, pod.length, true); c.setUint32(24, pod.length, true); c.setUint16(28, ime.length, true); c.setUint32(42, pom, true);
+    centar.push(new Uint8Array(c.buffer), ime);
+    pom += 30 + ime.length + pod.length;
+  }
+  const vel = centar.reduce((s, a) => s + a.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, fajlovi.length, true); e.setUint16(10, fajlovi.length, true); e.setUint32(12, vel, true); e.setUint32(16, pom, true);
+  return new Blob([...delovi, ...centar, new Uint8Array(e.buffer)], { type: 'application/zip' });
+}
+
+/* ================= 11. Događaji ================= */
+async function ucitajFajl(f, ukupno) {
+  try {
+    const info = await procitajFajl(f);
+    stanje.izvor = { ...info, ime: f.name };
+    postaviOriginal(info.tekst);
+    await ozivi();
+    if (ukupno > 1) poruka(`Ubačeno je ${ukupno} fajlova; obrađen je prvi: ${f.name}.`);
+  } catch (e) {
+    prikaziBeleske([['greska', esc(e instanceof Greska ? e.message : 'Fajl ne može da se pročita: ' + (e.message || e))]]);
+  }
+}
+let origUrl = null;
+function postaviOriginal(tekst) {
+  if (origUrl) URL.revokeObjectURL(origUrl);
+  origUrl = URL.createObjectURL(new Blob([tekst.replace(/^\uFEFF/, '').replace(/^\s*<\?xml[\s\S]*?\?>/, '')], { type: 'image/svg+xml' }));
+  $('#orig').src = origUrl;
+}
+function ucitajTekst(tekst, ime) {
+  stanje.izvor = { tekst, ime, velicina: new Blob([tekst]).size, kodiranje: 'utf-8' };
+  postaviOriginal(tekst);
+  ozivi();
+}
+
+$('#fajl').addEventListener('change', e => { const f = e.target.files; if (f.length) ucitajFajl(f[0], f.length); e.target.value = ''; });
+const zona = $('#spust');
+['dragenter', 'dragover'].forEach(t => zona.addEventListener(t, e => { e.preventDefault(); zona.classList.add('preko'); }));
+['dragleave', 'drop'].forEach(t => zona.addEventListener(t, () => zona.classList.remove('preko')));
+window.addEventListener('dragover', e => e.preventDefault());
+window.addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer?.files; if (f && f.length) ucitajFajl(f[0], f.length); });
+document.querySelectorAll('[data-primer]').forEach(d => d.addEventListener('click', () => { const p = PRIMERI[d.dataset.primer]; ucitajTekst(p.tekst, p.ime); }));
+$('#ozivi-kod').addEventListener('click', () => { const t = $('#kod-ulaz').value.trim(); if (t) ucitajTekst(t, 'nalepljeni-kod.svg'); });
+$('#o-skrati').addEventListener('change', ozivi);
+document.querySelectorAll('.kartice').forEach(k => k.addEventListener('click', e => { const d = e.target.closest('.kartica'); if (d) izaberi(d.dataset.g, d.dataset.id); }));
+let edTajmer;
+$('#ed').addEventListener('input', () => { stanje.rucno = true; clearTimeout(edTajmer); edTajmer = setTimeout(primeniEfekte, 250); });
+$('#ed').addEventListener('keydown', e => {
+  if (e.key !== 'Tab' || e.shiftKey) return;
+  e.preventDefault();
+  const t = e.target, a = t.selectionStart;
+  t.setRangeText('\t', a, t.selectionEnd, 'end');
+  t.dispatchEvent(new Event('input'));
+});
+$('#ed-vrati').addEventListener('click', () => {
+  if (stanje.zapamceni == null) return;
+  $('#ed').value = stanje.zapamceni; stanje.zapamceni = null; stanje.rucno = true;
+  $('#ed-vrati').hidden = true;
+  document.querySelectorAll('.kartica').forEach(k => k.setAttribute('aria-checked', 'false'));
+  edStanje('Vaš kod je vraćen.');
+  primeniEfekte();
+});
+$('#cipovi').addEventListener('click', e => {
+  const d = e.target.closest('[data-k]'); if (!d) return;
+  const t = $('#ed'), umetak = `\n\n.${d.dataset.k} {\n\t\n}\n`;
+  const kraj = t.value.length;
+  t.setRangeText(umetak, kraj, kraj, 'end');
+  const kursor = kraj + umetak.length - 3;
+  t.focus(); t.setSelectionRange(kursor, kursor);
+  t.scrollTop = t.scrollHeight;
+  t.dispatchEvent(new Event('input'));
+});
+let tajmer; $('#o-prefiks').addEventListener('input', () => { clearTimeout(tajmer); tajmer = setTimeout(ozivi, 300); });
+document.querySelectorAll('[data-tab]').forEach(d => d.addEventListener('click', () => {
+  stanje.tab = d.dataset.tab;
+  document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', x === d));
+  prikaziKod();
+}));
+document.querySelectorAll('[data-w]').forEach(d => d.addEventListener('click', () => {
+  $('#pregled').style.width = d.dataset.w;
+  document.querySelectorAll('[data-w]').forEach(x => x.setAttribute('aria-pressed', x === d));
+}));
+$('#kod-blokovi').addEventListener('click', async e => {
+  const d = e.target.closest('.kopiraj'); if (!d) return;
+  const b = blokovi()[+d.dataset.i]; if (!b) return;
+  poruka(await kopiraj(b.tekst) ? `Kopirano${b.naslov ? ': ' + b.naslov.toLowerCase() : ''}. Nalepite kod u Sublime Text.` : 'Kopiranje nije uspelo: označite kod mišem i kopirajte ga.');
+});
+$('#dl-html').addEventListener('click', () => stanje.rez && sacuvaj('index.html', stanje.rez.html));
+$('#dl-css').addEventListener('click', () => stanje.rez && sacuvaj('stil.css', stanje.rez.css));
+$('#dl-zip').addEventListener('click', () => {
+  const r = stanje.rez; if (!r) return;
+  sacuvaj(`${r.ime}.zip`, zip([{ ime: `${r.ime}/index.html`, tekst: r.html }, { ime: `${r.ime}/stil.css`, tekst: r.css }]));
+});
+
+stanje.efekti = { hover: 'providnost', anim: 'okret' };
+napraviKartice();
+$('#ed').value = kodIzIzbora();
+ucitajTekst(PRIMERI.oko.tekst, PRIMERI.oko.ime);
+}
+</script>
+</body>
+</html>
