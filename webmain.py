@@ -507,15 +507,15 @@ def myflagsave():
     return json.dumps({"info": "success"})
 
 
-@app.route('/_myflagdelete')
-def myflagdelete():
-    mf.delete_data(request.args.get('vector'))
-    return json.dumps({"info": "success"})
-
-@app.route('/_myflagdeleteall')
-def myflagdeleteall():
-    mf.delete_all_data()
-    return json.dumps({"info": "success"})
+# @app.route('/_myflagdelete')
+# def myflagdelete():
+#     mf.delete_data(request.args.get('vector'))
+#     return json.dumps({"info": "success"})
+#
+# @app.route('/_myflagdeleteall')
+# def myflagdeleteall():
+#     mf.delete_all_data()
+#     return json.dumps({"info": "success"})
 
 
 @app.route('/_myflaggenerate')
