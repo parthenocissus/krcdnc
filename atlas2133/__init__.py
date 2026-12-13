@@ -286,7 +286,7 @@ def _iz_forme(forma, p):
     """Polja priče iz admin forme (urednik sme sve, ali se i dalje čisti)."""
     novo = {}
     novo["zvuk"] = PR.jedan_red(forma.get("zvuk"), 40) or p.get("zvuk", "")
-    novo["tekst"] = PR.ocisti(forma.get("tekst"), 30000)
+    novo["tekst"] = PR.u_latinicu(PR.ocisti(forma.get("tekst"), 30000))   # čuva se latinicom
     try:
         cuje = json.loads(forma.get("cuje") or "[]")
     except ValueError:
@@ -299,7 +299,7 @@ def _iz_forme(forma, p):
         except ValueError:
             novo[k] = None
     for k, n in (("grad", 60), ("kraj", 60), ("pise", 60)):
-        novo[k] = PR.jedan_red(forma.get(k), n)
+        novo[k] = PR.u_latinicu(PR.jedan_red(forma.get(k), n))
     try:
         novo["link"] = PR.normalizuj_link(forma.get("link"))
     except PR.Greska:

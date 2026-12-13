@@ -170,9 +170,10 @@
 
   var pregledTajmer;
   function proveri() {
-    var tekst = $("[name=tekst]").value;
-    var ime = $("[name=pise]").value.trim();
-    var grad = $("[name=grad]").value.trim();
+    // pisac može da kuca i ćirilicom: pravila se proveravaju na latiničnoj verziji
+    var tekst = A.uLatinicu($("[name=tekst]").value);
+    var ime = A.uLatinicu($("[name=pise]").value.trim());
+    var grad = A.uLatinicu($("[name=grad]").value.trim());
     var brojReci = reci(tekst);
 
     var ok = [];
@@ -221,15 +222,15 @@
   /* ---------- slanje ---------- */
   function posalji(e) {
     e.preventDefault();
-    var tekst = $("[name=tekst]").value;
+    var tekst = A.uLatinicu($("[name=tekst]").value);   // čuva se latinicom
     var cuje = pomenuti(tekst);                 // samo zvuci koji se zaista pominju
     var zapis = {
       zvuk: stanje.naslov,
       cuje: cuje,
       tekst: A.oznaciZvuke(tekst, cuje),          // link na prvom pominjanju
-      pise: $("[name=pise]").value.trim(),
-      grad: $("[name=grad]").value.trim(),
-      kraj: $("[name=kraj]").value.trim(),
+      pise: A.uLatinicu($("[name=pise]").value.trim()),
+      grad: A.uLatinicu($("[name=grad]").value.trim()),
+      kraj: A.uLatinicu($("[name=kraj]").value.trim()),
       link: normalizujLink($("[name=link]").value),
       lat: Math.round(stanje.lat * 500) / 500,   // ~200 m
       lng: Math.round(stanje.lng * 500) / 500

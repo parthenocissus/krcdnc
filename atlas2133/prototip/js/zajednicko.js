@@ -14,6 +14,26 @@
     });
   }
 
+  /* Ćirilica → latinica. Priče se čuvaju latinicom (kao i naslovi-zvuci),
+     a čitalac ih vidi pismom koje izabere. Pisac može da kuca i ćirilicom. */
+  var CIR = {
+    "А":"A","Б":"B","В":"V","Г":"G","Д":"D","Ђ":"Đ","Е":"E","Ж":"Ž","З":"Z","И":"I","Ј":"J","К":"K","Л":"L","Љ":"Lj",
+    "М":"M","Н":"N","Њ":"Nj","О":"O","П":"P","Р":"R","С":"S","Т":"T","Ћ":"Ć","У":"U","Ф":"F","Х":"H","Ц":"C","Ч":"Č","Џ":"Dž","Ш":"Š",
+    "а":"a","б":"b","в":"v","г":"g","д":"d","ђ":"đ","е":"e","ж":"ž","з":"z","и":"i","ј":"j","к":"k","л":"l","љ":"lj",
+    "м":"m","н":"n","њ":"nj","о":"o","п":"p","р":"r","с":"s","т":"t","ћ":"ć","у":"u","ф":"f","х":"h","ц":"c","ч":"č","џ":"dž","ш":"š"
+  };
+  function uLatinicu(s) {
+    s = String(s == null ? "" : s);
+    if (!/[\u0400-\u04FF]/.test(s)) return s;
+    return s.replace(/[\u0400-\u04FF]/g, function (c, i) {
+      var l = CIR[c];
+      if (!l) return c;
+      // Љ, Њ, Џ u reči pisanoj velikim slovima: LJ, NJ, DŽ
+      if (l.length === 2 && /[\u0400-\u042F]/.test(s.charAt(i + 1) || "")) return l.toUpperCase();
+      return l;
+    });
+  }
+
   function bezKvacica(s) {
     return s.toLowerCase().replace(/č|ć/g, "c").replace(/š/g, "s").replace(/ž/g, "z").replace(/đ/g, "dj");
   }
@@ -110,7 +130,8 @@
      pištaljka → pištaljk… (pištaljku, pištaljkom), lavež → lavež… */
   function koren(zvuk) {
     var z = zvuk.toLowerCase();
-    return (z.length > 4 && /[aeiou]$/.test(z)) ? z.slice(0, -1) : z;
+    // i kratki zvuci: kiša → kiš… (kišu, kišom), bura → bur… (buru)
+    return (z.length >= 4 && /[aeiou]$/.test(z)) ? z.slice(0, -1) : z;
   }
 
   function nadjiZvuk(tekst, zvuk) {
@@ -118,7 +139,8 @@
     var re = /[A-Za-zČĆŠŽĐčćšžđ]+/g, m;
     while ((m = re.exec(tekst))) {
       var rec = bezKvacica(m[0]);
-      if (rec.indexOf(k) === 0 && rec.length <= k.length + 4) return { rec: m[0], index: m.index };
+      // kratak koren (kiš…) sme da dobije najviše dva slova, da „kiseli“ ne bi bio „kiša“
+      if (rec.indexOf(k) === 0 && rec.length <= k.length + (k.length <= 3 ? 2 : 4)) return { rec: m[0], index: m.index };
     }
     return null;
   }
@@ -164,7 +186,7 @@
 
   window.Atlas = {
     zapisi: A.zapisi, gradovi: A.gradovi, recnik: RECNIK,
-    esc: esc, bezKvacica: bezKvacica, poId: poId, poZvuku: poZvuku, linkPrice: linkPrice,
+    esc: esc, bezKvacica: bezKvacica, uLatinicu: uLatinicu, poId: poId, poZvuku: poZvuku, linkPrice: linkPrice,
     url: url, naServeru: naServeru, linkZapisi: linkZapisi,
     trenutniId: trenutniId, zauzeti: zauzeti, slobodni: slobodni, pozvani: pozvani, kojeCuju: kojeCuju,
     udaljenostKm: udaljenostKm, km: km, genitiv: genitiv, mesto: mesto, koordinate: koordinate, broj: broj,

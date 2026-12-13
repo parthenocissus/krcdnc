@@ -100,7 +100,7 @@
      ovo je samo podsetnik. */
   function proveri(p) {
     var A = window.Atlas, S = window.AdminStanje;
-    var plain = bezOznaka(p.tekst);
+    var plain = A.uLatinicu(bezOznaka(p.tekst));
     var out = [];
 
     var uLeksikonu = S.stanje.leksikon.indexOf(p.zvuk) !== -1;
