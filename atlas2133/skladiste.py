@@ -117,6 +117,7 @@ def nadji(id_, price=None):
 
 def sacuvaj_pricu(p):
     """Upisuje priču u folder njenog statusa i briše je iz ostalih foldera."""
+    pripremi_folder()
     id_ = p["id"]
     if not re.match(r"^[a-z0-9-]+$", id_):
         raise ValueError("loš id priče: %r" % id_)
