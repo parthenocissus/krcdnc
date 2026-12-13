@@ -1,0 +1,131 @@
+{# Napravio atlas2133/alat/prevedi.py od prototipa. Ne menjaj ručno: menja se prototip, pa ponovo prevedi. #}
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O atlasu · 21:33</title>
+  <meta name="description" content="Interaktivni atlas priča o istorijskom minutu: 25. oktobar 2026, 21:33.">
+  <link rel="stylesheet" href="{{ url_for('atlas2133.static', filename='css/2133.css', v=verzija) }}">
+</head>
+<body>
+
+<!-- POČETAK: zaglavlje (isto na svim stranama) -->
+<header class="zaglavlje">
+  <a class="logo" href="{{ url_for('atlas2133.mapa') }}" data-bez-preslovljavanja>21:33</a>
+  <nav class="meni" aria-label="Glavni meni">
+    <a href="{{ url_for('atlas2133.mapa') }}">Mapa</a>
+    <a href="{{ url_for('atlas2133.mreza') }}">Mreža</a>
+    <a href="{{ url_for('atlas2133.misija') }}" class="aktivno" aria-current="page">Misija</a>
+  </nav>
+  <div class="pismo-izbor" aria-label="Pismo">
+    <button type="button" data-pismo="lat" data-bez-preslovljavanja aria-label="Latinica"><span class="dugo">Latinica</span><span class="kratko">L</span></button>
+    <span>/</span>
+    <button type="button" data-pismo="cir" data-bez-preslovljavanja aria-label="Ћирилица"><span class="dugo">Ћирилица</span><span class="kratko">Ћ</span></button>
+  </div>
+  <a class="dugme" href="{{ url_for('atlas2133.zapisi') }}">Zapiši svoju priču</a>
+</header>
+<!-- KRAJ: zaglavlje -->
+
+<main class="strana-tekst">
+
+  <dl class="margina">
+    <dt>MINUT</dt>
+    <dd><span data-bez-preslovljavanja>25. 10. 2026. · 21:33</span></dd>
+    <dt>ZAPISA</dt>
+    <dd><span data-broj-zapisa></span></dd>
+    <dt>PISMO</dt>
+    <dd>latinica i ćirilica</dd>
+  </dl>
+
+  <article>
+    <h1>O atlasu</h1>
+    <p class="uvod">Atlas 21:33 skuplja priče o jednom minutu: nedelja, 25. oktobar 2026, 21 čas i 33 minuta. To je trenutak kada je bivši predsednik Srbije priznao poraz na izborima.</p>
+
+    <p>Za neke je to bio istorijski minut. Za druge, obična nedelja uveče: smena u pekari, seminarski rad, deda pred televizorom. Ovde su sve te priče podjednako važne. Priča ne mora da bude o izborima. Mora samo da se seti gde je bila u 21:33.</p>
+
+    <h2>Pravila igre</h2>
+    <ol>
+      <li>Svaka priča nosi ime jednog zvuka: frižider, kiša, pištaljka, tišina. Naslov se bira među zvucima koji još nemaju svoju priču.</li>
+      <li>U svakoj priči se čuje bar još jedan zvuk, i to naslov neke već napisane priče. Tako priče postaju linkovi jedna ka drugoj.</li>
+      <li>Bar u jednom pasusu stoji 21:33. Taj pasus je na sajtu istaknut žutom.</li>
+      <li>Svaka priča ima svoje mesto na mapi: tamo gde je pisac bio u tom minutu.</li>
+    </ol>
+
+    <h2>Mapa i mreža</h2>
+    <p>Mapa pokazuje gde su priče nastale, a mreža ko koga čuje. Kad se u priči pomene zvuk koji još niko nije napisao, u mreži se pojavi prazan čvor: poziv sledećem piscu. Atlas tako raste sam od sebe, zvuk po zvuk.</p>
+
+    <h2>Priče koje se ne čitaju redom</h2>
+    <p>Atlas pripada dugoj porodici tekstova koji se ne čitaju od početka do kraja. Espen Arset ih je 1997. nazvao ergodičkom književnošću, od grčkih reči <i>ergon</i> (rad) i <i>hodos</i> (put): to su tekstovi koji od čitaoca traže da sam pronađe put kroz njih. Na vebu ih zovemo hipertekstom i interaktivnom književnošću. Mnogi su stariji od računara:</p>
+    <ul class="primeri">
+      <li><b>Ji đing</b>, kineska Knjiga promena: novčići ili štapići odlučuju koji će se od 64 heksagrama čitati.</li>
+      <li><b>Enciklopedija</b> Didroa i d’Alambera: uputnice na kraju članka šalju čitaoca ka srodnim pojmovima.</li>
+      <li><b>Lorens Stern</b>, <i>Tristram Šendi</i>: roman koji stalno skreće s teme i igra se samom knjigom.</li>
+      <li><b>Horhe Luis Borhes</b>, <i>Vrt sa stazama koje se račvaju</i>: priča o romanu-lavirintu u kome se sve mogućnosti dešavaju istovremeno.</li>
+      <li><b>Rejmon Keno</b>, <i>Sto hiljada milijardi pesama</i>: deset soneta isečenih u trake, sa 10<sup>14</sup> kombinacija.</li>
+      <li><b>Vladimir Nabokov</b>, <i>Bleda vatra</i>: pesma od 999 stihova i komentar uz nju, u kome fusnota postaje glavni tok romana.</li>
+      <li><b>Hulio Kortasar</b>, <i>Školice</i>: roman koji se čita redom, ili skakanjem po tabli koju daje autor.</li>
+      <li><b>Žorž Perek</b>, <i>Život: uputstvo za upotrebu</i>: pariska zgrada kao šahovska tabla, čija polja-stanove obilazi skakač; svaki stan je jedna priča.</li>
+      <li><b>Italo Kalvino</b>, <i>Ako jedne zimske noći neki putnik</i>: roman u drugom licu u kome počinje deset romana, a nijedan se ne završava.</li>
+      <li><b>Milorad Pavić</b>, <i>Hazarski rečnik</i>: roman-leksikon čije odrednice upućuju jedna na drugu.</li>
+      <li><b>Majkl Džojs</b>, <i>afternoon, a story</i>: hipertekstualni roman od više od 500 fragmenata, sa linkovima koji nisu označeni.</li>
+    </ul>
+    <p>Atlas 21:33 je najbliži Hazarskom rečniku: svaka priča je odrednica nazvana po jednom zvuku, a zvuci u tekstu su uputnice ka drugim odrednicama. Pravila pisanja su, kao kod grupe OuLiPo, ograničenja koja pokreću priču.</p>
+
+    <div class="istaknuto"><p>U 21. veku nećemo pisati samo priče, nego i mašine za priče.</p></div>
+
+    <h2>Ko piše</h2>
+    <p>Atlas su započeli studenti Departmana za digitalne umetnosti Fakulteta za medije i komunikacije u Beogradu i Odseka za nove likovne medije Akademije umetnosti u Novom Sadu, na predmetima o internet književnosti i interaktivnoj umetnosti. Kasnije će biti otvoren za sve. Urednici atlasa su profesor Uroš Krčadinac i asistent Željko Petrović.</p>
+
+    <h2>Privatnost</h2>
+    <p>Ispod priče može stajati pravo ime, nadimak ili izmišljeno ime. Tačka na mapi se zaokružuje na oko 200 metara, da se ne vidi tačna adresa. Nijedna priča se ne objavljuje automatski: svaku prvo pročitaju urednici atlasa.</p>
+
+    <h2>Zasluge</h2>
+    <p class="sitno">Pismo: Etar RNIDS (Petar Stošić, RNIDS i Tipometar) i JetBrains Mono. Mapa: Leaflet; reke i obrisi gradova: Natural Earth. Mreža: D3. Kôd sajta je otvoren.</p>
+  </article>
+
+  <aside class="bocno">
+    <section>
+      <h2>Zvuci koji se traže</h2>
+      <p class="sitno" style="margin-bottom:12px">Već se čuju u nekoj priči, a još nemaju svoju. Izaberi jedan i napiši je.</p>
+      <ul class="lista-zvukova" data-trazeni-zvuci></ul>
+    </section>
+    <section>
+      <a class="dugme" href="{{ url_for('atlas2133.zapisi') }}">Zapiši svoju priču</a>
+    </section>
+  </aside>
+
+</main>
+
+<!-- POČETAK: podnožje (isto na svim stranama) -->
+<footer class="podnozje">
+  <div class="podnozje-vrh">
+    <a class="logo" href="{{ url_for('atlas2133.mapa') }}" data-bez-preslovljavanja>21:33</a>
+    <h3 class="n-atlas">ATLAS</h3>
+    <h3 class="n-projekat">PROJEKAT</h3>
+    <h3 class="n-stanje">STANJE ATLASA</h3>
+
+    <p class="moto">Interaktivni atlas priča o istorijskom minutu koji se dogodio 25. oktobra 2026. Svaka priča nosi ime jednog zvuka, a u njoj se čuje bar još jedan. Tako su priče povezane.</p>
+    <ul class="lista-atlas">
+      <li><a href="{{ url_for('atlas2133.mapa') }}">Mapa</a></li>
+      <li><a href="{{ url_for('atlas2133.mreza') }}">Mreža</a></li>
+      <li><a href="{{ url_for('atlas2133.misija') }}">Misija</a></li>
+      <li class="odvojeno"><a href="{{ url_for('atlas2133.zapisi') }}">Zapiši svoju priču</a></li>
+    </ul>
+    <p class="o-projektu">Sajt je nastao u okviru fakultetskih predmeta na temu internet književnosti i interaktivne umetnosti, a kasnije se proširio na ceo internet. Profesor: <a href="https://krcadinac.com">Uroš&nbsp;Krčadinac&nbsp;🡥</a>. Asistent: Željko&nbsp;Petrović.</p>
+    <div class="stanje" data-stanje></div>
+  </div>
+  <div class="podnozje-dno">
+    <span class="adresa" data-bez-preslovljavanja>www.krcadinac.com/21.33</span>
+    <span class="desno">kôd je otvoren, 2026.</span>
+  </div>
+</footer>
+<!-- KRAJ: podnožje -->
+
+<script>window.ADRESE = {{ adrese|tojson }};</script>
+<script>window.ATLAS = {{ atlas|tojson }};</script>
+<script>window.ZVUCI = {{ zvuci|tojson }};</script>
+<script src="{{ url_for('atlas2133.static', filename='js/zajednicko.js', v=verzija) }}"></script>
+<script src="{{ url_for('atlas2133.static', filename='js/pismo.js', v=verzija) }}"></script>
+</body>
+</html>

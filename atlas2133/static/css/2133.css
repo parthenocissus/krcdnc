@@ -1,0 +1,362 @@
+/* ============================================================
+   21:33 — ATLAS PRIČA
+   Sve boje, fontovi i razmaci su promenljive ovde na vrhu.
+   JavaScript se kači samo za data-* atribute, pa se klase
+   mogu slobodno menjati i preimenovati.
+   ============================================================ */
+
+@font-face { font-family: "Etar"; src: url("../fonts/EtarRNIDS-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Etar"; src: url("../fonts/EtarRNIDS-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Etar"; src: url("../fonts/EtarRNIDS-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Etar"; src: url("../fonts/EtarRNIDS-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/JetBrainsMono-wght.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+:root {
+  --crna: #000;
+  --bela: #fff;
+  --zuta: #ffb901;
+  --zuta-tamnija: #f3ae00;
+  --siva: #6b6b6b;
+  --siva-tamna: #8a8a8a;
+  --linija: #e4e4e4;
+
+  --pismo: "Etar", "Helvetica Neue", Arial, sans-serif;
+  --podaci: "JetBrains Mono", ui-monospace, monospace;
+
+  --margina-strane: 64px;
+  --sirina-teksta: 34em;
+  --visina-zaglavlja: 100px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bela); color: var(--crna); font-family: var(--pismo); font-size: 18px; }
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--crna); color: var(--zuta); }
+.podnozje ::selection, .zaglavlje .dugme::selection { background: var(--zuta); color: var(--crna); }
+/* bez usamljene reči u poslednjem redu pasusa (gde brauzer to podržava) */
+p, li, dd { text-wrap: pretty; }
+h1, h2, .uvod { text-wrap: balance; }
+button, input, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+.knjizevni-tekst {
+  font-feature-settings: "liga" 1, "dlig" 1, "calt" 1;
+  font-variant-ligatures: common-ligatures discretionary-ligatures contextual;
+}
+
+/* ============================================================
+   ZAGLAVLJE (isto na svim stranama)
+   ============================================================ */
+.zaglavlje { background: var(--zuta); color: var(--crna); display: flex; align-items: center; flex-wrap: wrap;
+             gap: 20px 56px; min-height: var(--visina-zaglavlja); padding: 22px var(--margina-strane);
+             position: relative; z-index: 1000; }
+.logo { font-weight: 700; font-size: 36px; color: var(--crna); }
+.meni { display: flex; gap: 36px; font-weight: 700; font-size: 21px; }
+.meni a { padding-bottom: 4px; border-bottom: 3px solid transparent; }
+.meni a.aktivno, .meni a:hover { border-bottom-color: var(--crna); }
+.pismo-izbor { margin-left: auto; font-family: var(--podaci); font-size: 13px; color: rgba(0,0,0,.55); letter-spacing: .04em; }
+.pismo-izbor button { all: unset; cursor: pointer; }
+.pismo-izbor button[aria-pressed="true"] { color: var(--crna); font-weight: 700; }
+.pismo-izbor .kratko { display: none; }
+.dugme { background: var(--crna); color: var(--zuta); font-weight: 700; font-size: 19px; padding: 12px 24px; display: inline-block; border: 0; cursor: pointer;
+         transition: transform .15s ease, box-shadow .15s ease; }
+.dugme:hover, .dugme:focus-visible { transform: translate(-3px, -3px); box-shadow: 3px 3px 0 rgba(0,0,0,.35); }
+.dugme:active { transform: none; box-shadow: none; }
+.dugme:disabled:hover { transform: none; box-shadow: none; }
+
+/* ============================================================
+   MAPE (traka na stranici priče, cela mapa, mapa u formi)
+   Boje linija čitaju js/mapa-*.js iz ovih promenljivih.
+   ============================================================ */
+/* žute mape: traka na stranici priče i mapa u formi */
+.mapa-traka, .mapa-forma {
+  --mapa-kopno: var(--zuta);
+  --mapa-voda: #ffcd55;
+  --mapa-reka: rgba(0,0,0,.55);
+  --mapa-obris-grada: rgba(0,0,0,.45);
+  --mapa-ispuna-grada: var(--zuta-tamnija);
+}
+/* bela mapa na početnoj strani: žuto je samo ono što je priča */
+.mapa-cela {
+  --mapa-kopno: var(--bela);
+  --mapa-voda: #f2f2f2;
+  --mapa-reka: rgba(0,0,0,.45);
+  --mapa-obris-grada: rgba(0,0,0,.28);
+  --mapa-ispuna-grada: #e6e6e6;
+}
+/* pozadina mape je voda (mora, jezera); kopno se crta preko nje */
+.mapa-traka, .mapa-cela, .mapa-forma { background: var(--mapa-voda); position: relative; }
+.mapa-traka { height: 340px; }
+.mapa-cela { height: calc(100vh - var(--visina-zaglavlja)); min-height: 560px; }
+/* naslovna: samo zaglavlje i mapa preko celog ekrana, bez skrolovanja i bez podnožja */
+body.naslovna { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+body.naslovna main { flex: 1; position: relative; min-height: 0; }
+body.naslovna .mapa-cela { position: absolute; inset: 0; height: auto; min-height: 0; }
+.mapa-forma { height: 420px; border: 1px solid var(--crna); cursor: crosshair; }
+.leaflet-container { background: var(--mapa-voda, var(--zuta)) !important; font-family: var(--pismo); }
+.leaflet-div-icon { background: none; border: none; }
+
+/* Oznaka priče na mapi: tačka + ime, u kartici sa širokim okvirom.
+   Kartica je uvek iste veličine (u mirovanju je providna), a tačka
+   stoji tačno na koordinatama priče. */
+.sidro { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.mapa-zvuk { --pad-v: 11px; --pad-l: 14px; --pad-d: 18px; --tacka: 9px;
+  position: absolute; display: inline-flex; align-items: center; gap: 9px;
+  padding: var(--pad-v) var(--pad-d) var(--pad-v) var(--pad-l);
+  left: calc(-1 * (var(--pad-l) + var(--tacka) / 2));
+  top: calc(-1 * (var(--pad-v) + .5em));
+  color: var(--crna); white-space: nowrap; font-size: 19px; line-height: 1;
+  transition: background .15s, color .15s; }
+.mapa-zvuk .tacka { flex: none; width: var(--tacka); height: var(--tacka); border-radius: 50%; background: currentColor; }
+.mapa-zvuk.samo-tacka { --tacka: 12px; }
+.mapa-zvuk.samo-tacka .ime { display: none; }
+.mapa-zvuk:hover, .mapa-zvuk:focus-visible, .mapa-zvuk.trenutni { background: var(--crna); color: var(--zuta); z-index: 2; }
+.mapa-zvuk.samo-tacka:hover .ime, .mapa-zvuk.samo-tacka:focus-visible .ime { display: inline; }
+.mapa-zvuk.trenutni { --pad-v: 16px; --pad-l: 20px; --pad-d: 26px; --tacka: 11px; font-size: 30px; font-weight: 700; gap: 12px; }
+/* Leaflet boji linkove plavo; ovde vraćamo naše boje */
+.leaflet-container .mapa-zvuk { color: var(--crna); }
+.leaflet-container .mapa-zvuk:hover, .leaflet-container .mapa-zvuk:focus-visible, .leaflet-container .mapa-zvuk.trenutni { color: var(--zuta); }
+.mapa-cela .mapa-zvuk { font-size: 22px; --tacka: 8px; }
+.mapa-cela .mapa-zvuk.samo-tacka { --tacka: 11px; }
+.mapa-forma .mapa-zvuk.trenutni { font-size: 22px; --pad-v: 12px; --pad-l: 16px; --pad-d: 20px; --tacka: 9px; }
+.mapa-cela .mapa-grad { color: var(--siva); }
+.mapa-cela .mapa-info { background: var(--crna); color: #ddd; padding: 18px 22px 20px; }
+.mapa-cela .mapa-info b { color: var(--zuta); }
+.mapa-cela .mapa-info a { color: var(--zuta); border-bottom: 1px solid var(--zuta); }
+.mapa-cela .mapa-info .o-atlasu { display: block; width: fit-content; margin-top: 10px; }
+.mapa-cela .leaflet-control-zoom a { background: var(--bela) !important; }
+.mapa-grad.sakriven { visibility: hidden; }
+.mapa-grad { font-family: var(--podaci); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(0,0,0,.6); white-space: nowrap; }
+.mapa-oznaka { position: absolute; right: var(--margina-strane); bottom: 30px; z-index: 500;
+               font-family: var(--podaci); font-size: 12px; color: rgba(0,0,0,.6); }
+.mapa-oznaka a { color: var(--crna); font-weight: 700; }
+.mapa-info { position: absolute; left: var(--margina-strane); bottom: 32px; z-index: 500; max-width: 26em;
+             font-family: var(--podaci); font-size: 13px; line-height: 1.7; color: rgba(0,0,0,.7); }
+.mapa-info b { color: var(--crna); }
+.leaflet-control-zoom { border: none !important; margin: 18px 0 0 var(--margina-strane) !important; }
+.leaflet-control-zoom a { background: var(--zuta) !important; color: var(--crna) !important; border: 1px solid rgba(0,0,0,.35) !important; font-family: var(--podaci); }
+.mapa-forma .leaflet-control-zoom { margin: 12px 0 0 12px !important; }
+
+/* ============================================================
+   STRANICA PRIČE
+   ============================================================ */
+.prica { display: grid; grid-template-columns: 220px 1fr 300px; gap: 56px; padding: 72px var(--margina-strane) 96px; }
+
+.margina { font-family: var(--podaci); font-size: 13px; line-height: 1.7; color: var(--siva); padding-top: 22px; }
+.margina dt { color: var(--crna); font-weight: 700; letter-spacing: .04em; margin-top: 18px; }
+.margina dt:first-child { margin-top: 0; }
+.margina dd a { color: var(--crna); border-bottom: 2px solid var(--zuta); }
+
+h1.naslov-price { font-weight: 400; font-size: 118px; line-height: .95; letter-spacing: -0.025em; margin-bottom: 48px; overflow-wrap: anywhere; }
+
+.tekst-price p { font-size: 20px; line-height: 1.6; margin-bottom: 1.1em; max-width: var(--sirina-teksta); }
+.zvuk-link { border-bottom: 3px solid var(--zuta); }
+/* linkovi u tekstu: pri prelazu mišem žuta crta se blago podigne i oboji reč */
+.zvuk-link, .lista-zvukova a, .lista-zapisa a, .margina dd a, .strana-tekst article a {
+  background: linear-gradient(var(--zuta), var(--zuta)) no-repeat 0 100% / 100% 0;
+  transition: background-size .18s ease; }
+.zvuk-link:hover, .lista-zvukova a:hover, .lista-zapisa a:hover, .margina dd a:hover, .strana-tekst article a:hover,
+.zvuk-link:focus-visible, .lista-zvukova a:focus-visible, .lista-zapisa a:focus-visible { background-size: 100% 100%; }
+span.zvuk-link.buduci { background: none; }
+.zvuk-link.buduci { border-bottom-style: dotted; cursor: help; }
+.tekst-price p.pasus-2133 { box-shadow: -18px 0 0 var(--zuta); }
+.vreme-2133 { font-family: var(--podaci); font-weight: 700; background: var(--zuta); padding: 0 .12em; }
+
+.bocno h2 { font-weight: 700; font-size: 21px; margin-bottom: 10px; }
+.bocno section { margin-bottom: 36px; }
+.lista-zvukova { list-style: none; font-size: 19px; line-height: 1.8; }
+.lista-zvukova a { border-bottom: 3px solid var(--zuta); }
+.lista-zvukova .buduci { color: var(--siva); border-bottom: 3px dotted var(--zuta); cursor: help; }
+.lista-zvukova .prazno, .lista-zapisa .prazno { font-family: var(--podaci); font-size: 13px; color: var(--siva); line-height: 1.6; }
+.lista-zapisa { list-style: none; }
+.lista-zapisa li { padding: 10px 0; border-bottom: 1px solid var(--linija); }
+.lista-zapisa li:first-child { border-top: 1px solid var(--linija); }
+.lista-zapisa a { font-size: 19px; border-bottom: 3px solid var(--zuta); }
+.lista-zapisa .mesto { display: block; font-family: var(--podaci); font-size: 12px; color: var(--siva); margin-top: 4px; }
+
+/* ============================================================
+   MREŽA
+   ============================================================ */
+.mreza { position: relative; background: var(--bela); }
+.mreza-platno { display: block; width: 100%; height: calc(100vh - var(--visina-zaglavlja)); min-height: 640px; }
+.mreza-legenda { position: absolute; left: var(--margina-strane); top: 32px; font-family: var(--podaci); font-size: 13px; line-height: 1.9; color: var(--siva); }
+.mreza-legenda b { color: var(--crna); }
+.mreza-legenda .znak { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--crna); margin-right: 8px; vertical-align: -1px; }
+.mreza-legenda .znak.prazan { background: var(--bela); border: 1.5px dashed var(--siva); }
+.mreza-legenda .znak.luk { width: 28px; height: 12px; border-radius: 0; background: none; border-top: 1.5px solid var(--crna); border-radius: 50% 50% 0 0; }
+
+.mreza-luk { fill: none; stroke: var(--crna); stroke-width: 1.1; opacity: .75; transition: opacity .2s, stroke .2s; }
+.mreza-luk.ka-buducem { stroke-dasharray: 3 4; stroke: var(--siva); }
+.mreza-cvor circle { fill: var(--crna); transition: opacity .2s; }
+.mreza-cvor.buduci circle { fill: var(--bela); stroke: var(--siva); stroke-width: 1.5; stroke-dasharray: 3 3; }
+/* natpis ima tanak beli oreol oko slova: lukovi i strelice ostaju vidljivi između i oko reči */
+.mreza-cvor text { font-family: var(--pismo); font-size: 19px; fill: var(--crna); transition: opacity .2s;
+                   paint-order: stroke; stroke: var(--bela); stroke-width: 4px; stroke-linejoin: round; }
+.mreza-cvor.buduci text { fill: var(--siva); font-style: italic; }
+.mreza-cvor { cursor: pointer; }
+.mreza.fokus .mreza-luk { opacity: .08; }
+.mreza.fokus .mreza-cvor { opacity: .18; }
+.mreza.fokus .mreza-cvor.aktivan, .mreza.fokus .mreza-cvor.sused { opacity: 1; }
+.mreza.fokus .mreza-luk.aktivan { opacity: 1; stroke-width: 2; }
+.mreza-cvor.aktivan text { font-weight: 700; }
+.mreza-cvor.aktivan text { stroke: var(--zuta); stroke-width: 9px; }
+
+/* ============================================================
+   MISIJA (tekstualna strana)
+   ============================================================ */
+.strana-tekst { display: grid; grid-template-columns: 220px minmax(0, 1fr) 300px; gap: 56px; padding: 72px var(--margina-strane) 112px; }
+.strana-tekst h1 { font-weight: 400; font-size: 96px; line-height: .95; letter-spacing: -0.02em; margin-bottom: 40px; }
+.strana-tekst .uvod { font-size: 28px; line-height: 1.4; max-width: 24em; margin-bottom: 56px; }
+.strana-tekst h2 { font-weight: 700; font-size: 26px; margin: 48px 0 14px; }
+.strana-tekst p, .strana-tekst li { font-size: 20px; line-height: 1.6; max-width: var(--sirina-teksta); }
+.strana-tekst p + p { margin-top: .9em; }
+.strana-tekst ol { padding-left: 1.4em; }
+.strana-tekst ul.primeri { list-style: none; margin: 18px 0 22px; }
+.strana-tekst ul.primeri li { border-top: 1px solid var(--linija); padding: 10px 0; font-size: 18px; line-height: 1.5; }
+.strana-tekst ul.primeri li:last-child { border-bottom: 1px solid var(--linija); }
+.strana-tekst ol li { margin-bottom: .5em; }
+.strana-tekst ol li::marker { font-family: var(--podaci); font-weight: 700; }
+.strana-tekst a { border-bottom: 3px solid var(--zuta); }
+.strana-tekst a.dugme { border-bottom: 0; }
+.strana-tekst .sitno { font-family: var(--podaci); font-size: 13px; line-height: 1.8; color: var(--siva); }
+.istaknuto { background: var(--zuta); padding: 28px 32px; margin: 40px 0; max-width: calc(var(--sirina-teksta) + 64px); }
+.istaknuto p { font-size: 30px; line-height: 1.3; text-wrap: balance; max-width: none; }
+
+/* ============================================================
+   ZAPIŠI SVOJU PRIČU (forma)
+   ============================================================ */
+.forma-strana { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 72px; padding: 72px var(--margina-strane) 112px; align-items: start; }
+.forma-strana h1 { font-weight: 400; font-size: 96px; line-height: .95; letter-spacing: -0.02em; margin-bottom: 24px; }
+.forma-strana .uvod { font-size: 22px; line-height: 1.5; max-width: 30em; margin-bottom: 48px; }
+
+.korak { border: 0; border-top: 4px solid var(--crna); padding: 26px 0 56px; }
+.korak legend { display: block; width: 100%; padding: 0; }
+.korak .broj-koraka { font-family: var(--podaci); font-size: 13px; font-weight: 700; letter-spacing: .08em; display: block; margin-bottom: 6px; }
+.korak h2 { font-weight: 700; font-size: 30px; margin-bottom: 8px; }
+.korak .objasnjenje { font-size: 18px; line-height: 1.55; color: #333; max-width: 36em; margin-bottom: 22px; }
+
+.cipovi { display: flex; flex-wrap: wrap; gap: 10px; }
+.cip { border: 1.5px solid var(--crna); background: var(--bela); padding: 9px 16px 10px; font-size: 20px; cursor: pointer; line-height: 1.1; }
+.cip:hover { background: var(--zuta); }
+.cip[aria-pressed="true"] { background: var(--crna); color: var(--zuta); }
+.cip .poziv { display: block; font-family: var(--podaci); font-size: 11px; color: var(--siva); margin-top: 4px; }
+.cip[aria-pressed="true"] .poziv { color: rgba(255,185,1,.75); }
+.cip:disabled { opacity: .35; cursor: not-allowed; background: var(--bela); }
+.veza-dugme { all: unset; cursor: pointer; font-family: var(--podaci); font-size: 13px; border-bottom: 2px solid var(--zuta); margin-top: 16px; display: inline-block; }
+
+.rezervacija { margin-top: 18px; background: var(--zuta); padding: 16px 20px; font-size: 18px; line-height: 1.5; display: none; }
+.rezervacija.vidljivo { display: block; }
+.rezervacija b { font-weight: 700; }
+.rezervacija .sat { font-family: var(--podaci); font-weight: 700; }
+
+.polje { display: block; margin-bottom: 18px; }
+.polje span { display: block; font-family: var(--podaci); font-size: 12px; font-weight: 700; letter-spacing: .06em; margin-bottom: 6px; }
+.polje input, .polje textarea { width: 100%; border: 1.5px solid var(--crna); background: var(--bela); padding: 12px 14px; font-size: 20px; border-radius: 0; }
+.polje input:focus, .polje textarea:focus { outline: 3px solid var(--zuta); outline-offset: 0; }
+.polje textarea { min-height: 360px; line-height: 1.6; resize: vertical; }
+.polje-red { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.polje-red.tri { grid-template-columns: 1.4fr 1fr 1fr; }
+.polje .napomena { font-family: var(--podaci); font-size: 12px; color: var(--siva); margin-top: 6px; display: block; font-weight: 400; letter-spacing: 0; }
+
+.pregled { margin-top: 24px; border-left: 4px solid var(--linija); padding-left: 24px; }
+.pregled-naslov { font-family: var(--podaci); font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--siva); margin-bottom: 12px; }
+.pregled .tekst-price p { font-size: 18px; }
+.pregled:empty { display: none; }
+
+.posalji { font-size: 22px; padding: 18px 34px; margin-top: 8px; }
+.posalji:disabled { opacity: .35; cursor: not-allowed; }
+.poruka-greske { font-family: var(--podaci); font-size: 13px; margin-top: 14px; line-height: 1.6; }
+
+.pravila { position: sticky; top: 24px; border: 1.5px solid var(--crna); padding: 26px 26px 22px; }
+.pravila h2 { font-weight: 700; font-size: 22px; margin-bottom: 16px; }
+.pravila ul { list-style: none; }
+.pravila li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; font-size: 16px; line-height: 1.45; padding: 9px 0; border-top: 1px solid var(--linija); }
+.pravila li .znak { position: relative; width: 20px; height: 20px; margin-top: 1px; border: 1.5px solid #bbb; font-size: 0; }
+.pravila li.ispunjeno .znak { background: var(--zuta); border-color: var(--crna); }
+.pravila li.ispunjeno .znak::after { content: ""; position: absolute; left: 5.5px; top: 1.5px; width: 5px; height: 10px;
+  border: solid var(--crna); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.pravila li .detalj { display: block; font-family: var(--podaci); font-size: 11px; color: var(--siva); margin-top: 3px; }
+.pravila .napomena { font-family: var(--podaci); font-size: 12px; line-height: 1.6; color: var(--siva); margin-top: 14px; }
+
+.hvala { display: none; padding: 72px var(--margina-strane) 112px; }
+.hvala.vidljivo { display: block; }
+.hvala h1 { font-weight: 400; font-size: 96px; line-height: .95; margin-bottom: 28px; }
+.hvala p { font-size: 22px; line-height: 1.5; max-width: 30em; margin-bottom: 1em; }
+
+/* ============================================================
+   PODNOŽJE (isto na svim stranama)
+   ============================================================ */
+.podnozje { background: var(--crna); color: var(--bela); padding: 64px var(--margina-strane) 32px; --red: 28px; }
+/* Dva reda: gore logo i nazivi kolona (poravnati na dno), dole sadržaj.
+   Sav tekst u podnožju leži na istoj mreži redova od 28 px, pa se kolone poravnavaju i gore i dole. */
+/* Širine kolona su stalne (u em), da oba pasusa uvek padnu u pet redova,
+   koliko imaju i liste ATLAS i STANJE: tako se sve četiri kolone završavaju u istoj liniji. */
+.podnozje-vrh { display: grid; grid-template-columns: 19em max-content 23.5em max-content; justify-content: space-between;
+                grid-template-areas: "logo n-atlas n-projekat n-stanje" "moto atlas projekat stanje";
+                gap: 22px 48px; padding-bottom: 56px; }
+.podnozje .logo { grid-area: logo; font-size: 56px; line-height: 1; display: block; color: var(--zuta); align-self: end; }
+.podnozje h3 { font-family: var(--podaci); font-size: 12px; letter-spacing: .12em; color: var(--siva-tamna); font-weight: 700; align-self: end; line-height: 1; margin-bottom: 4px; }
+.podnozje .n-atlas { grid-area: n-atlas; } .podnozje .n-projekat { grid-area: n-projekat; } .podnozje .n-stanje { grid-area: n-stanje; }
+.podnozje .moto { grid-area: moto; }
+.podnozje .lista-atlas { grid-area: atlas; }
+.podnozje .o-projektu { grid-area: projekat; }
+.podnozje .stanje { grid-area: stanje; }
+.podnozje .moto, .podnozje .o-projektu { font-size: 18px; line-height: var(--red); color: #ddd; }
+.podnozje ul { list-style: none; font-size: 18px; line-height: var(--red); }
+.podnozje ul li.odvojeno { margin-top: var(--red); }
+.podnozje a:hover { color: var(--zuta); }
+.podnozje .stanje { font-family: var(--podaci); font-size: 14px; line-height: var(--red); color: #ccc; }
+.podnozje .stanje div + div { margin-top: var(--red); }
+.podnozje .stanje b { color: var(--zuta); font-weight: 700; font-size: 22px; margin-right: 8px; }
+.podnozje-dno { border-top: 1px solid #2a2a2a; padding-top: 22px; display: flex; gap: 32px; flex-wrap: wrap;
+                font-family: var(--podaci); font-size: 12px; color: var(--siva-tamna); }
+.podnozje-dno .adresa { font-family: var(--pismo); font-size: 15px; color: var(--bela);
+                         font-feature-settings: "dlig" 1; font-variant-ligatures: discretionary-ligatures; }
+.podnozje-dno .desno { margin-left: auto; }
+
+/* ============================================================
+   TELEFON I MANJI EKRANI
+   ============================================================ */
+@media (max-width: 1320px) {
+  .podnozje-vrh { grid-template-columns: 1fr 1fr; justify-content: stretch;
+                  grid-template-areas: "logo logo" "moto moto" "n-atlas n-projekat" "atlas projekat" "n-stanje ." "stanje ."; }
+  .podnozje .moto { max-width: 30em; }
+}
+@media (max-width: 1100px) {
+  :root { --margina-strane: 32px; }
+  .prica, .strana-tekst { grid-template-columns: 1fr; gap: 32px; }
+  .prica .margina, .strana-tekst .margina { order: 2; padding-top: 0; }
+  .prica article, .strana-tekst article { order: 1; }
+  .prica .bocno, .strana-tekst .bocno { order: 3; }
+  .forma-strana { grid-template-columns: 1fr; gap: 40px; }
+  .pravila { position: static; }
+}
+@media (max-width: 640px) {
+  :root { --margina-strane: 20px; --visina-zaglavlja: 112px; }
+  body { font-size: 17px; }
+  /* telefon: dva reda — gore logo, pismo i dugme, dole meni */
+  .zaglavlje { display: grid; grid-template-columns: 1fr auto auto; grid-template-areas: "logo pismo dugme" "meni meni meni";
+               align-items: center; gap: 14px 16px; padding: 16px var(--margina-strane) 14px; }
+  .zaglavlje .logo { grid-area: logo; font-size: 28px; }
+  .zaglavlje .dugme { grid-area: dugme; font-size: 15px; padding: 9px 14px; white-space: nowrap; justify-self: end; }
+  .meni { grid-area: meni; gap: 20px; font-size: 18px; }
+  .pismo-izbor { grid-area: pismo; margin-left: 0; font-size: 15px; justify-self: end; }
+  .pismo-izbor .dugo { display: none; }
+  .pismo-izbor .kratko { display: inline; }
+  .mapa-traka { height: 260px; }
+  h1.naslov-price { font-size: 64px; margin-bottom: 28px; }
+  .tekst-price p { font-size: 18px; }
+  .strana-tekst h1, .forma-strana h1, .hvala h1 { font-size: 56px; }
+  .strana-tekst .uvod { font-size: 22px; }
+  .polje-red, .polje-red.tri { grid-template-columns: 1fr; }
+  .podnozje-vrh { grid-template-columns: 1fr; gap: 16px;
+                  grid-template-areas: "logo" "moto" "n-atlas" "atlas" "n-projekat" "projekat" "n-stanje" "stanje"; }
+  .podnozje h3 { margin-top: 24px; }
+  .podnozje-dno .desno { margin-left: 0; }
+  .mapa-info { left: var(--margina-strane); right: var(--margina-strane); bottom: 16px; font-size: 12px; max-width: none; }
+  .mapa-info .dugacko { display: none; }
+  .mreza-legenda { position: static; padding: 20px var(--margina-strane) 0; font-size: 12px; }
+  .mreza-platno { min-height: 0; }
+  .mreza-cvor text { font-size: 16px; }
+}

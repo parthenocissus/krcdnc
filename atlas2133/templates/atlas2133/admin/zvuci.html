@@ -1,0 +1,77 @@
+{# Napravio atlas2133/alat/prevedi.py od prototipa. Ne menjaj ručno: menja se prototip, pa ponovo prevedi. #}
+<!DOCTYPE html>
+<html lang="sr-Latn" data-admin>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Zvuci · uredništvo · 21:33</title>
+  <link rel="stylesheet" href="{{ url_for('atlas2133.static', filename='css/2133.css', v=verzija) }}">
+  <link rel="stylesheet" href="{{ url_for('atlas2133.static', filename='css/admin.css', v=verzija) }}">
+</head>
+<body class="admin">
+
+<!-- POČETAK: zaglavlje uredništva (isto na svim stranama admina) -->
+<header class="zaglavlje admin-zaglavlje">
+  <div class="admin-logo">
+    <a class="logo" href="{{ url_for('atlas2133.admin_lista') }}">21:33</a>
+    <span class="admin-oznaka">UREDNIŠTVO</span>
+  </div>
+  <nav class="meni" aria-label="Meni uredništva">
+    <a href="{{ url_for('atlas2133.admin_lista') }}">Priče <span class="broj-u-meniju" data-broj-cekanje hidden></span></a>
+    <a href="{{ url_for('atlas2133.admin_zvuci') }}" class="aktivno" aria-current="page">Zvuci</a>
+  </nav>
+  <div class="admin-desno">
+    <a class="admin-veza" href="{{ url_for('atlas2133.mapa') }}" target="_blank">sajt 🡥</a>
+    <button type="button" class="dugme" data-rezerva><span class="dugo">Preuzmi sve (ZIP)</span><span class="kratko">ZIP ↓</span></button>
+    <button type="button" class="admin-veza" data-odjava>Odjavi se</button>
+  </div>
+</header>
+<div class="admin-poruka" data-poruka role="status" hidden></div>
+<!-- KRAJ: zaglavlje uredništva -->
+
+<main class="admin-strana">
+  <div class="admin-vrh">
+    <h1>Zvuci</h1>
+    <form class="novi-zvuk" method="post" data-novi-zvuk novalidate>
+      <input type="hidden" name="csrf">
+      <input type="hidden" name="akcija" value="dodaj">
+      <label class="polje"><span>NOVI ZVUK</span><input name="zvuk" placeholder="npr. sat sa kukavicom" autocomplete="off"></label>
+      <button type="submit" class="dugme">Dodaj</button>
+      <p class="greska-prijave" data-greska role="alert" hidden></p>
+    </form>
+  </div>
+  <p class="opis-kartice">Leksikon: svi zvuci po kojima se priča može nazvati. Slobodan zvuk se nudi u formi za slanje. Kad neko izabere naslov, zvuk je rezervisan dva sata; kad pošalje priču, zvuk drži ta priča dok je ne odbiješ.</p>
+
+  <div class="filteri" role="group" aria-label="Prikaži">
+    <button type="button" data-filter="svi">svi <span data-broj></span></button>
+    <button type="button" data-filter="slobodni">slobodni <span data-broj></span></button>
+    <button type="button" data-filter="traze-se">traže se <span data-broj></span></button>
+    <button type="button" data-filter="rezervisani">rezervisani <span data-broj></span></button>
+    <button type="button" data-filter="cekanje">na čekanju <span data-broj></span></button>
+    <button type="button" data-filter="objavljeni">imaju priču <span data-broj></span></button>
+  </div>
+
+  <ul class="lista-zvuka" data-zvuci></ul>
+</main>
+
+<!-- POČETAK: podnožje uredništva -->
+<footer class="podnozje admin-podnozje">
+  <div class="podnozje-dno">
+    <span class="adresa">www.krcadinac.com/21.33/admin</span>
+    <span>Uredništvo atlasa 21:33</span>
+    <span class="desno" data-samo-prototip>PROTOTIP: izmene se čuvaju samo u ovom brauzeru. <button type="button" class="veza-dugme" data-resetuj>vrati primer-podatke</button></span>
+  </div>
+</footer>
+<!-- KRAJ: podnožje uredništva -->
+
+<script>window.ADRESE = {{ adrese|tojson }};</script>
+<script>window.ATLAS = {{ atlas|tojson }};</script>
+<script>window.ZVUCI = {{ zvuci|tojson }};</script>
+<script>window.ADMIN_STANJE = {{ stanje|tojson }};</script>
+<script src="{{ url_for('atlas2133.static', filename='js/admin-stanje.js', v=verzija) }}"></script>
+<script src="{{ url_for('atlas2133.static', filename='js/zajednicko.js', v=verzija) }}"></script>
+<script src="{{ url_for('atlas2133.static', filename='js/admin.js', v=verzija) }}"></script>
+<script src="{{ url_for('atlas2133.static', filename='js/admin-zvuci.js', v=verzija) }}"></script>
+</body>
+</html>

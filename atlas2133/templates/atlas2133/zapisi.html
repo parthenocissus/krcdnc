@@ -1,0 +1,159 @@
+{# Napravio atlas2133/alat/prevedi.py od prototipa. Ne menjaj ručno: menja se prototip, pa ponovo prevedi. #}
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zapiši svoju priču · 21:33</title>
+  <meta name="description" content="Interaktivni atlas priča o istorijskom minutu: 25. oktobar 2026, 21:33.">
+  <link rel="stylesheet" href="{{ url_for('atlas2133.static', filename='css/leaflet.css', v=verzija) }}">
+  <link rel="stylesheet" href="{{ url_for('atlas2133.static', filename='css/2133.css', v=verzija) }}">
+</head>
+<body>
+
+<!-- POČETAK: zaglavlje (isto na svim stranama) -->
+<header class="zaglavlje">
+  <a class="logo" href="{{ url_for('atlas2133.mapa') }}" data-bez-preslovljavanja>21:33</a>
+  <nav class="meni" aria-label="Glavni meni">
+    <a href="{{ url_for('atlas2133.mapa') }}">Mapa</a>
+    <a href="{{ url_for('atlas2133.mreza') }}">Mreža</a>
+    <a href="{{ url_for('atlas2133.misija') }}">Misija</a>
+  </nav>
+  <div class="pismo-izbor" aria-label="Pismo">
+    <button type="button" data-pismo="lat" data-bez-preslovljavanja aria-label="Latinica"><span class="dugo">Latinica</span><span class="kratko">L</span></button>
+    <span>/</span>
+    <button type="button" data-pismo="cir" data-bez-preslovljavanja aria-label="Ћирилица"><span class="dugo">Ћирилица</span><span class="kratko">Ћ</span></button>
+  </div>
+  <a class="dugme" href="{{ url_for('atlas2133.zapisi') }}">Zapiši svoju priču</a>
+</header>
+<!-- KRAJ: zaglavlje -->
+
+<main>
+  <div class="forma-strana" data-forma-strana>
+    <div>
+      <h1>Zapiši svoju priču</h1>
+      <p class="uvod">Gde si bio ili bila 25. oktobra 2026. u 21:33? Šta si radio, koga si gledala, šta si čuo? Priča može biti o izborima, a ne mora. Važno je samo da se priča seti tog minuta.</p>
+
+      <form data-forma novalidate>
+
+        <fieldset class="korak">
+          <legend><span class="broj-koraka">01</span><h2>Naslov: jedan zvuk</h2></legend>
+          <p class="objasnjenje">Ovi zvuci još nemaju svoju priču. Oni sa malom napomenom već se čuju u nekoj priči i čekaju da ih neko napiše. Kad izabereš naslov, rezervisan je za tebe dva sata.</p>
+          <div class="cipovi" data-naslovi></div>
+          <button type="button" class="veza-dugme" data-drugi-predlozi>drugi predlozi ↻</button>
+          <div class="rezervacija" data-rezervacija aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="korak">
+          <legend><span class="broj-koraka">02</span><h2>Zvuci koji se čuju</h2></legend>
+          <p class="objasnjenje">Izaberi bar jedan zvuk koji se čuje u tvojoj priči; može i više. To su naslovi priča koje već postoje. Kad zvuk pomeneš u tekstu, u bilo kom padežu, na tom mestu će sam nastati link ka toj priči (ako ga pomeneš više puta, link je na prvom pominjanju).</p>
+          <div class="cipovi" data-zvuci></div>
+        </fieldset>
+
+        <fieldset class="korak">
+          <legend><span class="broj-koraka">03</span><h2>Priča</h2></legend>
+          <p class="objasnjenje">Može biti haiku od tri reda, a može i priča od dve hiljade reči. Bar u jednom pasusu napiši 21:33 (ili 21.33). Pasuse razdvoj praznim redom.</p>
+          <label class="polje">
+            <span>TEKST</span>
+            <textarea name="tekst" class="knjizevni-tekst" placeholder="Te večeri…"></textarea>
+          </label>
+          <div class="pregled" data-pregled></div>
+        </fieldset>
+
+        <fieldset class="korak">
+          <legend><span class="broj-koraka">04</span><h2>Mesto</h2></legend>
+          <p class="objasnjenje">Gde si bio ili bila u 21:33? Klikni na mapu (tačku posle možeš da pomeriš), ili upiši koordinate. Ako si bio ili bila van Srbije, odzumiraj: na mapi je ceo svet. Na sajtu se tačka zaokružuje na oko 200 metara.</p>
+          <div class="mapa-forma" data-mapa-forma></div>
+          <div class="polje-red" style="margin-top:16px">
+            <label class="polje"><span>GEOGRAFSKA ŠIRINA</span><input name="lat" inputmode="decimal" placeholder="45.24410" data-bez-preslovljavanja></label>
+            <label class="polje"><span>GEOGRAFSKA DUŽINA</span><input name="lng" inputmode="decimal" placeholder="19.84360" data-bez-preslovljavanja></label>
+          </div>
+          <div class="polje-red">
+            <label class="polje"><span>GRAD ILI MESTO (NIJE OBAVEZNO)</span><input name="grad" placeholder="npr. Novi Sad" autocomplete="address-level2"></label>
+            <label class="polje"><span>DEO GRADA (NIJE OBAVEZNO)</span><input name="kraj" placeholder="npr. Liman"></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="korak">
+          <legend><span class="broj-koraka">05</span><h2>Ko piše</h2></legend>
+          <label class="polje">
+            <span>IME</span>
+            <input name="pise" placeholder="ime, nadimak ili izmišljeno ime" autocomplete="nickname">
+            <span class="napomena">Ovo će pisati ispod priče. Ne mora da bude pravo ime.</span>
+          </label>
+          <label class="polje">
+            <span>LINK (NIJE OBAVEZNO)</span>
+            <input name="link" type="text" inputmode="url" placeholder="sajt ili @instagram" autocomplete="url" data-bez-preslovljavanja>
+            <span class="napomena">Ako ga upišeš, tvoje ime ispod priče vodiće na ovu adresu.</span>
+          </label>
+        </fieldset>
+
+        <!-- zamka za botove: ljudi ovo polje ne vide i ne popunjavaju -->
+        <label aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">Ne popunjavaj<input name="adresa_sajta" tabindex="-1" autocomplete="off"></label>
+
+        <button type="submit" class="dugme posalji" data-posalji disabled>Pošalji priču</button>
+        <p class="poruka-greske" data-greska-slanja role="alert" hidden></p>
+        <p class="poruka-greske">Priča se ne objavljuje odmah: prvo je pročitaju urednici atlasa.</p>
+      </form>
+    </div>
+
+    <aside class="pravila" aria-live="polite">
+      <h2>Pravila igre</h2>
+      <ul>
+        <li data-pravilo="naslov"><span class="znak">–</span><span>Naslov je jedan slobodan zvuk<span class="detalj"></span></span></li>
+        <li data-pravilo="zvuci"><span class="znak">–</span><span>Izabran je bar jedan zvuk<span class="detalj"></span></span></li>
+        <li data-pravilo="pominje"><span class="znak">–</span><span>Taj zvuk se pominje u priči<span class="detalj"></span></span></li>
+        <li data-pravilo="vreme"><span class="znak">–</span><span>21:33 u bar jednom pasusu<span class="detalj"></span></span></li>
+        <li data-pravilo="duzina"><span class="znak">–</span><span>Dužina priče<span class="detalj"></span></span></li>
+        <li data-pravilo="mesto"><span class="znak">–</span><span>Mesto na mapi<span class="detalj"></span></span></li>
+        <li data-pravilo="ime"><span class="znak">–</span><span>Ime ili nadimak<span class="detalj"></span></span></li>
+      </ul>
+      <p class="napomena">Dugme „Pošalji priču“ se uključuje kad su sva pravila ispunjena.</p>
+    </aside>
+  </div>
+
+  <section class="hvala" data-hvala aria-live="polite">
+    <h1>Hvala.</h1>
+    <p>Tvoja priča <b data-hvala-naslov></b> je poslata. Kad je urednici atlasa pročitaju i odobre, pojaviće se na mapi i u mreži.</p>
+    <p>Do tada je naslov tvoj: niko drugi ne može da ga izabere.</p>
+    <p><a class="dugme" href="{{ url_for('atlas2133.mapa') }}">Nazad na mapu</a></p>
+  </section>
+</main>
+
+<!-- POČETAK: podnožje (isto na svim stranama) -->
+<footer class="podnozje">
+  <div class="podnozje-vrh">
+    <a class="logo" href="{{ url_for('atlas2133.mapa') }}" data-bez-preslovljavanja>21:33</a>
+    <h3 class="n-atlas">ATLAS</h3>
+    <h3 class="n-projekat">PROJEKAT</h3>
+    <h3 class="n-stanje">STANJE ATLASA</h3>
+
+    <p class="moto">Interaktivni atlas priča o istorijskom minutu koji se dogodio 25. oktobra 2026. Svaka priča nosi ime jednog zvuka, a u njoj se čuje bar još jedan. Tako su priče povezane.</p>
+    <ul class="lista-atlas">
+      <li><a href="{{ url_for('atlas2133.mapa') }}">Mapa</a></li>
+      <li><a href="{{ url_for('atlas2133.mreza') }}">Mreža</a></li>
+      <li><a href="{{ url_for('atlas2133.misija') }}">Misija</a></li>
+      <li class="odvojeno"><a href="{{ url_for('atlas2133.zapisi') }}">Zapiši svoju priču</a></li>
+    </ul>
+    <p class="o-projektu">Sajt je nastao u okviru fakultetskih predmeta na temu internet književnosti i interaktivne umetnosti, a kasnije se proširio na ceo internet. Profesor: <a href="https://krcadinac.com">Uroš&nbsp;Krčadinac&nbsp;🡥</a>. Asistent: Željko&nbsp;Petrović.</p>
+    <div class="stanje" data-stanje></div>
+  </div>
+  <div class="podnozje-dno">
+    <span class="adresa" data-bez-preslovljavanja>www.krcadinac.com/21.33</span>
+    <span class="desno">kôd je otvoren, 2026.</span>
+  </div>
+</footer>
+<!-- KRAJ: podnožje -->
+
+<script>window.ADRESE = {{ adrese|tojson }};</script>
+<script src="{{ url_for('atlas2133.static', filename='js/leaflet.js', v=verzija) }}"></script>
+<script src="{{ url_for('atlas2133.static', filename='podaci/svet.js', v=verzija) }}"></script>
+<script src="{{ url_for('atlas2133.static', filename='podaci/geo.js', v=verzija) }}"></script>
+<script>window.ATLAS = {{ atlas|tojson }};</script>
+<script>window.ZVUCI = {{ zvuci|tojson }};</script>
+<script src="{{ url_for('atlas2133.static', filename='js/zajednicko.js', v=verzija) }}"></script>
+<script src="{{ url_for('atlas2133.static', filename='js/mape.js', v=verzija) }}"></script>
+<script src="{{ url_for('atlas2133.static', filename='js/zapisi.js', v=verzija) }}"></script>
+<script src="{{ url_for('atlas2133.static', filename='js/pismo.js', v=verzija) }}"></script>
+</body>
+</html>

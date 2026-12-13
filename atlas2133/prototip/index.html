@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>21:33 · Atlas priča</title>
+  <meta name="description" content="Interaktivni atlas priča o istorijskom minutu: 25. oktobar 2026, 21:33.">
+  <link rel="stylesheet" href="css/leaflet.css">
+  <link rel="stylesheet" href="css/2133.css">
+</head>
+<body class="naslovna">
+
+<!-- POČETAK: zaglavlje (isto na svim stranama) -->
+<header class="zaglavlje">
+  <a class="logo" href="index.html" data-bez-preslovljavanja>21:33</a>
+  <nav class="meni" aria-label="Glavni meni">
+    <a href="index.html" class="aktivno" aria-current="page">Mapa</a>
+    <a href="mreza.html">Mreža</a>
+    <a href="misija.html">Misija</a>
+  </nav>
+  <div class="pismo-izbor" aria-label="Pismo">
+    <button type="button" data-pismo="lat" data-bez-preslovljavanja aria-label="Latinica"><span class="dugo">Latinica</span><span class="kratko">L</span></button>
+    <span>/</span>
+    <button type="button" data-pismo="cir" data-bez-preslovljavanja aria-label="Ћирилица"><span class="dugo">Ћирилица</span><span class="kratko">Ћ</span></button>
+  </div>
+  <a class="dugme" href="zapisi.html">Zapiši svoju priču</a>
+</header>
+<!-- KRAJ: zaglavlje -->
+
+<main>
+  <div class="mapa-cela" data-mapa-cela>
+    <p class="mapa-info"><b data-broj-prica>10 priča</b> o istom sudbonosnom minutu, koji se dogodio 25. oktobra 2026. <span class="dugacko">Svaka je reč jedna priča: klikni da je pročitaš. Gde se priče preklapaju, vidi se samo tačka; zumiraj.</span> <a class="o-atlasu" href="misija.html">O atlasu →</a>
+</p>
+  </div>
+</main>
+<!-- Naslovna nema podnožje: mapa zauzima ceo ekran, a točkić miša zumira mapu. -->
+
+<script src="js/leaflet.js"></script>
+<script src="podaci/svet.js"></script>
+<script src="podaci/geo.js"></script>
+<script src="podaci/atlas.js"></script>
+<script src="podaci/zvuci.js"></script>
+<script src="js/zajednicko.js"></script>
+<script src="js/mape.js"></script>
+<script src="js/pismo.js"></script>
+</body>
+</html>

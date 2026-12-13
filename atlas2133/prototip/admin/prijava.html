@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Prijava · uredništvo · 21:33</title>
+  <link rel="stylesheet" href="../css/2133.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin admin-prijava">
+
+<main class="prijava">
+  <form class="prijava-kutija" method="post" data-prijava novalidate>
+    <input type="hidden" name="csrf">
+    <input type="hidden" name="dalje">
+    <a class="logo" href="../index.html">21:33</a>
+    <p class="admin-oznaka">UREDNIŠTVO ATLASA</p>
+    <div class="admin-poruka" data-poruka role="status" hidden></div>
+    <label class="polje">
+      <span>LOZINKA</span>
+      <span class="lozinka-red">
+        <input type="password" name="lozinka" autocomplete="current-password" autofocus data-bez-preslovljavanja>
+        <button type="button" class="prikazi" data-prikazi aria-pressed="false">prikaži</button>
+      </span>
+    </label>
+    <p class="greska-prijave" data-greska role="alert" hidden></p>
+    <button type="submit" class="dugme">Uđi</button>
+    <p class="napomena-prijave" data-samo-prototip>PROTOTIP: prolazi svaka lozinka. Upiši „pogrešno“ da vidiš poruku o grešci, a tri puta zaredom da vidiš zaključavanje.</p>
+  </form>
+  <a class="nazad-na-sajt" href="../index.html">← nazad na atlas</a>
+</main>
+
+<script src="../js/admin.js"></script>
+</body>
+</html>

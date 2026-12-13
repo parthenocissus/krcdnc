@@ -1,0 +1,49 @@
+{# Napravio atlas2133/alat/prevedi.py od prototipa. Ne menjaj ručno: menja se prototip, pa ponovo prevedi. #}
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>21:33 · Atlas priča</title>
+  <meta name="description" content="Interaktivni atlas priča o istorijskom minutu: 25. oktobar 2026, 21:33.">
+  <link rel="stylesheet" href="{{ url_for('atlas2133.static', filename='css/leaflet.css', v=verzija) }}">
+  <link rel="stylesheet" href="{{ url_for('atlas2133.static', filename='css/2133.css', v=verzija) }}">
+</head>
+<body class="naslovna">
+
+<!-- POČETAK: zaglavlje (isto na svim stranama) -->
+<header class="zaglavlje">
+  <a class="logo" href="{{ url_for('atlas2133.mapa') }}" data-bez-preslovljavanja>21:33</a>
+  <nav class="meni" aria-label="Glavni meni">
+    <a href="{{ url_for('atlas2133.mapa') }}" class="aktivno" aria-current="page">Mapa</a>
+    <a href="{{ url_for('atlas2133.mreza') }}">Mreža</a>
+    <a href="{{ url_for('atlas2133.misija') }}">Misija</a>
+  </nav>
+  <div class="pismo-izbor" aria-label="Pismo">
+    <button type="button" data-pismo="lat" data-bez-preslovljavanja aria-label="Latinica"><span class="dugo">Latinica</span><span class="kratko">L</span></button>
+    <span>/</span>
+    <button type="button" data-pismo="cir" data-bez-preslovljavanja aria-label="Ћирилица"><span class="dugo">Ћирилица</span><span class="kratko">Ћ</span></button>
+  </div>
+  <a class="dugme" href="{{ url_for('atlas2133.zapisi') }}">Zapiši svoju priču</a>
+</header>
+<!-- KRAJ: zaglavlje -->
+
+<main>
+  <div class="mapa-cela" data-mapa-cela>
+    <p class="mapa-info"><b data-broj-prica>10 priča</b> o istom sudbonosnom minutu, koji se dogodio 25. oktobra 2026. <span class="dugacko">Svaka je reč jedna priča: klikni da je pročitaš. Gde se priče preklapaju, vidi se samo tačka; zumiraj.</span> <a class="o-atlasu" href="{{ url_for('atlas2133.misija') }}">O atlasu →</a>
+</p>
+  </div>
+</main>
+<!-- Naslovna nema podnožje: mapa zauzima ceo ekran, a točkić miša zumira mapu. -->
+
+<script>window.ADRESE = {{ adrese|tojson }};</script>
+<script src="{{ url_for('atlas2133.static', filename='js/leaflet.js', v=verzija) }}"></script>
+<script src="{{ url_for('atlas2133.static', filename='podaci/svet.js', v=verzija) }}"></script>
+<script src="{{ url_for('atlas2133.static', filename='podaci/geo.js', v=verzija) }}"></script>
+<script>window.ATLAS = {{ atlas|tojson }};</script>
+<script>window.ZVUCI = {{ zvuci|tojson }};</script>
+<script src="{{ url_for('atlas2133.static', filename='js/zajednicko.js', v=verzija) }}"></script>
+<script src="{{ url_for('atlas2133.static', filename='js/mape.js', v=verzija) }}"></script>
+<script src="{{ url_for('atlas2133.static', filename='js/pismo.js', v=verzija) }}"></script>
+</body>
+</html>

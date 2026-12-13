@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Priča · 21:33</title>
+  <meta name="description" content="Interaktivni atlas priča o istorijskom minutu: 25. oktobar 2026, 21:33.">
+  <link rel="stylesheet" href="css/leaflet.css">
+  <link rel="stylesheet" href="css/2133.css">
+</head>
+<body>
+
+<!-- POČETAK: zaglavlje (isto na svim stranama) -->
+<header class="zaglavlje">
+  <a class="logo" href="index.html" data-bez-preslovljavanja>21:33</a>
+  <nav class="meni" aria-label="Glavni meni">
+    <a href="index.html">Mapa</a>
+    <a href="mreza.html">Mreža</a>
+    <a href="misija.html">Misija</a>
+  </nav>
+  <div class="pismo-izbor" aria-label="Pismo">
+    <button type="button" data-pismo="lat" data-bez-preslovljavanja aria-label="Latinica"><span class="dugo">Latinica</span><span class="kratko">L</span></button>
+    <span>/</span>
+    <button type="button" data-pismo="cir" data-bez-preslovljavanja aria-label="Ћирилица"><span class="dugo">Ћирилица</span><span class="kratko">Ћ</span></button>
+  </div>
+  <a class="dugme" href="zapisi.html">Zapiši svoju priču</a>
+</header>
+<!-- KRAJ: zaglavlje -->
+
+<div class="mapa-traka" data-mapa-traka>
+  <div class="mapa-oznaka"><span data-polje="koordinate-mapa" data-bez-preslovljavanja></span> · <a href="index.html">cela mapa →</a></div>
+</div>
+
+<main class="prica" data-prica>
+
+  <dl class="margina">
+    <dt data-polje="broj">ZAPIS</dt>
+    <dd><span data-polje="mesto"></span><br><span data-polje="koordinate" data-bez-preslovljavanja></span></dd>
+    <dt>PIŠE</dt>
+    <dd data-polje="pise"></dd>
+    <dt>ZVUK</dt>
+    <dd data-polje="zvuk"></dd>
+  </dl>
+
+  <article>
+    <h1 class="naslov-price" data-polje="naslov"></h1>
+    <div class="tekst-price knjizevni-tekst" data-polje="tekst"></div>
+  </article>
+
+  <aside class="bocno">
+    <section>
+      <h2>Odavde se čuje</h2>
+      <ul class="lista-zvukova" data-polje="odavde"></ul>
+    </section>
+    <section>
+      <h2>Ovu priču čuju</h2>
+      <ul class="lista-zvukova" data-polje="cuju"></ul>
+    </section>
+    <section>
+      <h2 data-polje="ostali-naslov">Ostali zapisi iz grada</h2>
+      <ul class="lista-zapisa" data-polje="ostali"></ul>
+    </section>
+  </aside>
+
+</main>
+
+<!-- POČETAK: podnožje (isto na svim stranama) -->
+<footer class="podnozje">
+  <div class="podnozje-vrh">
+    <a class="logo" href="index.html" data-bez-preslovljavanja>21:33</a>
+    <h3 class="n-atlas">ATLAS</h3>
+    <h3 class="n-projekat">PROJEKAT</h3>
+    <h3 class="n-stanje">STANJE ATLASA</h3>
+
+    <p class="moto">Interaktivni atlas priča o istorijskom minutu koji se dogodio 25. oktobra 2026. Svaka priča nosi ime jednog zvuka, a u njoj se čuje bar još jedan. Tako su priče povezane.</p>
+    <ul class="lista-atlas">
+      <li><a href="index.html">Mapa</a></li>
+      <li><a href="mreza.html">Mreža</a></li>
+      <li><a href="misija.html">Misija</a></li>
+      <li class="odvojeno"><a href="zapisi.html">Zapiši svoju priču</a></li>
+    </ul>
+    <p class="o-projektu">Sajt je nastao u okviru fakultetskih predmeta na temu internet književnosti i interaktivne umetnosti, a kasnije se proširio na ceo internet. Profesor: <a href="https://krcadinac.com">Uroš&nbsp;Krčadinac&nbsp;🡥</a>. Asistent: Željko&nbsp;Petrović.</p>
+    <div class="stanje" data-stanje></div>
+  </div>
+  <div class="podnozje-dno">
+    <span class="adresa" data-bez-preslovljavanja>www.krcadinac.com/21.33</span>
+    <span class="desno">kôd je otvoren, 2026.</span>
+  </div>
+</footer>
+<!-- KRAJ: podnožje -->
+
+<script src="js/leaflet.js"></script>
+<script src="podaci/svet.js"></script>
+<script src="podaci/geo.js"></script>
+<script src="podaci/atlas.js"></script>
+<script src="podaci/zvuci.js"></script>
+<script src="js/zajednicko.js"></script>
+<script src="js/prica.js"></script>
+<script src="js/mape.js"></script>
+<script src="js/pismo.js"></script>
+</body>
+</html>

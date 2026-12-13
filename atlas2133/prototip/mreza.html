@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mreža · 21:33</title>
+  <meta name="description" content="Interaktivni atlas priča o istorijskom minutu: 25. oktobar 2026, 21:33.">
+  <link rel="stylesheet" href="css/2133.css">
+</head>
+<body>
+
+<!-- POČETAK: zaglavlje (isto na svim stranama) -->
+<header class="zaglavlje">
+  <a class="logo" href="index.html" data-bez-preslovljavanja>21:33</a>
+  <nav class="meni" aria-label="Glavni meni">
+    <a href="index.html">Mapa</a>
+    <a href="mreza.html" class="aktivno" aria-current="page">Mreža</a>
+    <a href="misija.html">Misija</a>
+  </nav>
+  <div class="pismo-izbor" aria-label="Pismo">
+    <button type="button" data-pismo="lat" data-bez-preslovljavanja aria-label="Latinica"><span class="dugo">Latinica</span><span class="kratko">L</span></button>
+    <span>/</span>
+    <button type="button" data-pismo="cir" data-bez-preslovljavanja aria-label="Ћирилица"><span class="dugo">Ћирилица</span><span class="kratko">Ћ</span></button>
+  </div>
+  <a class="dugme" href="zapisi.html">Zapiši svoju priču</a>
+</header>
+<!-- KRAJ: zaglavlje -->
+
+<main>
+  <section class="mreza">
+    <div class="mreza-legenda">
+      <div><span class="znak"></span><b>priča</b> · što je čvor veći, to se njen zvuk čuje u više priča</div>
+      <div><span class="znak prazan"></span>zvuk koji se čuje, a još nema svoju priču</div>
+      <div><span class="znak luk"></span>luk vodi od priče ka zvuku koji se u njoj čuje</div>
+    </div>
+    <svg class="mreza-platno" data-mreza role="img" aria-label="Mreža priča: koja priča čuje koju"></svg>
+  </section>
+</main>
+
+<!-- POČETAK: podnožje (isto na svim stranama) -->
+<footer class="podnozje">
+  <div class="podnozje-vrh">
+    <a class="logo" href="index.html" data-bez-preslovljavanja>21:33</a>
+    <h3 class="n-atlas">ATLAS</h3>
+    <h3 class="n-projekat">PROJEKAT</h3>
+    <h3 class="n-stanje">STANJE ATLASA</h3>
+
+    <p class="moto">Interaktivni atlas priča o istorijskom minutu koji se dogodio 25. oktobra 2026. Svaka priča nosi ime jednog zvuka, a u njoj se čuje bar još jedan. Tako su priče povezane.</p>
+    <ul class="lista-atlas">
+      <li><a href="index.html">Mapa</a></li>
+      <li><a href="mreza.html">Mreža</a></li>
+      <li><a href="misija.html">Misija</a></li>
+      <li class="odvojeno"><a href="zapisi.html">Zapiši svoju priču</a></li>
+    </ul>
+    <p class="o-projektu">Sajt je nastao u okviru fakultetskih predmeta na temu internet književnosti i interaktivne umetnosti, a kasnije se proširio na ceo internet. Profesor: <a href="https://krcadinac.com">Uroš&nbsp;Krčadinac&nbsp;🡥</a>. Asistent: Željko&nbsp;Petrović.</p>
+    <div class="stanje" data-stanje></div>
+  </div>
+  <div class="podnozje-dno">
+    <span class="adresa" data-bez-preslovljavanja>www.krcadinac.com/21.33</span>
+    <span class="desno">kôd je otvoren, 2026.</span>
+  </div>
+</footer>
+<!-- KRAJ: podnožje -->
+
+<script src="js/d3.min.js"></script>
+<script src="podaci/atlas.js"></script>
+<script src="podaci/zvuci.js"></script>
+<script src="js/zajednicko.js"></script>
+<script src="js/mreza.js"></script>
+<script src="js/pismo.js"></script>
+</body>
+</html>

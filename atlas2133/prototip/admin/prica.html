@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="sr-Latn" data-admin>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Priča · uredništvo · 21:33</title>
+  <link rel="stylesheet" href="../css/leaflet.css">
+  <link rel="stylesheet" href="../css/2133.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin">
+
+<!-- POČETAK: zaglavlje uredništva (isto na svim stranama admina) -->
+<header class="zaglavlje admin-zaglavlje">
+  <div class="admin-logo">
+    <a class="logo" href="index.html">21:33</a>
+    <span class="admin-oznaka">UREDNIŠTVO</span>
+  </div>
+  <nav class="meni" aria-label="Meni uredništva">
+    <a href="index.html" class="aktivno" aria-current="page">Priče <span class="broj-u-meniju" data-broj-cekanje hidden></span></a>
+    <a href="zvuci.html">Zvuci</a>
+  </nav>
+  <div class="admin-desno">
+    <a class="admin-veza" href="../index.html" target="_blank">sajt 🡥</a>
+    <button type="button" class="dugme" data-rezerva><span class="dugo">Preuzmi sve (ZIP)</span><span class="kratko">ZIP ↓</span></button>
+    <button type="button" class="admin-veza" data-odjava>Odjavi se</button>
+  </div>
+</header>
+<div class="admin-poruka" data-poruka role="status" hidden></div>
+<!-- KRAJ: zaglavlje uredništva -->
+
+<nav class="admin-putanja" aria-label="Kretanje kroz priče">
+  <a data-nazad href="index.html">← Na čekanju</a>
+  <span class="pozicija" data-pozicija></span>
+  <span class="prethodna-sledeca"><a data-prethodna href="#"></a><a data-sledeca href="#"></a></span>
+</nav>
+
+<main class="admin-prica">
+
+  <dl class="margina" data-meta></dl>
+
+  <form id="urednik" class="admin-forma" method="post" data-urednik novalidate>
+    <input type="hidden" name="csrf">
+    <input type="hidden" name="cuje">
+    <h1 class="naslov-price" data-naslov></h1>
+
+    <fieldset class="korak">
+      <legend><span class="broj-koraka">01</span><h2>Naslov</h2></legend>
+      <p class="objasnjenje">Jedan zvuk iz leksikona. Zvuci koji već imaju priču ili su rezervisani ne mogu da se izaberu.</p>
+      <label class="polje kratko-polje"><span>ZVUK</span><select name="zvuk"></select></label>
+    </fieldset>
+
+    <fieldset class="korak">
+      <legend><span class="broj-koraka">02</span><h2>Zvuci koji se čuju</h2></legend>
+      <p class="objasnjenje">Naslovi objavljenih priča. Isprekidan okvir ima zvuk koji se čuje, a još nema svoju priču.</p>
+      <div class="cipovi" data-cuje></div>
+    </fieldset>
+
+    <fieldset class="korak">
+      <legend><span class="broj-koraka">03</span><h2>Tekst</h2></legend>
+      <p class="objasnjenje">Pasuse razdvaja prazan red. Link ka drugoj priči piše se ovako: <code>[[pištaljku|pištaljka]]</code> (reč u tekstu | zvuk), ili samo <code>[[tišina]]</code>. Dugme ispod briše sve linkove i ponovo ih pravi na prvom pominjanju svakog izabranog zvuka.</p>
+      <label class="polje">
+        <span>TEKST</span>
+        <textarea name="tekst" class="knjizevni-tekst"></textarea>
+      </label>
+      <button type="button" class="veza-dugme" data-povezi>ponovo poveži zvuke ↻</button>
+      <div class="pregled" data-pregled></div>
+    </fieldset>
+
+    <fieldset class="korak">
+      <legend><span class="broj-koraka">04</span><h2>Mesto</h2></legend>
+      <p class="objasnjenje">Klikni na mapu ili prevuci tačku. Na sajtu se tačka zaokružuje na oko 200 metara.</p>
+      <div class="mapa-forma" data-mapa-urednik></div>
+      <div class="polje-red" style="margin-top:16px">
+        <label class="polje"><span>GEOGRAFSKA ŠIRINA</span><input name="lat" inputmode="decimal"></label>
+        <label class="polje"><span>GEOGRAFSKA DUŽINA</span><input name="lng" inputmode="decimal"></label>
+      </div>
+      <div class="polje-red">
+        <label class="polje"><span>GRAD ILI MESTO</span><input name="grad"></label>
+        <label class="polje"><span>DEO GRADA</span><input name="kraj"></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="korak">
+      <legend><span class="broj-koraka">05</span><h2>Ko piše</h2></legend>
+      <div class="polje-red">
+        <label class="polje"><span>IME</span><input name="pise"></label>
+        <label class="polje"><span>LINK</span><input name="link" inputmode="url"></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="korak">
+      <legend><span class="broj-koraka">06</span><h2>Beleška urednika</h2></legend>
+      <label class="polje">
+        <span>BELEŠKA UREDNIKA (NE VIDI SE NA SAJTU)</span>
+        <textarea name="beleska" class="beleska-polje" placeholder="npr. zašto je odbijena, šta treba proveriti sa autorom"></textarea>
+      </label>
+    </fieldset>
+  </form>
+
+  <aside class="admin-bocno">
+    <section class="status-kutija">
+      <span class="status-natpis">STATUS</span>
+      <h2 data-status-ime></h2>
+      <p data-status-opis></p>
+      <div class="akcije" data-akcije></div>
+      <p class="nesacuvano" data-nesacuvano hidden>Ima nesačuvanih izmena.</p>
+    </section>
+    <section class="pravila">
+      <h2>Pravila igre</h2>
+      <ul data-pravila></ul>
+      <p class="napomena">Pravila su podsetnik: priču možeš da objaviš i kad neko nije ispunjeno.</p>
+    </section>
+  </aside>
+</main>
+
+<!-- POČETAK: podnožje uredništva -->
+<footer class="podnozje admin-podnozje">
+  <div class="podnozje-dno">
+    <span class="adresa">www.krcadinac.com/21.33/admin</span>
+    <span>Uredništvo atlasa 21:33</span>
+    <span class="desno" data-samo-prototip>PROTOTIP: izmene se čuvaju samo u ovom brauzeru. <button type="button" class="veza-dugme" data-resetuj>vrati primer-podatke</button></span>
+  </div>
+</footer>
+<!-- KRAJ: podnožje uredništva -->
+
+<script src="../js/leaflet.js"></script>
+<script src="../podaci/svet.js"></script>
+<script src="../podaci/geo.js"></script>
+<script src="../podaci/atlas.js"></script>
+<script src="../podaci/zvuci.js"></script>
+<script src="../podaci/admin-primer.js"></script>
+<script src="../js/admin-stanje.js"></script>
+<script src="../js/zajednicko.js"></script>
+<script src="../js/admin.js"></script>
+<script src="../js/mape.js"></script>
+<script src="../js/admin-prica.js"></script>
+</body>
+</html>

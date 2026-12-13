@@ -286,33 +286,33 @@ def bntstn_map_s(name):
 # HTML NOVELLA »NEURONSKA MREŽA«
 # an ergodic novella
 
-@app.route("/htmlnvl")
-@app.route("/html-novela")
-@app.route("/html-novela-ziroskop")
-@app.route("/html-novela-ziroskop/")
-@app.route("/html-novela-ziroskop/home")
-def html_novella():
-    # params = utils.set_aside_theme(sh, theme="light", menu="hidden")
-    params = utils.html_novella_landing(fp, sh, theme="light", menu="hidden")
-    return render_template('html-novella/html-novella-home.html', params=params)
-
-
-@app.route("/html-novela-ziroskop/poglavlje/<id>/")
-def html_novella_chapter(id):
-    page, params = utils.html_novella_chapter(fp, sh, id, theme="dark")
-    return render_template('html-novella/html-novella-page.html', params=params, page=page)
-
-
-@app.route("/html-novela-ziroskop/sadrzaj")
-def html_novella_table_contents():
-    params = utils.html_novella_table_contents(fp, sh, theme="light")
-    return render_template('html-novella/html-novella-chapters.html', params=params)
-
-
-@app.route("/html-novela-ziroskop/o-knjizi")
-def html_novella_about():
-    page, params = utils.html_novella_page(fp, sh, "about", theme="dark")
-    return render_template('html-novella/html-novella-about.html', params=params, page=page)
+# @app.route("/htmlnvl")
+# @app.route("/html-novela")
+# @app.route("/html-novela-ziroskop")
+# @app.route("/html-novela-ziroskop/")
+# @app.route("/html-novela-ziroskop/home")
+# def html_novella():
+#     # params = utils.set_aside_theme(sh, theme="light", menu="hidden")
+#     params = utils.html_novella_landing(fp, sh, theme="light", menu="hidden")
+#     return render_template('html-novella/html-novella-home.html', params=params)
+#
+#
+# @app.route("/html-novela-ziroskop/poglavlje/<id>/")
+# def html_novella_chapter(id):
+#     page, params = utils.html_novella_chapter(fp, sh, id, theme="dark")
+#     return render_template('html-novella/html-novella-page.html', params=params, page=page)
+#
+#
+# @app.route("/html-novela-ziroskop/sadrzaj")
+# def html_novella_table_contents():
+#     params = utils.html_novella_table_contents(fp, sh, theme="light")
+#     return render_template('html-novella/html-novella-chapters.html', params=params)
+#
+#
+# @app.route("/html-novela-ziroskop/o-knjizi")
+# def html_novella_about():
+#     page, params = utils.html_novella_page(fp, sh, "about", theme="dark")
+#     return render_template('html-novella/html-novella-about.html', params=params, page=page)
 
 
 # _________________________
@@ -449,10 +449,10 @@ def allaligned_essays():
 # Svesvrstani Other Apps
 
 
-@app.route("/svesvrstani-instalacija")
-def svesvrstani_instalacija():
-    lp, params = mf.flag_mappings("sr")
-    return render_template('svesvrstani/svesvrstani-instalacija.html', params=params, lp=lp)
+# @app.route("/svesvrstani-instalacija")
+# def svesvrstani_instalacija():
+#     lp, params = mf.flag_mappings("sr")
+#     return render_template('svesvrstani/svesvrstani-instalacija.html', params=params, lp=lp)
 
 
 # @app.route("/svesvrstani-app")
@@ -500,18 +500,17 @@ def svesvrstani_instalacija():
 
 # Svesvrstani API
 
-@app.route('/_myflagsave', methods=['POST'])
-def myflagsave():
-    print(request.form['vector'])
-    mf.save_data(request.form['vector'])
-    return json.dumps({"info": "success"})
-
+# @app.route('/_myflagsave', methods=['POST'])
+# def myflagsave():
+#     print(request.form['vector'])
+#     mf.save_data(request.form['vector'])
+#     return json.dumps({"info": "success"})
 
 # @app.route('/_myflagdelete')
 # def myflagdelete():
 #     mf.delete_data(request.args.get('vector'))
 #     return json.dumps({"info": "success"})
-#
+
 # @app.route('/_myflagdeleteall')
 # def myflagdeleteall():
 #     mf.delete_all_data()
@@ -605,6 +604,11 @@ def download_file_direct(args=None):
 @app.route("/google1bdd97353f81ca5c.html")
 def google_site_verf():
     return render_template("test/google1bdd97353f81ca5c.html")
+
+
+# Atlas priča 21:33
+from atlas2133 import bp as atlas2133_bp
+app.register_blueprint(atlas2133_bp)
 
 
 # MAIN

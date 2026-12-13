@@ -1,0 +1,212 @@
+[
+ {
+  "ime": "Novi Sad",
+  "genitiv": "Novog Sada",
+  "lat": 45.286,
+  "lng": 19.81
+ },
+ {
+  "ime": "Beograd",
+  "genitiv": "Beograda",
+  "lat": 44.828,
+  "lng": 20.44
+ },
+ {
+  "ime": "Pančevo",
+  "genitiv": "Pančeva",
+  "lat": 44.855,
+  "lng": 20.6403
+ },
+ {
+  "ime": "Kragujevac",
+  "genitiv": "Kragujevca",
+  "lat": 43.998,
+  "lng": 20.9114
+ },
+ {
+  "ime": "Niš",
+  "genitiv": "Niša",
+  "lat": 43.306,
+  "lng": 21.8958
+ },
+ {
+  "ime": "Subotica",
+  "genitiv": "Subotice",
+  "lat": 46.085,
+  "lng": 19.6656
+ },
+ {
+  "ime": "Zrenjanin",
+  "genitiv": "Zrenjanina",
+  "lat": 45.38,
+  "lng": 20.39
+ },
+ {
+  "ime": "Čačak",
+  "genitiv": "Čačka",
+  "lat": 43.8914,
+  "lng": 20.3497
+ },
+ {
+  "ime": "Kraljevo",
+  "genitiv": "Kraljeva",
+  "lat": 43.7236,
+  "lng": 20.6873
+ },
+ {
+  "ime": "Šabac",
+  "genitiv": "Šapca",
+  "lat": 44.755,
+  "lng": 19.69
+ },
+ {
+  "ime": "Novi Pazar",
+  "genitiv": "Novog Pazara",
+  "lat": 43.1367,
+  "lng": 20.5122
+ },
+ {
+  "ime": "Užice",
+  "genitiv": "Užica",
+  "lat": 43.8556,
+  "lng": 19.8425
+ },
+ {
+  "ime": "Ljubljana",
+  "genitiv": "Ljubljane",
+  "lat": 46.0569,
+  "lng": 14.5058
+ },
+ {
+  "ime": "Zagreb",
+  "genitiv": "Zagreba",
+  "lat": 45.815,
+  "lng": 15.9819
+ },
+ {
+  "ime": "Rijeka",
+  "genitiv": "Rijeke",
+  "lat": 45.3271,
+  "lng": 14.4422
+ },
+ {
+  "ime": "Split",
+  "genitiv": "Splita",
+  "lat": 43.5081,
+  "lng": 16.4402
+ },
+ {
+  "ime": "Osijek",
+  "genitiv": "Osijeka",
+  "lat": 45.555,
+  "lng": 18.6955
+ },
+ {
+  "ime": "Sarajevo",
+  "genitiv": "Sarajeva",
+  "lat": 43.8563,
+  "lng": 18.4131
+ },
+ {
+  "ime": "Banja Luka",
+  "genitiv": "Banjaluke",
+  "lat": 44.7722,
+  "lng": 17.191
+ },
+ {
+  "ime": "Mostar",
+  "genitiv": "Mostara",
+  "lat": 43.3438,
+  "lng": 17.8078
+ },
+ {
+  "ime": "Podgorica",
+  "genitiv": "Podgorice",
+  "lat": 42.4304,
+  "lng": 19.2594
+ },
+ {
+  "ime": "Priština",
+  "genitiv": "Prištine",
+  "lat": 42.6629,
+  "lng": 21.1655
+ },
+ {
+  "ime": "Skoplje",
+  "genitiv": "Skoplja",
+  "lat": 41.9981,
+  "lng": 21.4254
+ },
+ {
+  "ime": "Ohrid",
+  "genitiv": "Ohrida",
+  "lat": 41.1231,
+  "lng": 20.8016
+ },
+ {
+  "ime": "Tirana",
+  "genitiv": "Tirane",
+  "lat": 41.3275,
+  "lng": 19.8187
+ },
+ {
+  "ime": "Temišvar",
+  "genitiv": "Temišvara",
+  "lat": 45.7489,
+  "lng": 21.2087
+ },
+ {
+  "ime": "Bukurešt",
+  "genitiv": "Bukurešta",
+  "lat": 44.4268,
+  "lng": 26.1025
+ },
+ {
+  "ime": "Kluž",
+  "genitiv": "Kluža",
+  "lat": 46.7712,
+  "lng": 23.6236
+ },
+ {
+  "ime": "Sofija",
+  "genitiv": "Sofije",
+  "lat": 42.6977,
+  "lng": 23.3219
+ },
+ {
+  "ime": "Plovdiv",
+  "genitiv": "Plovdiva",
+  "lat": 42.1354,
+  "lng": 24.7453
+ },
+ {
+  "ime": "Varna",
+  "genitiv": "Varne",
+  "lat": 43.2141,
+  "lng": 27.9147
+ },
+ {
+  "ime": "Solun",
+  "genitiv": "Soluna",
+  "lat": 40.6401,
+  "lng": 22.9444
+ },
+ {
+  "ime": "Atina",
+  "genitiv": "Atine",
+  "lat": 37.9838,
+  "lng": 23.7275
+ },
+ {
+  "ime": "Budimpešta",
+  "genitiv": "Budimpešte",
+  "lat": 47.4979,
+  "lng": 19.0402
+ },
+ {
+  "ime": "Beč",
+  "genitiv": "Beča",
+  "lat": 48.2082,
+  "lng": 16.3738
+ }
+]
