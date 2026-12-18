@@ -67,7 +67,7 @@ def _s(v):
             return 'NaN'
         if v in (math.inf, -math.inf):
             return 'Infinity' if v > 0 else '-Infinity'
-        if v.is_integer() and abs(v) < 1e21:
+        if float(v).is_integer() and abs(v) < 1e21:
             return str(int(v))
         r = repr(v)
         if 'e' in r:
@@ -148,7 +148,7 @@ def _get(o, k):
 def _ix(o, k):
     if isinstance(o, (list, str)):
         if isinstance(k, float):
-            if not k.is_integer():
+            if not float(k).is_integer():
                 return None
             k = int(k)
         if isinstance(k, int):
@@ -157,7 +157,7 @@ def _ix(o, k):
             return len(o)
         return None
     if isinstance(o, dict):
-        if isinstance(k, float) and k.is_integer():
+        if isinstance(k, float) and float(k).is_integer():
             k = int(k)
         if k in o:
             return o[k]

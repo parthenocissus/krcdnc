@@ -28,7 +28,8 @@ def gw(items=None, *_r):
     t = _reduce(items, (lambda s=None, x=None, *_r: _add(s, x.w)), 0)
     r = (gr() * t)
     for x in list(items):
-        if _truthy(((r := (r - x.w)) <= 0)):
+        r = (r - x.w)
+        if _truthy((r <= 0)):
             return x
     return _ix(items, (len(items) - 1))
 
@@ -500,7 +501,8 @@ def arcD(cx=None, cy=None, r=None, a0=None, a1=None, *_r):
 def makeGrb(opts=None, *_r):
     global GUID
     if opts is None: opts = JSObj({})
-    uid = _add((_s('g') + _s(_tostring((GUID := GUID + 1), 36))), _tostring(math.floor((gr() * 1e5)), 36))
+    GUID = GUID + 1
+    uid = _add((_s('g') + _s(_tostring(GUID, 36))), _tostring(math.floor((gr() * 1e5)), 36))
     rollShades()
     style = (opts.style if _truthy((opts.style and (opts.style != 'auto'))) else gw(_map(STYLES, (lambda s=None, *_r: JSObj({'k': s.k, 'w': s.w})))).k)
     A = makeArms(_assign(JSObj({}), opts, (JSObj({'complexity': _jsmin(0.35, (opts.complexity if opts.complexity is not None else 0.5)), 'shield': (opts.shield if _truthy((opts.shield and (opts.shield != 'auto'))) else gc(['heater', 'spanish', 'polish']))}) if _truthy((style == 'flat')) else JSObj({}))))

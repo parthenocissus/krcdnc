@@ -794,7 +794,7 @@ def _map_to_palette(G, pal):
         best, bd = None, 1e9
         for hx in pal:
             a, b = J._hexish(hx), J._hexish(T['hex'])
-            d = math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])
+            d = math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2)
             if d < bd:
                 best, bd = hx, d
         if best and bd < 130:
