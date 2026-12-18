@@ -550,7 +550,7 @@ def _path_polys(dstr):
         return _POLY_CACHE[dstr]
     polys = []
     if not _re.search(r'[AQCSTaqcst]', dstr):
-        for sub in _re.split(r'(?=[Mm])', dstr):
+        for sub in _re.findall(r'[Mm][^Mm]*', dstr) or [dstr]:     # (re.split sa praznim poklapanjem ne radi na Pythonu 3.6)
             pts = [tuple(float(v) for v in p.split(',')) for p in _PAIR.findall(sub)]
             if not pts:
                 nums = [float(v) for v in _NUM.findall(sub)]
