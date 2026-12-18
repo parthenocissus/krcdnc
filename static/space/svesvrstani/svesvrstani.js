@@ -3,15 +3,11 @@ $(document).ready(function () {
     let toggle = true;
 
     let mainMenuWidth = "18%";
-    let mainMenuTop = "3vw";
-    let mainMenuTopMobile = "0";
-    let mobileQuery = "(max-width: 650px)";
-
-    if (window.matchMedia(mobileQuery).matches) {
-        // menuOn = menuOnMobile;
-        // menuOff = menuOffMobile;
-        mainMenuTop = mainMenuTopMobile;
-    }
+    // ista granica kao @media u svesvrstani-stilovi.css (ranije 650px, pa su ekrani 651-769 px dobijali
+    // mobilni meni preko celog ekrana pomeren nadole za 3vw); proverava se pri svakom otvaranju,
+    // da bi radilo i posle promene veličine prozora ili rotacije tableta
+    let mobileQuery = "(max-width: 769px)";
+    let mainMenuTop = () => window.matchMedia(mobileQuery).matches ? "0" : "3vw";
 
     let changeLine = (id, x1, y1, x2, y2) => {
         d3.select(id).transition()
@@ -35,9 +31,10 @@ $(document).ready(function () {
 
     let menuOn = () => {
         changeLineOn();
-        $("#gray-fog").fadeIn();
-        $("#main-menu").animate({
-            top: mainMenuTop
+        $("#gray-fog").stop(true, true).fadeIn();
+        $("#vertical-menu").stop(true, true).hide();
+        $("#main-menu").stop(true).animate({
+            top: mainMenuTop()
         }, 400, () => {
             $("#vertical-menu").fadeIn(180);
         });
@@ -54,9 +51,10 @@ $(document).ready(function () {
 
     let menuOff = () => {
         changeLineOff();
-        $("#vertical-menu").fadeOut(180, () => {
-            $("#gray-fog").fadeOut();
-            $("#main-menu").animate({
+        $("#main-menu").stop(true);
+        $("#vertical-menu").stop(true, true).fadeOut(180, () => {
+            $("#gray-fog").stop(true, true).fadeOut();
+            $("#main-menu").stop(true).animate({
                 top: "100vh"
             });
         });
@@ -77,6 +75,16 @@ $(document).ready(function () {
 
     $("#gray-fog").on("click", () => {
         menuOff();
+    });
+
+    // Esc zatvara meni
+    $(document).on("keydown", (e) => {
+        if (e.key === "Escape" && !toggle) menuOff();
+    });
+
+    // promena veličine prozora dok je meni otvoren: vrati ga na pravo mesto
+    $(window).on("resize", () => {
+        if (!toggle) $("#main-menu").stop(true).css("top", mainMenuTop());
     });
 
 });

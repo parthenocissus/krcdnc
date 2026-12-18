@@ -22,6 +22,7 @@ class MyFlagFacadeUtil:
 
     def __init__(self):
         self.input_ponders_path = 'static/space/svesvrstani/conf/input-ponders.json'
+        self.input_groups_path = 'static/space/svesvrstani/conf/input-groups.json'
         self.lang_path = 'static/space/svesvrstani/conf/allaligned-multilang.json'
         self.database_path = 'static/space/svesvrstani/database/'
         self.database2_path = 'static/space/svesvrstani/database2/'
@@ -177,14 +178,28 @@ class MyFlagFacadeUtil:
             else:
                 return {"min": -1, "max": 1, "step": 0.2, "value": 0}
 
+        # grupe parametara za stranicu generatora (redosled i naziv na jeziku stranice)
+        groups = {}
+        try:
+            with open(self.input_groups_path, encoding="utf8") as json_file:
+                for i, g in enumerate(json.load(json_file)):
+                    groups[g['key']] = {"order": i, "label": g.get(lp["slider_label"], g.get('label', g['key']))}
+        except (OSError, ValueError, KeyError):
+            pass
+
         for p in input_ponders:
             md = input_ponders[p]['meta_data']
+            g = groups.get(md.get('group'), {"order": 99, "label": md.get('group', '')})
             mappings[p] = {
                 # "label": md['label'],
                 # "label_sr": md['label_sr'],
                 "label": md[lp["slider_label"]],
                 "type": md['type'],
-                "data": data_for_type(md['type'])
+                "data": data_for_type(md['type']),
+                "group": md.get('group', ''),
+                "group_label": g["label"],
+                "group_order": g["order"],
+                "order": md.get('order', 0)
             }
 
         return lp, json.dumps(mappings)

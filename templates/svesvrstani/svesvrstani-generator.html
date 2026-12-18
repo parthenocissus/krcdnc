@@ -15,36 +15,22 @@
     <meta name="twitter:description" content="{{ lp.main_tagline_h2|striptags }}"/>
     <meta name="twitter:image" content="{{ url_for('static', filename=main_img_path) }}"/>
 
-    <script type="text/javascript" src="{{ url_for('static', filename='space/svesvrstani/interface.js') }}"></script>
     <script type="text/javascript" src="{{ url_for('static', filename='space/svesvrstani/flaglabs.js') }}"></script>
+    <script type="text/javascript" src="{{ url_for('static', filename='space/svesvrstani/generator.js') }}"></script>
 
     <script type=text/javascript>
         $SCRIPT_ROOT = {{ request.script_root|tojson|safe }};
         let flagMappings = JSON.parse({{ params|tojson }});
+        let genText = {
+            chosen: {{ lp.gen_chosen|tojson }}, of: {{ lp.gen_of|tojson }}, empty: {{ lp.gen_empty|tojson }},
+            limit: {{ lp.gen_limit|tojson }}, adjust: {{ lp.gen_adjust|tojson }}, low: {{ lp.gen_low|tojson }},
+            high: {{ lp.gen_high|tojson }}, neutral: {{ lp.gen_neutral|tojson }}, none: {{ lp.gen_none|tojson }},
+            remove: {{ lp.gen_remove|tojson }}
+        };
     </script>
 
     <title>{{ lp.main_title }} → {{ lp.menu.generator.full_name }}</title>
 
-    <style>
-
-        @media only screen and (max-width: 769px) {
-
-            .chosen-container {
-                font-size: 15px;
-            }
-
-            .chosen-container-multi .chosen-choices {
-                padding: 2px 7px;
-            }
-
-            .chosen-container-multi .chosen-choices li.search-choice {
-                margin: 3px 5px 3px 0;
-                padding: 3px 20px 3px 5px;
-            }
-
-        }
-
-    </style>
 
 {% endblock %}
 
@@ -55,23 +41,43 @@
 
 {% block body %}
 
-    <main class="generator-page">
+    <main class="generator-page gen">
 
-        <div class="list-heading">
-            <div class="breadcrumbs">
-                <a href="{{ lp.menu.base.address }}">{{ lp.main_title }}</a> →
+        <section class="gen-left">
+            <div class="gen-left-in">
+
+                <header class="gen-head">
+                    <div class="breadcrumbs">
+                        <a href="{{ lp.menu.base.address }}">{{ lp.main_title }}</a> →
+                    </div>
+                    <h1 class="list-h">{{ lp.menu.generator.full_name }}</h1>
+                    <h3 class="list-h">{{ lp.gen_instruction }}</h3>
+                </header>
+
+                <div class="gen-midwrap">
+                    <div class="gen-mid" id="gen-mid">
+                        <div class="gen-search">
+                            <input id="gen-q" type="text" placeholder="{{ lp.gen_search }}" autocomplete="off" aria-label="{{ lp.gen_search }}">
+                            <button class="gen-x" id="gen-qx" type="button" aria-label="{{ lp.gen_search_clear }}">×</button>
+                        </div>
+                        <div class="gen-chosen" id="gen-chosen">
+                            <h2><span>{{ lp.gen_chosen }}</span><b id="gen-cnt"></b></h2>
+                            <p class="gen-limit" id="gen-limit">{{ lp.gen_limit }}</p>
+                            <p class="gen-empty" id="gen-empty">{{ lp.gen_empty }}</p>
+                            <div id="gen-rows"></div>
+                        </div>
+                        <div id="gen-groups"></div>
+                        <p class="gen-none" id="gen-none">{{ lp.gen_none }}</p>
+                    </div>
+                </div>
+
+                <div class="gen-foot">
+                    <button class="gen-peek" id="gen-peek" type="button"><b id="gen-peekN"></b> · {{ lp.gen_adjust }} ↑<span id="gen-peekL"></span></button>
+                    <button type="button" id="go">{{ lp.generate }}</button>
+                </div>
+
             </div>
-            <h1 class="list-h">{{ lp.menu.generator.full_name }}</h1>
-            <h3 class="list-h">{{ lp.desc_generator|safe }}</h3>
-            <div id="filters">
-                <h3 class="list-h" id="filter-instruction">{{ lp.instruction_alt }}</h3>
-                <select id="choose-params" class="chosen" multiple="true" name="faculty"></select>
-                <h3 class="list-h" id="slider-header">{{ lp.instruction2 }}</h3>
-                <div id="slider-group"></div>
-            </div>
-            <button type="button" id="go">{{ lp.generate }}</button>
-            <h3 class="list-h">{{ lp.support|safe }}</h3>
-        </div>
+        </section>
 
         <div id="home-flag-space">
             <div id="spinner">

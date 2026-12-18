@@ -209,7 +209,7 @@
  },
  "symbolic": {
   "meta_data": {
-   "label": "Symbolic",
+   "label": "No symbols/symbols",
    "label_sr": "Nema/ima simbola",
    "type": "bipolar",
    "group": "form",
