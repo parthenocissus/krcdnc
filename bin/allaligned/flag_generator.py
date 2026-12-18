@@ -9,6 +9,8 @@ from colour import Color
 from bin.allaligned.flag_layout import FlagLayout
 from bin.allaligned.symbol_engine import SymbolEngine
 from bin.allaligned.input_data_utils import InputDataUtil as IU
+import bin.allaligned.svesvrstani_prosirenje  # noqa: F401  (decembarski lejauti i proceduralni simboli)
+import bin.allaligned.svesvrstani_lejauti  # noqa: F401  (ostalih 255 novih lejauta)
 
 
 # _________________________
@@ -209,6 +211,11 @@ class Flag:
     # Save flag drawing as SVG
     def save(self):
         self.fc.save()
+
+
+# Svesvrstani proširenje: novi sistem boja, boje simbola, grbovi kao simboli
+from bin.allaligned.svesvrstani_boje import install as _sv_install_boje  # noqa: E402
+_sv_install_boje(Flag)
 
 
 if __name__ == '__main__':

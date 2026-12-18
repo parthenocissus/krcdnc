@@ -1,200 +1,7293 @@
 {
-  "direct_rules": {
-    "complexity": 0.5,
-    "symbol_chance": 0.5,
-    "alternating_colors_chance": 0.2,
-    "rainbow_palette": 0.1
+ "direct_rules": {
+  "complexity": 0.5,
+  "symbol_chance": 0.5,
+  "alternating_colors_chance": 0.2,
+  "rainbow_palette": 0.1,
+  "sequence_chance": 0.04,
+  "mood_chance": 0.12,
+  "heraldry_chance": 0.2,
+  "heraldry_complexity": 0.5,
+  "tincture_rule": 0.7,
+  "heraldic_tincture_rule": 0.95,
+  "off_palette": 0.15,
+  "wild_color": 0.02,
+  "saturation_level": 0.5,
+  "lightness_level": 0.5,
+  "color_budget": 0.5,
+  "hue": 0,
+  "hue_strength": 0,
+  "palette_size": 0.3333333333333333,
+  "palette_size_strength": 0
+ },
+ "layout": [
+  {
+   "weight": 1,
+   "name": "american",
+   "tags": [
+    "stripes",
+    "stripes_h",
+    "canton",
+    "charges",
+    "stars",
+    "us",
+    "complex",
+    "traditional",
+    "many_symbols",
+    "tier_original",
+    "asymmetric",
+    "calm",
+    "straight"
+   ]
   },
-
-  "layout": [
-    { "weight": 1, "name": "american" },
-    { "weight": 1, "name": "bosnian" },
-    { "weight": 2, "name": "quadrisection" },
-    { "weight": 2, "name": "unicolor_multiemblem", "layer2": ["border", "offset_stripes_horizontal"] },
-
-    { "weight": 3, "name": "unicolor", "layer2": ["chevron", "canton", "border", "hoist_stripe",
-        "offset_stripes_vertical", "offset_stripes_horizontal", "diamond", "hoist_stripe",
-        "fly_stripe", "bottom_stripe", "top_stripe", "border", "cross_saltire", "pall",
-        "nordic_cross", "canton_cross", "saltire"]
-    },
-    { "weight": 5, "name": "tricolor_vertical" },
-    { "weight": 5, "name": "tricolor_horizontal", "layer2": ["chevron", "border", "hoist_stripe"] },
-    { "weight": 3, "name": "bicolor_vertical" },
-    { "weight": 5, "name": "bicolor_horizontal", "layer2": ["chevron", "border", "hoist_stripe",
-        "cross", "nordic_cross"] },
-    { "weight": 4, "name": "bicolor_diagonal_left" },
-    { "weight": 1, "name": "bicolor_diagonal_right" },
-    { "weight": 3, "name": "bend_left" },
-    { "weight": 2, "name": "bend_right" },
-    { "weight": 3, "name": "pale" },
-    { "weight": 2, "name": "diamond", "layer2": ["border", "offset_stripes_vertical", "offset_stripes_horizontal"] },
-    { "weight": 5, "name": "chevron", "layer2": ["pall", "fly_stripe"] },
-    { "weight": 3, "name": "canton" },
-    { "weight": 3, "name": "hoist_stripe" },
-    { "weight": 1, "name": "fly_stripe" },
-    { "weight": 2, "name": "bottom_stripe" },
-    { "weight": 1, "name": "offset_stripes_vertical" },
-    { "weight": 1, "name": "offset_stripes_horizontal" },
-    { "weight": 1, "name": "top_stripe" },
-    { "weight": 2, "name": "border" },
-    { "weight": 3, "name": "cross" },
-    { "weight": 3, "name": "saltire" },
-    { "weight": 3, "name": "cross_saltire" },
-    { "weight": 5, "name": "pall" },
-    { "weight": 3, "name": "nordic_cross" },
-    { "weight": 3, "name": "canton_cross" },
-    { "weight": 4, "name": "stripes_horizontal", "layer2": ["chevron", "canton", "diamond", "saltire"] },
-    { "weight": 2, "name": "stripes_vertical", "layer2": ["chevron", "canton", "diamond", "saltire"] },
-    { "weight": 3, "name": "checkered", "layer2": ["chevron", "diamond", "saltire"] },
-    { "weight": 2, "name": "lozenges", "layer2": ["chevron", "diamond", "saltire"] },
-    { "weight": 2, "name": "sunburst", "layer2": ["canton"] },
-    { "weight": 2, "name": "rays" }
-  ],
-
-  "colors": [
+  {
+   "weight": 1,
+   "name": "bosnian",
+   "tags": [
+    "triangle",
+    "diagonal",
+    "charges",
+    "stars",
+    "balkan",
+    "bosnian",
+    "dynamic",
+    "asymmetric",
+    "european",
+    "tier_original",
+    "traditional",
+    "angular"
+   ]
+  },
+  {
+   "weight": 2,
+   "name": "quadrisection",
+   "tags": [
+    "division",
+    "heraldic",
+    "pattern",
+    "geometric",
+    "symmetric",
+    "complex",
+    "tier_original",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 2,
+   "name": "unicolor_multiemblem",
+   "tags": [
+    "charges",
+    "simple",
+    "minimal",
+    "symmetric",
+    "tier_original",
+    "traditional",
+    "calm",
+    "straight"
+   ],
+   "layer2": [
+    "border",
+    "offset_stripes_horizontal"
+   ]
+  },
+  {
+   "weight": 3,
+   "name": "unicolor",
+   "tags": [
+    "simple",
+    "minimal",
+    "calm",
+    "symmetric",
+    "tier_original",
+    "traditional",
+    "straight"
+   ],
+   "layer2": [
+    "chevron",
+    "canton",
+    "border",
+    "hoist_stripe",
+    "offset_stripes_vertical",
+    "offset_stripes_horizontal",
+    "diamond",
+    "fly_stripe",
+    "bottom_stripe",
+    "top_stripe",
+    "cross_saltire",
+    "pall",
+    "nordic_cross",
+    "canton_cross",
+    "saltire",
+    "serrated_hoist",
+    "pile",
+    "bowtie",
+    "disc",
+    "nested_chevrons",
+    "corner_triangle",
+    "rising_disc",
+    "chevron_fly",
+    "pall_reversed",
+    "bordure_compony",
+    "wavy_band",
+    "wavy_bend",
+    "greek_cross_field",
+    "bend_triple",
+    "ring_field",
+    "pallets",
+    "half_disc_hoist",
+    "lozenge_band",
+    "corners",
+    "canton_block",
+    "canton_fly",
+    "quadrant_corner",
+    "split_disc",
+    "big_arrow",
+    "wavy_hoist",
+    "corner_brackets",
+    "nordic_cross_fly",
+    "sunburst_disc",
+    "brushstroke",
+    "spiral",
+    "escutcheon",
+    "chief_indented",
+    "base_wavy",
+    "pale_wavy",
+    "fess_dancetty",
+    "orle",
+    "flaunches",
+    "hourglass",
+    "widening_rays",
+    "horizon_line",
+    "lower_stripes",
+    "stacked_triangles",
+    "lightning_band",
+    "sawtooth_edges",
+    "signal_square_center",
+    "patriarchal_cross_field",
+    "corner_sun",
+    "ziggurat",
+    "seme",
+    "hoist_double_bars",
+    "fess_thin_triple",
+    "bend_charged",
+    "label_chief",
+    "zia",
+    "taegeuk",
+    "tomoe",
+    "constellation",
+    "quincunx",
+    "two_and_one",
+    "charges_in_pale",
+    "symbol_ring",
+    "symbol_arc",
+    "canton_and_center",
+    "cross_canton_charge",
+    "fess_roundel",
+    "twin_bars_charged",
+    "side_pinstripes",
+    "meander_borders",
+    "chequy_chief",
+    "interlocking_rings",
+    "wavy_rays_star",
+    "ragged_saltire"
+   ]
+  },
+  {
+   "weight": 5,
+   "name": "tricolor_vertical",
+   "tags": [
+    "stripes",
+    "stripes_v",
+    "tricolor",
+    "simple",
+    "calm",
+    "traditional",
+    "symmetric",
+    "european",
+    "french",
+    "italian",
+    "irish",
+    "mexican",
+    "romanian",
+    "nigerian",
+    "tier_original",
+    "straight"
+   ],
+   "layer2": [
+    "disc",
+    "ring_field",
+    "escutcheon",
+    "symbol_ring",
+    "charges_in_pale"
+   ]
+  },
+  {
+   "weight": 5,
+   "name": "tricolor_horizontal",
+   "tags": [
+    "stripes",
+    "stripes_h",
+    "tricolor",
+    "simple",
+    "calm",
+    "traditional",
+    "symmetric",
+    "european",
+    "slavic",
+    "german",
+    "hungarian",
+    "bulgarian",
+    "balkan",
+    "iranian",
+    "tier_original",
+    "straight"
+   ],
+   "layer2": [
+    "chevron",
+    "border",
+    "hoist_stripe",
+    "nested_chevrons",
+    "disc",
+    "chevron_fly",
+    "half_disc_hoist",
+    "canton_block",
+    "wavy_hoist",
+    "big_arrow",
+    "symbol_arc"
+   ]
+  },
+  {
+   "weight": 3,
+   "name": "bicolor_vertical",
+   "tags": [
+    "stripes",
+    "stripes_v",
+    "bicolor",
+    "simple",
+    "calm",
+    "minimal",
+    "asymmetric",
+    "tier_original",
+    "traditional",
+    "straight"
+   ],
+   "layer2": [
+    "disc",
+    "ring_field",
+    "greek_cross_field",
+    "split_disc",
+    "sunburst_disc",
+    "taegeuk",
+    "canton_and_center"
+   ]
+  },
+  {
+   "weight": 5,
+   "name": "bicolor_horizontal",
+   "tags": [
+    "stripes",
+    "stripes_h",
+    "bicolor",
+    "simple",
+    "calm",
+    "minimal",
+    "symmetric",
+    "slavic",
+    "polish",
+    "european",
+    "tier_original",
+    "traditional",
+    "straight"
+   ],
+   "layer2": [
+    "chevron",
+    "border",
+    "hoist_stripe",
+    "cross",
+    "nordic_cross",
+    "disc",
+    "nested_chevrons",
+    "chevron_fly",
+    "half_disc_hoist",
+    "greek_cross_field",
+    "canton_block",
+    "quadrant_corner",
+    "big_arrow",
+    "sunburst_disc",
+    "escutcheon",
+    "orle",
+    "symbol_ring",
+    "taegeuk",
+    "two_and_one",
+    "interlocking_rings"
+   ]
+  },
+  {
+   "weight": 4,
+   "name": "bicolor_diagonal_left",
+   "tags": [
+    "diagonal",
+    "bicolor",
+    "simple",
+    "dynamic",
+    "angular",
+    "asymmetric",
+    "tier_original",
+    "traditional"
+   ]
+  },
+  {
+   "weight": 1,
+   "name": "bicolor_diagonal_right",
+   "tags": [
+    "diagonal",
+    "bicolor",
+    "simple",
+    "dynamic",
+    "angular",
+    "asymmetric",
+    "tier_original",
+    "traditional"
+   ]
+  },
+  {
+   "weight": 3,
+   "name": "bend_left",
+   "tags": [
+    "diagonal",
+    "stripes",
+    "dynamic",
+    "heraldic",
+    "asymmetric",
+    "tier_original",
+    "traditional",
+    "stripes_h",
+    "angular"
+   ]
+  },
+  {
+   "weight": 2,
+   "name": "bend_right",
+   "tags": [
+    "diagonal",
+    "stripes",
+    "dynamic",
+    "heraldic",
+    "asymmetric",
+    "tier_original",
+    "traditional",
+    "stripes_h",
+    "angular"
+   ]
+  },
+  {
+   "weight": 3,
+   "name": "pale",
+   "tags": [
+    "stripes",
+    "stripes_v",
+    "simple",
+    "calm",
+    "symmetric",
+    "canadian",
+    "tier_original",
+    "traditional",
+    "straight"
+   ]
+  },
+  {
+   "weight": 2,
+   "name": "diamond",
+   "tags": [
+    "geometric",
+    "angular",
+    "symmetric",
+    "south_american",
+    "brazilian",
+    "tier_original",
+    "traditional",
+    "neutral"
+   ],
+   "layer2": [
+    "border",
+    "offset_stripes_vertical",
+    "offset_stripes_horizontal"
+   ]
+  },
+  {
+   "weight": 5,
+   "name": "chevron",
+   "tags": [
+    "triangle",
+    "angular",
+    "dynamic",
+    "asymmetric",
+    "arab",
+    "cuban",
+    "caribbean",
+    "african",
+    "islamic_style",
+    "tier_original",
+    "traditional"
+   ],
+   "layer2": [
+    "pall",
+    "fly_stripe"
+   ]
+  },
+  {
+   "weight": 3,
+   "name": "canton",
+   "tags": [
+    "canton",
+    "complex",
+    "traditional",
+    "oceanian",
+    "british",
+    "us",
+    "asymmetric",
+    "tier_original",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 3,
+   "name": "hoist_stripe",
+   "tags": [
+    "stripes",
+    "stripes_v",
+    "simple",
+    "asymmetric",
+    "arab",
+    "islamic_style",
+    "islamic",
+    "tier_original",
+    "traditional",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1,
+   "name": "fly_stripe",
+   "tags": [
+    "stripes",
+    "stripes_v",
+    "simple",
+    "asymmetric",
+    "tier_original",
+    "traditional",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 2,
+   "name": "bottom_stripe",
+   "tags": [
+    "stripes",
+    "stripes_h",
+    "simple",
+    "calm",
+    "asymmetric",
+    "tier_original",
+    "traditional",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1,
+   "name": "offset_stripes_vertical",
+   "tags": [
+    "stripes",
+    "stripes_v",
+    "simple",
+    "calm",
+    "symmetric",
+    "tier_original",
+    "traditional",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1,
+   "name": "offset_stripes_horizontal",
+   "tags": [
+    "stripes",
+    "stripes_h",
+    "simple",
+    "calm",
+    "symmetric",
+    "jewish",
+    "tier_original",
+    "traditional",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1,
+   "name": "top_stripe",
+   "tags": [
+    "stripes",
+    "stripes_h",
+    "simple",
+    "calm",
+    "asymmetric",
+    "tier_original",
+    "traditional",
+    "straight"
+   ]
+  },
+  {
+   "weight": 2,
+   "name": "border",
+   "tags": [
+    "frame",
+    "heraldic",
+    "solemn",
+    "symmetric",
+    "tier_original",
+    "traditional",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 3,
+   "name": "cross",
+   "tags": [
+    "cross",
+    "christian",
+    "heraldic",
+    "symmetric",
+    "swiss",
+    "english",
+    "traditional",
+    "tier_original",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 3,
+   "name": "saltire",
+   "tags": [
+    "saltire",
+    "diagonal",
+    "celtic",
+    "scottish",
+    "heraldic",
+    "symmetric",
+    "tier_original",
+    "traditional",
+    "dynamic",
+    "angular"
+   ]
+  },
+  {
+   "weight": 3,
+   "name": "cross_saltire",
+   "tags": [
+    "cross",
+    "saltire",
+    "british",
+    "christian",
+    "complex",
+    "symmetric",
+    "traditional",
+    "diagonal",
+    "celtic",
+    "tier_original",
+    "dynamic",
+    "angular"
+   ]
+  },
+  {
+   "weight": 5,
+   "name": "pall",
+   "tags": [
+    "triangle",
+    "diagonal",
+    "african",
+    "south_african",
+    "dynamic",
+    "complex",
+    "angular",
+    "islamic_style",
+    "tier_original",
+    "asymmetric"
+   ]
+  },
+  {
+   "weight": 3,
+   "name": "nordic_cross",
+   "tags": [
+    "cross",
+    "nordic_cross",
+    "nordic",
+    "christian",
+    "traditional",
+    "asymmetric",
+    "tier_original",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 3,
+   "name": "canton_cross",
+   "tags": [
+    "cross",
+    "canton",
+    "christian",
+    "heraldic",
+    "asymmetric",
+    "greek",
+    "tier_original",
+    "traditional",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 4,
+   "name": "stripes_horizontal",
+   "tags": [
+    "stripes",
+    "stripes_h",
+    "calm",
+    "symmetric",
+    "us",
+    "greek",
+    "southeast_asian",
+    "pride",
+    "tier_original",
+    "traditional",
+    "straight"
+   ],
+   "layer2": [
+    "chevron",
+    "canton",
+    "diamond",
+    "saltire",
+    "nested_chevrons",
+    "corner_triangle",
+    "canton_block",
+    "canton_fly",
+    "escutcheon"
+   ]
+  },
+  {
+   "weight": 2,
+   "name": "stripes_vertical",
+   "tags": [
+    "stripes",
+    "stripes_v",
+    "calm",
+    "symmetric",
+    "pride",
+    "tier_original",
+    "traditional",
+    "straight"
+   ],
+   "layer2": [
+    "chevron",
+    "canton",
+    "diamond",
+    "saltire"
+   ]
+  },
+  {
+   "weight": 3,
+   "name": "checkered",
+   "tags": [
+    "pattern",
+    "complex",
+    "geometric",
+    "croatian",
+    "balkan",
+    "playful",
+    "sport",
+    "grid",
+    "tier_original",
+    "neutral",
+    "angular"
+   ],
+   "layer2": [
+    "chevron",
+    "diamond",
+    "saltire"
+   ]
+  },
+  {
+   "weight": 2,
+   "name": "lozenges",
+   "tags": [
+    "pattern",
+    "complex",
+    "geometric",
+    "heraldic",
+    "german",
+    "folk",
+    "tier_original",
+    "neutral",
+    "angular"
+   ],
+   "layer2": [
+    "chevron",
+    "diamond",
+    "saltire"
+   ]
+  },
+  {
+   "weight": 2,
+   "name": "sunburst",
+   "tags": [
+    "circle",
+    "rays",
+    "sun",
+    "round",
+    "dynamic",
+    "east_asian",
+    "japanese",
+    "pride",
+    "tier_original",
+    "traditional"
+   ],
+   "layer2": [
+    "canton"
+   ]
+  },
+  {
+   "weight": 2,
+   "name": "rays",
+   "tags": [
+    "rays",
+    "sun",
+    "dynamic",
+    "east_asian",
+    "japanese",
+    "macedonian",
+    "militant",
+    "tier_original",
+    "traditional",
+    "straight"
+   ]
+  },
+  {
+   "weight": 2,
+   "name": "serrated_hoist",
+   "tags": [
+    "triangle",
+    "angular",
+    "dynamic",
+    "militant",
+    "tier_common",
+    "traditional"
+   ]
+  },
+  {
+   "weight": 2,
+   "name": "pile",
+   "tags": [
+    "triangle",
+    "angular",
+    "dynamic",
+    "tier_common",
+    "traditional"
+   ]
+  },
+  {
+   "weight": 1.5,
+   "name": "bowtie",
+   "tags": [
+    "triangle",
+    "angular",
+    "dynamic",
+    "tier_uncommon"
+   ]
+  },
+  {
+   "weight": 1.5,
+   "name": "nested_chevrons",
+   "tags": [
+    "triangle",
+    "angular",
+    "dynamic",
+    "symmetric",
+    "art_deco",
+    "tier_uncommon"
+   ]
+  },
+  {
+   "weight": 1.5,
+   "name": "corner_triangle",
+   "tags": [
+    "triangle",
+    "angular",
+    "dynamic",
+    "tier_common",
+    "traditional"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "chevron_fly",
+   "tags": [
+    "triangle",
+    "angular",
+    "dynamic",
+    "islamic_style",
+    "tier_common",
+    "traditional"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "pall_reversed",
+   "tags": [
+    "triangle",
+    "angular",
+    "dynamic",
+    "tier_uncommon"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "corners",
+   "tags": [
+    "triangle",
+    "angular",
+    "dynamic",
+    "tier_uncommon"
+   ]
+  },
+  {
+   "weight": 2,
+   "name": "wavy_stripes",
+   "tags": [
+    "stripes",
+    "calm",
+    "wavy",
+    "organic",
+    "dynamic",
+    "tier_uncommon",
+    "stripes_h",
+    "straight"
+   ],
+   "layer2": [
+    "chevron",
+    "canton",
+    "hoist_stripe"
+   ]
+  },
+  {
+   "weight": 2,
+   "name": "diagonal_stripes",
+   "tags": [
+    "stripes",
+    "calm",
+    "diagonal",
+    "dynamic",
+    "asymmetric",
+    "tier_uncommon",
+    "stripes_h",
+    "angular"
+   ],
+   "layer2": [
+    "canton",
+    "border"
+   ]
+  },
+  {
+   "weight": 2,
+   "name": "fimbriated_tricolor",
+   "tags": [
+    "stripes",
+    "calm",
+    "tricolor",
+    "tier_common",
+    "traditional",
+    "stripes_h",
+    "straight"
+   ],
+   "layer2": [
+    "chevron",
+    "hoist_stripe",
+    "nested_chevrons"
+   ]
+  },
+  {
+   "weight": 2,
+   "name": "spanish_fess",
+   "tags": [
+    "stripes",
+    "calm",
+    "iberian",
+    "spanish",
+    "tier_common",
+    "traditional",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1.5,
+   "name": "hoist_band_tricolor",
+   "tags": [
+    "stripes",
+    "calm",
+    "tricolor",
+    "islamic_style",
+    "arab",
+    "islamic",
+    "tier_common",
+    "traditional",
+    "stripes_v",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "diagonal_tricolor",
+   "tags": [
+    "stripes",
+    "calm",
+    "diagonal",
+    "dynamic",
+    "asymmetric",
+    "tricolor",
+    "tier_common",
+    "traditional",
+    "stripes_h",
+    "angular"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "bend_triple",
+   "tags": [
+    "stripes",
+    "calm",
+    "diagonal",
+    "dynamic",
+    "asymmetric",
+    "tier_common",
+    "traditional",
+    "stripes_h",
+    "angular"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "wavy_band",
+   "tags": [
+    "stripes",
+    "calm",
+    "wavy",
+    "organic",
+    "dynamic",
+    "tier_common",
+    "traditional",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "wavy_bend",
+   "tags": [
+    "stripes",
+    "calm",
+    "wavy",
+    "organic",
+    "dynamic",
+    "diagonal",
+    "asymmetric",
+    "tier_uncommon",
+    "stripes_h",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "gradient_stripes",
+   "tags": [
+    "stripes",
+    "calm",
+    "many_colors",
+    "gradient",
+    "vaporwave",
+    "dreamy",
+    "tier_rare",
+    "weird",
+    "modern",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "chevron_stripes",
+   "tags": [
+    "stripes",
+    "calm",
+    "triangle",
+    "angular",
+    "islamic_style",
+    "art_deco",
+    "military",
+    "tier_uncommon",
+    "stripes_h"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "pinstripes",
+   "tags": [
+    "stripes",
+    "calm",
+    "tier_uncommon",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "pallets",
+   "tags": [
+    "stripes",
+    "calm",
+    "triangle",
+    "angular",
+    "tier_uncommon",
+    "stripes_v"
+   ]
+  },
+  {
+   "weight": 2,
+   "name": "quarterly",
+   "tags": [
+    "division",
+    "heraldic",
+    "geometric",
+    "symmetric",
+    "tier_common",
+    "traditional",
+    "neutral",
+    "straight"
+   ],
+   "layer2": [
+    "border",
+    "diamond"
+   ]
+  },
+  {
+   "weight": 1.5,
+   "name": "per_saltire",
+   "tags": [
+    "division",
+    "heraldic",
+    "geometric",
+    "saltire",
+    "diagonal",
+    "celtic",
+    "symmetric",
+    "tier_common",
+    "traditional",
+    "dynamic",
+    "angular"
+   ]
+  },
+  {
+   "weight": 1.5,
+   "name": "zigzag_division",
+   "tags": [
+    "division",
+    "heraldic",
+    "geometric",
+    "pattern",
+    "angular",
+    "militant",
+    "tier_uncommon",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "tierced_per_pall",
+   "tags": [
+    "division",
+    "heraldic",
+    "geometric",
+    "triangle",
+    "angular",
+    "tricolor",
+    "islamic_style",
+    "tier_uncommon",
+    "dynamic"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "embattled_division",
+   "tags": [
+    "division",
+    "heraldic",
+    "geometric",
+    "angular",
+    "militant",
+    "tier_uncommon",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "stepped_division",
+   "tags": [
+    "division",
+    "heraldic",
+    "geometric",
+    "art_deco",
+    "andean",
+    "tier_uncommon",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "gyronny",
+   "tags": [
+    "division",
+    "heraldic",
+    "geometric",
+    "symmetric",
+    "islamic",
+    "tier_uncommon",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "greek_cross_field",
+   "tags": [
+    "cross",
+    "christian",
+    "heraldic",
+    "symmetric",
+    "tier_common",
+    "traditional",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "cross_quartered",
+   "tags": [
+    "cross",
+    "christian",
+    "heraldic",
+    "symmetric",
+    "tier_common",
+    "traditional",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "nordic_cross_quartered",
+   "tags": [
+    "cross",
+    "christian",
+    "heraldic",
+    "symmetric",
+    "nordic_cross",
+    "nordic",
+    "tier_common",
+    "traditional",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 2,
+   "name": "disc",
+   "tags": [
+    "circle",
+    "round",
+    "sun",
+    "japanese",
+    "east_asian",
+    "minimal",
+    "simple",
+    "tier_common",
+    "traditional",
+    "calm"
+   ]
+  },
+  {
+   "weight": 1,
+   "name": "concentric_circles",
+   "tags": [
+    "circle",
+    "round",
+    "sun",
+    "symmetric",
+    "op_art",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 1,
+   "name": "rising_disc",
+   "tags": [
+    "circle",
+    "round",
+    "sun",
+    "japanese",
+    "east_asian",
+    "tier_common",
+    "traditional",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 1,
+   "name": "rainbow_arc",
+   "tags": [
+    "circle",
+    "round",
+    "sun",
+    "many_colors",
+    "pride",
+    "hippie",
+    "playful",
+    "tier_uncommon",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "ring_field",
+   "tags": [
+    "circle",
+    "round",
+    "sun",
+    "minimal",
+    "tier_uncommon",
+    "calm"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "half_disc_hoist",
+   "tags": [
+    "circle",
+    "round",
+    "sun",
+    "east_asian",
+    "tier_common",
+    "traditional",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "hoist_fan",
+   "tags": [
+    "circle",
+    "round",
+    "sun",
+    "rays",
+    "art_deco",
+    "tier_uncommon",
+    "dynamic"
+   ]
+  },
+  {
+   "weight": 1.5,
+   "name": "nested_rectangles",
+   "tags": [
+    "frame",
+    "heraldic",
+    "solemn",
+    "symmetric",
+    "tier_rare",
+    "weird",
+    "modern",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "bordure_compony",
+   "tags": [
+    "frame",
+    "heraldic",
+    "solemn",
+    "tier_uncommon",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1,
+   "name": "polka_dots",
+   "tags": [
+    "pattern",
+    "complex",
+    "folk",
+    "round",
+    "geometric",
+    "playful",
+    "kawaii",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "pixel_mosaic",
+   "tags": [
+    "pattern",
+    "complex",
+    "folk",
+    "geometric",
+    "digital",
+    "chaotic",
+    "modern",
+    "pixel",
+    "grid",
+    "gamer",
+    "retro",
+    "tier_rare",
+    "weird",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "triangle_mosaic",
+   "tags": [
+    "pattern",
+    "complex",
+    "folk",
+    "triangle",
+    "angular",
+    "geometric",
+    "tier_rare",
+    "weird",
+    "modern",
+    "dynamic"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "fish_scales",
+   "tags": [
+    "pattern",
+    "complex",
+    "folk",
+    "geometric",
+    "maritime",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "tartan",
+   "tags": [
+    "pattern",
+    "complex",
+    "folk",
+    "geometric",
+    "celtic",
+    "scottish",
+    "british",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "lozenge_band",
+   "tags": [
+    "pattern",
+    "complex",
+    "folk",
+    "stripes",
+    "geometric",
+    "tier_uncommon",
+    "stripes_h",
+    "calm",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "gradient_field",
+   "tags": [
+    "pattern",
+    "complex",
+    "folk",
+    "many_colors",
+    "gradient",
+    "vaporwave",
+    "dreamy",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "swallowtail",
+   "tags": [
+    "shape",
+    "playful",
+    "maritime",
+    "militant",
+    "tier_common",
+    "traditional",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "tongued_swallowtail",
+   "tags": [
+    "shape",
+    "playful",
+    "maritime",
+    "militant",
+    "tier_uncommon",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "pennant",
+   "tags": [
+    "shape",
+    "playful",
+    "maritime",
+    "militant",
+    "tier_uncommon",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "burgee",
+   "tags": [
+    "shape",
+    "playful",
+    "maritime",
+    "militant",
+    "tier_uncommon",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "double_pennon",
+   "tags": [
+    "nepal",
+    "hindu",
+    "buddhist",
+    "mountain",
+    "shape",
+    "playful",
+    "maritime",
+    "militant",
+    "medieval",
+    "tier_uncommon",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "tailed_fly",
+   "tags": [
+    "shape",
+    "playful",
+    "maritime",
+    "militant",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "rounded_flag",
+   "tags": [
+    "shape",
+    "playful",
+    "round",
+    "tier_uncommon",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "square_flag",
+   "tags": [
+    "shape",
+    "playful",
+    "tier_uncommon",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "big_arrow",
+   "tags": [
+    "triangle",
+    "angular",
+    "dynamic",
+    "futurist",
+    "tier_uncommon"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "hoist_band_bicolor",
+   "tags": [
+    "stripes",
+    "calm",
+    "bicolor",
+    "islamic_style",
+    "tier_common",
+    "traditional",
+    "stripes_v",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "thai_bands",
+   "tags": [
+    "stripes",
+    "calm",
+    "southeast_asian",
+    "buddhist",
+    "tier_common",
+    "traditional",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "wavy_hoist",
+   "tags": [
+    "stripes",
+    "calm",
+    "wavy",
+    "organic",
+    "dynamic",
+    "tier_uncommon",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "counterchanged",
+   "tags": [
+    "division",
+    "heraldic",
+    "geometric",
+    "op_art",
+    "tier_uncommon",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "pinwheel",
+   "tags": [
+    "division",
+    "heraldic",
+    "geometric",
+    "playful",
+    "dynamic",
+    "tier_uncommon",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "saltire_quartered",
+   "tags": [
+    "cross",
+    "christian",
+    "heraldic",
+    "symmetric",
+    "saltire",
+    "diagonal",
+    "celtic",
+    "tier_common",
+    "traditional",
+    "dynamic",
+    "angular"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "nordic_cross_fly",
+   "tags": [
+    "cross",
+    "christian",
+    "heraldic",
+    "symmetric",
+    "nordic_cross",
+    "nordic",
+    "tier_common",
+    "traditional",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "greek_style",
+   "tags": [
+    "cross",
+    "christian",
+    "heraldic",
+    "symmetric",
+    "greek",
+    "mediterranean",
+    "tier_common",
+    "traditional",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "split_disc",
+   "tags": [
+    "circle",
+    "round",
+    "sun",
+    "taoist",
+    "tier_common",
+    "traditional",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "quadrant_corner",
+   "tags": [
+    "circle",
+    "round",
+    "sun",
+    "modern",
+    "tier_uncommon",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "sunburst_disc",
+   "tags": [
+    "circle",
+    "round",
+    "sun",
+    "rays",
+    "japanese",
+    "east_asian",
+    "militant",
+    "tier_common",
+    "traditional",
+    "dynamic"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "canton_block",
+   "tags": [
+    "frame",
+    "heraldic",
+    "solemn",
+    "canton",
+    "tier_common",
+    "traditional",
+    "asymmetric",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "canton_fly",
+   "tags": [
+    "frame",
+    "heraldic",
+    "solemn",
+    "canton",
+    "tier_uncommon",
+    "asymmetric",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "bordure_indented",
+   "tags": [
+    "frame",
+    "heraldic",
+    "solemn",
+    "angular",
+    "militant",
+    "tier_uncommon",
+    "calm"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "corner_brackets",
+   "tags": [
+    "frame",
+    "heraldic",
+    "solemn",
+    "tier_uncommon",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "fringed",
+   "tags": [
+    "frame",
+    "heraldic",
+    "solemn",
+    "round",
+    "tier_uncommon",
+    "calm"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "harlequin",
+   "tags": [
+    "pattern",
+    "complex",
+    "folk",
+    "geometric",
+    "playful",
+    "mediterranean",
+    "tier_uncommon",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "nested_diamonds",
+   "tags": [
+    "pattern",
+    "complex",
+    "folk",
+    "symmetric",
+    "balkan",
+    "tier_uncommon",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "mountain_range",
+   "tags": [
+    "landscape",
+    "organic",
+    "playful",
+    "nature",
+    "mountain",
+    "tier_uncommon",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "skyline",
+   "tags": [
+    "landscape",
+    "organic",
+    "playful",
+    "nature",
+    "urban",
+    "city",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "barcode",
+   "tags": [
+    "digital",
+    "modern",
+    "chaotic",
+    "complex",
+    "round",
+    "pixel",
+    "corporate",
+    "cyberpunk",
+    "tier_rare",
+    "weird",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "glitch",
+   "tags": [
+    "digital",
+    "modern",
+    "chaotic",
+    "complex",
+    "pixel",
+    "cyberpunk",
+    "vaporwave",
+    "tier_rare",
+    "weird",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "confetti",
+   "tags": [
+    "digital",
+    "modern",
+    "chaotic",
+    "complex",
+    "many_colors",
+    "festive",
+    "playful",
+    "tier_rare",
+    "weird",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "halftone",
+   "tags": [
+    "digital",
+    "modern",
+    "chaotic",
+    "complex",
+    "retro",
+    "pop",
+    "tier_rare",
+    "weird",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "moire",
+   "tags": [
+    "digital",
+    "modern",
+    "chaotic",
+    "complex",
+    "op_art",
+    "tier_rare",
+    "weird",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "swirl",
+   "tags": [
+    "digital",
+    "modern",
+    "chaotic",
+    "complex",
+    "wavy",
+    "organic",
+    "dynamic",
+    "psychedelic",
+    "hippie",
+    "tier_rare",
+    "weird",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "brushstroke",
+   "tags": [
+    "digital",
+    "modern",
+    "chaotic",
+    "complex",
+    "art",
+    "organic",
+    "punk",
+    "tier_rare",
+    "weird",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "torn_division",
+   "tags": [
+    "digital",
+    "modern",
+    "chaotic",
+    "complex",
+    "angular",
+    "militant",
+    "punk",
+    "angry",
+    "tier_rare",
+    "weird",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "perspective_stripes",
+   "tags": [
+    "digital",
+    "modern",
+    "chaotic",
+    "complex",
+    "stripes",
+    "vaporwave",
+    "retro",
+    "tier_rare",
+    "weird",
+    "stripes_h",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "tumbling_blocks",
+   "tags": [
+    "digital",
+    "modern",
+    "chaotic",
+    "complex",
+    "pattern",
+    "geometric",
+    "op_art",
+    "tier_rare",
+    "weird",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "honeycomb",
+   "tags": [
+    "digital",
+    "modern",
+    "chaotic",
+    "complex",
+    "pattern",
+    "geometric",
+    "grid",
+    "solarpunk",
+    "tier_rare",
+    "weird",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "venn",
+   "tags": [
+    "digital",
+    "modern",
+    "chaotic",
+    "complex",
+    "round",
+    "science",
+    "playful",
+    "tier_rare",
+    "weird",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "rays_from_point",
+   "tags": [
+    "digital",
+    "modern",
+    "chaotic",
+    "complex",
+    "sun",
+    "rays",
+    "tier_rare",
+    "weird",
+    "dynamic",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "ripples_hoist",
+   "tags": [
+    "digital",
+    "modern",
+    "chaotic",
+    "complex",
+    "wavy",
+    "organic",
+    "dynamic",
+    "tier_rare",
+    "weird",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "maze_lines",
+   "tags": [
+    "digital",
+    "modern",
+    "chaotic",
+    "complex",
+    "geometric",
+    "mystic",
+    "tier_rare",
+    "weird",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "random_bands",
+   "tags": [
+    "digital",
+    "modern",
+    "chaotic",
+    "complex",
+    "stripes",
+    "tier_rare",
+    "weird",
+    "stripes_h",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "spiral",
+   "tags": [
+    "digital",
+    "modern",
+    "chaotic",
+    "complex",
+    "round",
+    "mystic",
+    "psychedelic",
+    "tier_rare",
+    "weird",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "graph_paper",
+   "tags": [
+    "digital",
+    "modern",
+    "chaotic",
+    "complex",
+    "pattern",
+    "geometric",
+    "grid",
+    "science",
+    "technocratic",
+    "tier_rare",
+    "weird",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "paly_bendy",
+   "tags": [
+    "us",
+    "division",
+    "heraldic",
+    "geometric",
+    "diagonal",
+    "dynamic",
+    "asymmetric",
+    "tier_uncommon",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "quarterly_patterned",
+   "tags": [
+    "division",
+    "heraldic",
+    "geometric",
+    "symmetric",
+    "tier_uncommon",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "quarterly_embattled",
+   "tags": [
+    "division",
+    "heraldic",
+    "geometric",
+    "angular",
+    "militant",
+    "symmetric",
+    "medieval",
+    "tier_uncommon",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "cross_counterchanged",
+   "tags": [
+    "cross",
+    "christian",
+    "heraldic",
+    "symmetric",
+    "medieval",
+    "tier_uncommon",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "per_chevron",
+   "tags": [
+    "division",
+    "heraldic",
+    "geometric",
+    "triangle",
+    "angular",
+    "islamic_style",
+    "tier_common",
+    "traditional",
+    "dynamic"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "per_pale_indented",
+   "tags": [
+    "division",
+    "heraldic",
+    "geometric",
+    "angular",
+    "militant",
+    "tier_uncommon",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "per_bend_wavy",
+   "tags": [
+    "division",
+    "heraldic",
+    "geometric",
+    "wavy",
+    "organic",
+    "dynamic",
+    "diagonal",
+    "asymmetric",
+    "tier_uncommon",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "offset_per_saltire",
+   "tags": [
+    "division",
+    "heraldic",
+    "geometric",
+    "saltire",
+    "diagonal",
+    "celtic",
+    "symmetric",
+    "tier_uncommon",
+    "dynamic",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "color_blocks",
+   "tags": [
+    "division",
+    "heraldic",
+    "geometric",
+    "many_colors",
+    "playful",
+    "modern",
+    "tier_uncommon",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "eritrea_split",
+   "tags": [
+    "african",
+    "triangle",
+    "angular",
+    "dynamic",
+    "tier_common",
+    "traditional"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "golden_arrowhead",
+   "tags": [
+    "caribbean",
+    "tropical",
+    "triangle",
+    "angular",
+    "dynamic",
+    "south_american",
+    "tier_uncommon"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "stacked_triangles",
+   "tags": [
+    "caribbean",
+    "tropical",
+    "triangle",
+    "angular",
+    "dynamic",
+    "islamic_style",
+    "african",
+    "folk",
+    "tier_common",
+    "traditional"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "antigua_v",
+   "tags": [
+    "caribbean",
+    "tropical",
+    "triangle",
+    "angular",
+    "dynamic",
+    "tier_uncommon"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "widening_rays",
+   "tags": [
+    "oceanian",
+    "maritime",
+    "triangle",
+    "angular",
+    "dynamic",
+    "sun",
+    "rays",
+    "art_deco",
+    "tier_uncommon"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "hourglass",
+   "tags": [
+    "triangle",
+    "angular",
+    "dynamic",
+    "tier_common",
+    "traditional"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "trapezoid_hoist",
+   "tags": [
+    "arab",
+    "triangle",
+    "angular",
+    "dynamic",
+    "modern",
+    "tier_common",
+    "traditional"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "mozambique_style",
+   "tags": [
+    "african",
+    "triangle",
+    "angular",
+    "dynamic",
+    "socialist",
+    "tier_common",
+    "traditional"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "progress_chevrons",
+   "tags": [
+    "triangle",
+    "angular",
+    "dynamic",
+    "many_colors",
+    "pride",
+    "modern",
+    "tier_uncommon"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "barry_wavy",
+   "tags": [
+    "stripes",
+    "calm",
+    "wavy",
+    "organic",
+    "dynamic",
+    "tier_uncommon",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "base_wavy",
+   "tags": [
+    "stripes",
+    "calm",
+    "wavy",
+    "organic",
+    "dynamic",
+    "maritime",
+    "sea",
+    "tier_common",
+    "traditional",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "pale_wavy",
+   "tags": [
+    "stripes",
+    "calm",
+    "wavy",
+    "organic",
+    "dynamic",
+    "tier_uncommon",
+    "stripes_v",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "fess_dancetty",
+   "tags": [
+    "stripes",
+    "calm",
+    "angular",
+    "militant",
+    "tier_uncommon",
+    "stripes_h"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "chief_indented",
+   "tags": [
+    "stripes",
+    "calm",
+    "angular",
+    "militant",
+    "heraldic",
+    "tier_uncommon",
+    "stripes_h"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "spectrum_stripes",
+   "tags": [
+    "stripes",
+    "calm",
+    "many_colors",
+    "pride",
+    "tier_uncommon",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "eswatini_bands",
+   "tags": [
+    "african",
+    "stripes",
+    "calm",
+    "tier_common",
+    "traditional",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "horizon_line",
+   "tags": [
+    "oceanian",
+    "maritime",
+    "stripes",
+    "calm",
+    "tier_uncommon",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "lower_stripes",
+   "tags": [
+    "tropical",
+    "african",
+    "stripes",
+    "calm",
+    "tier_uncommon",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "unequal_bands",
+   "tags": [
+    "stripes",
+    "calm",
+    "tier_common",
+    "traditional",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "tilted_tricolor",
+   "tags": [
+    "stripes",
+    "calm",
+    "diagonal",
+    "dynamic",
+    "asymmetric",
+    "tricolor",
+    "tier_uncommon",
+    "stripes_h",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "broken_stripes",
+   "tags": [
+    "stripes",
+    "calm",
+    "tier_rare",
+    "weird",
+    "modern",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "lightning_band",
+   "tags": [
+    "stripes",
+    "calm",
+    "diagonal",
+    "dynamic",
+    "asymmetric",
+    "angry",
+    "punk",
+    "tier_rare",
+    "weird",
+    "modern",
+    "stripes_h",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "bendy_corners",
+   "tags": [
+    "stripes",
+    "calm",
+    "diagonal",
+    "dynamic",
+    "asymmetric",
+    "triangle",
+    "angular",
+    "tier_uncommon",
+    "stripes_h"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "sami_style",
+   "tags": [
+    "nordic",
+    "stripes",
+    "calm",
+    "nordic_cross",
+    "arctic",
+    "indigenous",
+    "tier_uncommon",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "patriarchal_cross_field",
+   "tags": [
+    "cross",
+    "christian",
+    "heraldic",
+    "symmetric",
+    "round",
+    "slavic",
+    "orthodox",
+    "balkan",
+    "byzantine",
+    "tier_uncommon",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "saltire_over_pattern",
+   "tags": [
+    "mediterranean",
+    "cross",
+    "christian",
+    "heraldic",
+    "symmetric",
+    "saltire",
+    "diagonal",
+    "celtic",
+    "tier_uncommon",
+    "dynamic",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "corner_sun",
+   "tags": [
+    "circle",
+    "round",
+    "sun",
+    "rays",
+    "playful",
+    "tier_uncommon",
+    "dynamic"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "fan_bottom",
+   "tags": [
+    "circle",
+    "round",
+    "sun",
+    "rays",
+    "art_deco",
+    "tier_uncommon",
+    "dynamic"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "four_corner_bars",
+   "tags": [
+    "circle",
+    "round",
+    "sun",
+    "stripes",
+    "modern",
+    "tier_uncommon",
+    "stripes_h",
+    "calm"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "escutcheon",
+   "tags": [
+    "frame",
+    "heraldic",
+    "solemn",
+    "monarchist",
+    "tier_common",
+    "traditional",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "bordure_engrailed",
+   "tags": [
+    "frame",
+    "heraldic",
+    "solemn",
+    "tier_uncommon",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "orle",
+   "tags": [
+    "frame",
+    "heraldic",
+    "solemn",
+    "tier_common",
+    "traditional",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "flaunches",
+   "tags": [
+    "frame",
+    "heraldic",
+    "solemn",
+    "tier_uncommon",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "sawtooth_edges",
+   "tags": [
+    "frame",
+    "heraldic",
+    "solemn",
+    "angular",
+    "militant",
+    "tier_uncommon",
+    "calm"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "signal_square_center",
+   "tags": [
+    "maritime",
+    "frame",
+    "heraldic",
+    "solemn",
+    "shape",
+    "militant",
+    "tier_uncommon",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "hoist_bars_panel",
+   "tags": [
+    "southeast_asian",
+    "buddhist",
+    "frame",
+    "heraldic",
+    "solemn",
+    "stripes",
+    "tier_uncommon",
+    "stripes_h",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "hoist_panel_pinstripes",
+   "tags": [
+    "chinese",
+    "east_asian",
+    "historic",
+    "frame",
+    "heraldic",
+    "solemn",
+    "stripes",
+    "tier_uncommon",
+    "stripes_h",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "nebuly_bands",
+   "tags": [
+    "pattern",
+    "complex",
+    "folk",
+    "wavy",
+    "organic",
+    "dynamic",
+    "stripes",
+    "tier_uncommon",
+    "stripes_h",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "kente_weave",
+   "tags": [
+    "african",
+    "pattern",
+    "complex",
+    "folk",
+    "geometric",
+    "many_colors",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "vertical_zigzags",
+   "tags": [
+    "ottoman",
+    "islamic",
+    "arab",
+    "historic",
+    "mediterranean",
+    "pattern",
+    "complex",
+    "folk",
+    "geometric",
+    "angular",
+    "militant",
+    "african",
+    "tier_uncommon",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "wiphala",
+   "tags": [
+    "pattern",
+    "complex",
+    "folk",
+    "geometric",
+    "andean",
+    "south_american",
+    "many_colors",
+    "tier_uncommon",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "double_pennon_bordered",
+   "tags": [
+    "nepal",
+    "hindu",
+    "buddhist",
+    "mountain",
+    "shape",
+    "playful",
+    "frame",
+    "maritime",
+    "militant",
+    "tier_uncommon",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "rounded_tongues",
+   "tags": [
+    "ottoman",
+    "islamic",
+    "arab",
+    "historic",
+    "mediterranean",
+    "shape",
+    "playful",
+    "round",
+    "maritime",
+    "militant",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "concave_fly",
+   "tags": [
+    "ottoman",
+    "islamic",
+    "arab",
+    "historic",
+    "mediterranean",
+    "shape",
+    "playful",
+    "tier_uncommon",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "scalloped_fly",
+   "tags": [
+    "ottoman",
+    "islamic",
+    "arab",
+    "historic",
+    "mediterranean",
+    "shape",
+    "playful",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "ogee_pennant",
+   "tags": [
+    "shape",
+    "playful",
+    "maritime",
+    "militant",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "hanging_banner",
+   "tags": [
+    "chinese",
+    "east_asian",
+    "historic",
+    "shape",
+    "playful",
+    "medieval",
+    "solemn",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "d_shape",
+   "tags": [
+    "chinese",
+    "east_asian",
+    "historic",
+    "shape",
+    "playful",
+    "round",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "pennant_wave_border",
+   "tags": [
+    "chinese",
+    "east_asian",
+    "historic",
+    "shape",
+    "playful",
+    "wavy",
+    "organic",
+    "dynamic",
+    "maritime",
+    "sea",
+    "frame",
+    "militant",
+    "tier_rare",
+    "weird",
+    "modern",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "swallowtail_flame_border",
+   "tags": [
+    "chinese",
+    "east_asian",
+    "historic",
+    "shape",
+    "playful",
+    "frame",
+    "maritime",
+    "militant",
+    "tier_rare",
+    "weird",
+    "modern",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "streamer_top",
+   "tags": [
+    "chinese",
+    "east_asian",
+    "historic",
+    "shape",
+    "playful",
+    "maritime",
+    "militant",
+    "festive",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "oval_flag",
+   "tags": [
+    "shape",
+    "playful",
+    "round",
+    "weird_shape",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "shield_flag",
+   "tags": [
+    "shape",
+    "playful",
+    "heraldic",
+    "medieval",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "pointed_fly",
+   "tags": [
+    "shape",
+    "playful",
+    "tier_uncommon",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "wavy_fly",
+   "tags": [
+    "shape",
+    "playful",
+    "wavy",
+    "organic",
+    "dynamic",
+    "tier_rare",
+    "weird",
+    "modern",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "stripes_symbol_rows",
+   "tags": [
+    "ethiopian",
+    "african",
+    "charges",
+    "heraldic",
+    "many_symbols",
+    "stripes",
+    "tier_uncommon",
+    "stripes_h",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "central_band_rows",
+   "tags": [
+    "ethiopian",
+    "african",
+    "charges",
+    "heraldic",
+    "many_symbols",
+    "stripes",
+    "tier_uncommon",
+    "stripes_h",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "bordure_charged",
+   "tags": [
+    "spanish",
+    "iberian",
+    "charges",
+    "heraldic",
+    "many_symbols",
+    "frame",
+    "tier_uncommon",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "bendy_with_charges",
+   "tags": [
+    "dutch",
+    "european",
+    "charges",
+    "heraldic",
+    "many_symbols",
+    "diagonal",
+    "dynamic",
+    "asymmetric",
+    "tier_uncommon",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "seme",
+   "tags": [
+    "charges",
+    "heraldic",
+    "many_symbols",
+    "stars",
+    "tier_uncommon",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "canton_seme",
+   "tags": [
+    "french",
+    "medieval",
+    "charges",
+    "heraldic",
+    "many_symbols",
+    "stars",
+    "canton",
+    "tier_uncommon",
+    "asymmetric",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "seascape",
+   "tags": [
+    "landscape",
+    "organic",
+    "playful",
+    "nature",
+    "maritime",
+    "sea",
+    "tier_uncommon",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "rolling_hills",
+   "tags": [
+    "landscape",
+    "organic",
+    "playful",
+    "nature",
+    "mountain",
+    "rural",
+    "calm",
+    "tier_uncommon",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "starfield",
+   "tags": [
+    "landscape",
+    "organic",
+    "playful",
+    "nature",
+    "stars",
+    "space",
+    "night",
+    "dreamy",
+    "mystic",
+    "tier_uncommon",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "night_and_day",
+   "tags": [
+    "landscape",
+    "organic",
+    "playful",
+    "nature",
+    "gradient",
+    "space",
+    "night",
+    "mystic",
+    "taoist",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "ziggurat",
+   "tags": [
+    "landscape",
+    "organic",
+    "playful",
+    "nature",
+    "mountain",
+    "ancient",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "bunting",
+   "tags": [
+    "landscape",
+    "organic",
+    "playful",
+    "nature",
+    "urban",
+    "festive",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "mondrian",
+   "tags": [
+    "art",
+    "modern",
+    "asymmetric",
+    "geometric",
+    "bauhaus",
+    "tier_rare",
+    "weird",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "bauhaus_composition",
+   "tags": [
+    "art",
+    "modern",
+    "asymmetric",
+    "geometric",
+    "bauhaus",
+    "tier_rare",
+    "weird",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "red_wedge",
+   "tags": [
+    "avantgarde",
+    "socialist",
+    "art",
+    "modern",
+    "asymmetric",
+    "geometric",
+    "triangle",
+    "angular",
+    "tier_rare",
+    "weird",
+    "dynamic"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "suprematist",
+   "tags": [
+    "art",
+    "modern",
+    "asymmetric",
+    "geometric",
+    "socialist",
+    "avantgarde",
+    "russian_avantgarde",
+    "tier_rare",
+    "weird",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "oblique_fan",
+   "tags": [
+    "tropical",
+    "african",
+    "triangle",
+    "angular",
+    "dynamic",
+    "diagonal",
+    "asymmetric",
+    "round",
+    "sun",
+    "rays",
+    "art_deco",
+    "tier_uncommon"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "reunion_rays",
+   "tags": [
+    "tropical",
+    "african",
+    "triangle",
+    "angular",
+    "dynamic",
+    "sun",
+    "rays",
+    "oceanian",
+    "tier_uncommon"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "arrow_and_triangles",
+   "tags": [
+    "canadian",
+    "triangle",
+    "angular",
+    "dynamic",
+    "african",
+    "tier_rare",
+    "weird",
+    "modern"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "canadian_pale",
+   "tags": [
+    "stripes",
+    "calm",
+    "canadian",
+    "tier_common",
+    "traditional",
+    "stripes_v",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "wavy_tribands",
+   "tags": [
+    "dutch",
+    "european",
+    "stripes",
+    "calm",
+    "wavy",
+    "organic",
+    "dynamic",
+    "tricolor",
+    "tier_uncommon",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "base_waves",
+   "tags": [
+    "slavic",
+    "russian_city",
+    "stripes",
+    "calm",
+    "wavy",
+    "organic",
+    "dynamic",
+    "maritime",
+    "sea",
+    "tier_common",
+    "traditional",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "pale_wavy_fimbriated",
+   "tags": [
+    "slavic",
+    "russian_city",
+    "stripes",
+    "calm",
+    "wavy",
+    "organic",
+    "dynamic",
+    "tier_uncommon",
+    "stripes_v",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "fess_thin_triple",
+   "tags": [
+    "slavic",
+    "russian_city",
+    "romanian",
+    "stripes",
+    "calm",
+    "tricolor",
+    "tier_common",
+    "traditional",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "hoist_double_bars",
+   "tags": [
+    "slavic",
+    "russian_city",
+    "stripes",
+    "calm",
+    "tier_uncommon",
+    "stripes_v",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "stripes_checkered_hoist",
+   "tags": [
+    "german",
+    "stripes",
+    "calm",
+    "pattern",
+    "geometric",
+    "grid",
+    "tier_uncommon",
+    "stripes_h",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "meander_stripes",
+   "tags": [
+    "montenegrin",
+    "balkan",
+    "stripes",
+    "calm",
+    "wavy",
+    "organic",
+    "dynamic",
+    "greek",
+    "ancient",
+    "mediterranean",
+    "tier_rare",
+    "weird",
+    "modern",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "lattice_band",
+   "tags": [
+    "british",
+    "stripes",
+    "calm",
+    "tier_uncommon",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "bent_stripes_roundel",
+   "tags": [
+    "british",
+    "stripes",
+    "calm",
+    "wavy",
+    "organic",
+    "dynamic",
+    "round",
+    "tier_uncommon",
+    "stripes_h"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "bend_charged",
+   "tags": [
+    "french",
+    "medieval",
+    "stripes",
+    "calm",
+    "diagonal",
+    "dynamic",
+    "asymmetric",
+    "tier_common",
+    "traditional",
+    "stripes_h",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "trigram",
+   "tags": [
+    "southeast_asian",
+    "buddhist",
+    "stripes",
+    "calm",
+    "korean",
+    "east_asian",
+    "taoist",
+    "tier_uncommon",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "symmetric_stripes",
+   "tags": [
+    "slavic",
+    "russian_city",
+    "stripes",
+    "calm",
+    "symmetric",
+    "tier_uncommon",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "per_pale_fimbriated",
+   "tags": [
+    "slavic",
+    "russian_city",
+    "stripes",
+    "calm",
+    "tier_uncommon",
+    "stripes_v",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "charge_hoist_stripes_fly",
+   "tags": [
+    "dutch",
+    "european",
+    "stripes",
+    "calm",
+    "islamic_style",
+    "tier_uncommon",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "quarterly_mixed",
+   "tags": [
+    "british",
+    "division",
+    "heraldic",
+    "geometric",
+    "symmetric",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "staircase_charged",
+   "tags": [
+    "british",
+    "division",
+    "heraldic",
+    "geometric",
+    "art_deco",
+    "tier_uncommon",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "half_waves",
+   "tags": [
+    "slavic",
+    "russian_city",
+    "division",
+    "heraldic",
+    "geometric",
+    "wavy",
+    "organic",
+    "dynamic",
+    "maritime",
+    "sea",
+    "tier_uncommon",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "per_bend_two_charges",
+   "tags": [
+    "swiss",
+    "alpine",
+    "division",
+    "heraldic",
+    "geometric",
+    "diagonal",
+    "dynamic",
+    "asymmetric",
+    "tier_uncommon",
+    "angular"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "per_pale_two_charges",
+   "tags": [
+    "french",
+    "medieval",
+    "division",
+    "heraldic",
+    "geometric",
+    "tier_common",
+    "traditional",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "cross_with_stars",
+   "tags": [
+    "caucasian",
+    "cross",
+    "christian",
+    "heraldic",
+    "symmetric",
+    "stars",
+    "oceanian",
+    "european",
+    "tier_uncommon",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "cross_charged_quarters",
+   "tags": [
+    "canadian",
+    "cross",
+    "christian",
+    "heraldic",
+    "symmetric",
+    "tier_common",
+    "traditional",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "cross_saltire_star",
+   "tags": [
+    "british",
+    "cross",
+    "christian",
+    "heraldic",
+    "symmetric",
+    "saltire",
+    "diagonal",
+    "celtic",
+    "stars",
+    "tier_uncommon",
+    "dynamic",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "offset_cross_quartered",
+   "tags": [
+    "slavic",
+    "russian_city",
+    "cross",
+    "christian",
+    "heraldic",
+    "symmetric",
+    "tier_uncommon",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "cross_canton_charge",
+   "tags": [
+    "british",
+    "cross",
+    "christian",
+    "heraldic",
+    "symmetric",
+    "canton",
+    "tier_common",
+    "traditional",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "saltire_roundel",
+   "tags": [
+    "canadian",
+    "cross",
+    "christian",
+    "heraldic",
+    "symmetric",
+    "saltire",
+    "diagonal",
+    "celtic",
+    "round",
+    "tier_common",
+    "traditional",
+    "dynamic"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "rays_chief",
+   "tags": [
+    "us",
+    "circle",
+    "round",
+    "sun",
+    "rays",
+    "heraldic",
+    "art_deco",
+    "tier_uncommon",
+    "dynamic"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "aurora_arc",
+   "tags": [
+    "slavic",
+    "russian_city",
+    "circle",
+    "round",
+    "sun",
+    "gradient",
+    "arctic",
+    "dreamy",
+    "nordic",
+    "tier_uncommon",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "open_ring",
+   "tags": [
+    "us",
+    "circle",
+    "round",
+    "sun",
+    "minimal",
+    "tier_uncommon",
+    "calm"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "zia",
+   "tags": [
+    "us",
+    "circle",
+    "round",
+    "sun",
+    "indigenous",
+    "tier_uncommon",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "taegeuk",
+   "tags": [
+    "chinese",
+    "east_asian",
+    "historic",
+    "circle",
+    "round",
+    "sun",
+    "korean",
+    "taoist",
+    "tier_uncommon",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "sun_detached_rays",
+   "tags": [
+    "circle",
+    "round",
+    "sun",
+    "rays",
+    "art_deco",
+    "tier_rare",
+    "weird",
+    "modern",
+    "dynamic"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "sun_canton",
+   "tags": [
+    "circle",
+    "round",
+    "sun",
+    "rays",
+    "canton",
+    "east_asian",
+    "chinese",
+    "tier_uncommon",
+    "asymmetric",
+    "dynamic"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "whirl_ring",
+   "tags": [
+    "caucasian",
+    "circle",
+    "round",
+    "sun",
+    "mystic",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "tomoe",
+   "tags": [
+    "circle",
+    "round",
+    "sun",
+    "japanese",
+    "east_asian",
+    "shinto",
+    "tier_uncommon",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "roundel_triad",
+   "tags": [
+    "us",
+    "circle",
+    "round",
+    "sun",
+    "playful",
+    "tier_uncommon",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "fess_roundel",
+   "tags": [
+    "circle",
+    "round",
+    "sun",
+    "stripes",
+    "tier_uncommon",
+    "stripes_h",
+    "calm"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "ensign_badge",
+   "tags": [
+    "canadian",
+    "frame",
+    "heraldic",
+    "solemn",
+    "shape",
+    "maritime",
+    "militant",
+    "british",
+    "oceanian",
+    "tier_common",
+    "traditional",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "striped_canton",
+   "tags": [
+    "chinese",
+    "east_asian",
+    "historic",
+    "frame",
+    "heraldic",
+    "solemn",
+    "stripes",
+    "canton",
+    "us",
+    "tier_common",
+    "traditional",
+    "asymmetric",
+    "stripes_h",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "star_grid_hoist",
+   "tags": [
+    "frame",
+    "heraldic",
+    "solemn",
+    "stars",
+    "grid",
+    "islamic_style",
+    "us",
+    "tier_uncommon",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "lozenge_bordure_charged",
+   "tags": [
+    "us",
+    "frame",
+    "heraldic",
+    "solemn",
+    "pattern",
+    "geometric",
+    "tier_uncommon",
+    "calm",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "chevronny_bordered",
+   "tags": [
+    "british",
+    "frame",
+    "heraldic",
+    "solemn",
+    "triangle",
+    "angular",
+    "islamic_style",
+    "tier_rare",
+    "weird",
+    "modern",
+    "calm"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "wavy_pallets_bordure",
+   "tags": [
+    "british",
+    "frame",
+    "heraldic",
+    "solemn",
+    "wavy",
+    "organic",
+    "dynamic",
+    "triangle",
+    "angular",
+    "stripes",
+    "tier_rare",
+    "weird",
+    "modern",
+    "stripes_v"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "label_chief",
+   "tags": [
+    "french",
+    "medieval",
+    "frame",
+    "heraldic",
+    "solemn",
+    "royal",
+    "monarchist",
+    "british",
+    "tier_uncommon",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "chief_charged",
+   "tags": [
+    "british",
+    "charges",
+    "heraldic",
+    "many_symbols",
+    "tier_common",
+    "traditional",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "fess_three_charges",
+   "tags": [
+    "dutch",
+    "european",
+    "charges",
+    "heraldic",
+    "many_symbols",
+    "stripes",
+    "tier_common",
+    "traditional",
+    "stripes_h",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "quincunx",
+   "tags": [
+    "french",
+    "medieval",
+    "charges",
+    "heraldic",
+    "many_symbols",
+    "symmetric",
+    "tier_common",
+    "traditional",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "two_and_one",
+   "tags": [
+    "french",
+    "medieval",
+    "charges",
+    "heraldic",
+    "many_symbols",
+    "tier_common",
+    "traditional",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "charges_in_pale",
+   "tags": [
+    "french",
+    "medieval",
+    "charges",
+    "heraldic",
+    "many_symbols",
+    "tier_common",
+    "traditional",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "symbol_ring",
+   "tags": [
+    "charges",
+    "heraldic",
+    "many_symbols",
+    "round",
+    "european",
+    "eu",
+    "tier_common",
+    "traditional",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "symbol_arc",
+   "tags": [
+    "us",
+    "charges",
+    "heraldic",
+    "many_symbols",
+    "round",
+    "tier_uncommon",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "bicolor_two_charges",
+   "tags": [
+    "canadian",
+    "charges",
+    "heraldic",
+    "many_symbols",
+    "bicolor",
+    "tier_common",
+    "traditional",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "canton_and_center",
+   "tags": [
+    "us",
+    "charges",
+    "heraldic",
+    "many_symbols",
+    "canton",
+    "tier_common",
+    "traditional",
+    "asymmetric",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "wavy_fess_two_charges",
+   "tags": [
+    "british",
+    "charges",
+    "heraldic",
+    "many_symbols",
+    "wavy",
+    "organic",
+    "dynamic",
+    "stripes",
+    "tier_uncommon",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "quarterly_triple_charges",
+   "tags": [
+    "french",
+    "medieval",
+    "charges",
+    "heraldic",
+    "many_symbols",
+    "symmetric",
+    "tier_uncommon",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "lozengy_bendwise",
+   "tags": [
+    "german",
+    "pattern",
+    "complex",
+    "folk",
+    "diagonal",
+    "dynamic",
+    "asymmetric",
+    "geometric",
+    "tier_uncommon",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "ermine",
+   "tags": [
+    "french",
+    "medieval",
+    "pattern",
+    "complex",
+    "folk",
+    "geometric",
+    "heraldic",
+    "royal",
+    "monarchist",
+    "tier_uncommon",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "billety",
+   "tags": [
+    "french",
+    "medieval",
+    "pattern",
+    "complex",
+    "folk",
+    "geometric",
+    "heraldic",
+    "tier_uncommon",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "fess_chequy",
+   "tags": [
+    "pattern",
+    "complex",
+    "folk",
+    "stripes",
+    "geometric",
+    "grid",
+    "croatian",
+    "balkan",
+    "tier_uncommon",
+    "stripes_h",
+    "calm",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "quarterly_bendy_seme",
+   "tags": [
+    "french",
+    "medieval",
+    "pattern",
+    "complex",
+    "folk",
+    "diagonal",
+    "dynamic",
+    "asymmetric",
+    "stars",
+    "symmetric",
+    "heraldic",
+    "tier_rare",
+    "weird",
+    "modern",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "per_pale_seme",
+   "tags": [
+    "french",
+    "medieval",
+    "pattern",
+    "complex",
+    "folk",
+    "stars",
+    "heraldic",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "sunrise_over_waves",
+   "tags": [
+    "canadian",
+    "landscape",
+    "organic",
+    "playful",
+    "nature",
+    "wavy",
+    "dynamic",
+    "maritime",
+    "sea",
+    "sun",
+    "rays",
+    "tropical",
+    "tier_uncommon",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "constellation",
+   "tags": [
+    "us",
+    "landscape",
+    "organic",
+    "playful",
+    "nature",
+    "stars",
+    "space",
+    "night",
+    "mystic",
+    "dreamy",
+    "zodiac",
+    "tier_uncommon",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "single_hill",
+   "tags": [
+    "slavic",
+    "russian_city",
+    "landscape",
+    "organic",
+    "playful",
+    "nature",
+    "mountain",
+    "rural",
+    "tier_uncommon",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "pennant_cap",
+   "tags": [
+    "shape",
+    "playful",
+    "maritime",
+    "militant",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "portrait_banner",
+   "tags": [
+    "alpine",
+    "shape",
+    "playful",
+    "medieval",
+    "solemn",
+    "orthodox",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "speed_lines",
+   "tags": [
+    "japanese",
+    "east_asian",
+    "digital",
+    "modern",
+    "chaotic",
+    "complex",
+    "diagonal",
+    "dynamic",
+    "asymmetric",
+    "sport",
+    "futurist",
+    "tier_rare",
+    "weird",
+    "angular"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "twin_bars_charged",
+   "tags": [
+    "us",
+    "charges",
+    "heraldic",
+    "many_symbols",
+    "stripes",
+    "tier_common",
+    "traditional",
+    "stripes_h",
+    "calm",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "dimidiated",
+   "tags": [
+    "dutch",
+    "european",
+    "charges",
+    "heraldic",
+    "many_symbols",
+    "tier_uncommon",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "vertical_stripes_pinlines",
+   "tags": [
+    "italian",
+    "sport",
+    "stripes",
+    "calm",
+    "tier_common",
+    "traditional",
+    "stripes_v",
+    "straight"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "pale_fimbriated_charge",
+   "tags": [
+    "french",
+    "sport",
+    "stripes",
+    "calm",
+    "tier_common",
+    "traditional",
+    "stripes_v",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "vertical_then_horizontal",
+   "tags": [
+    "spanish",
+    "iberian",
+    "stripes",
+    "calm",
+    "tier_uncommon",
+    "stripes_v",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "buddhist_style",
+   "tags": [
+    "southeast_asian",
+    "buddhist",
+    "stripes",
+    "calm",
+    "many_colors",
+    "tier_uncommon",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "side_pinstripes",
+   "tags": [
+    "stripes",
+    "calm",
+    "tier_uncommon",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "stripes_ornamental_edges",
+   "tags": [
+    "iranian",
+    "persian",
+    "historic",
+    "stripes",
+    "calm",
+    "tier_uncommon",
+    "stripes_h",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "meander_borders",
+   "tags": [
+    "pattern",
+    "complex",
+    "folk",
+    "wavy",
+    "organic",
+    "dynamic",
+    "frame",
+    "greek",
+    "ancient",
+    "mediterranean",
+    "tier_uncommon",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "chequy_chief",
+   "tags": [
+    "ancient",
+    "historic",
+    "greek",
+    "pattern",
+    "complex",
+    "folk",
+    "geometric",
+    "grid",
+    "heraldic",
+    "croatian",
+    "balkan",
+    "tier_uncommon",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "arcade_rows",
+   "tags": [
+    "us",
+    "pattern",
+    "complex",
+    "folk",
+    "round",
+    "urban",
+    "architecture",
+    "ancient",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "arc_over_division",
+   "tags": [
+    "brazilian",
+    "south_american",
+    "circle",
+    "round",
+    "sun",
+    "tier_uncommon",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "wavy_pall_roundel",
+   "tags": [
+    "us",
+    "circle",
+    "round",
+    "sun",
+    "wavy",
+    "organic",
+    "dynamic",
+    "triangle",
+    "angular",
+    "tier_uncommon"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "sun_road",
+   "tags": [
+    "circle",
+    "round",
+    "sun",
+    "rays",
+    "dreamy",
+    "nostalgic",
+    "tier_rare",
+    "weird",
+    "modern",
+    "dynamic"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "interlocking_rings",
+   "tags": [
+    "circle",
+    "round",
+    "sun",
+    "sport",
+    "tier_uncommon",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "wavy_rays_star",
+   "tags": [
+    "ancient",
+    "historic",
+    "circle",
+    "round",
+    "sun",
+    "wavy",
+    "organic",
+    "dynamic",
+    "rays",
+    "stars",
+    "psychedelic",
+    "hippie",
+    "tier_uncommon"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "mountain_chevron",
+   "tags": [
+    "us",
+    "landscape",
+    "organic",
+    "playful",
+    "nature",
+    "triangle",
+    "angular",
+    "islamic_style",
+    "mountain",
+    "tier_uncommon",
+    "dynamic"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "swoop_division",
+   "tags": [
+    "swiss",
+    "alpine",
+    "us",
+    "division",
+    "heraldic",
+    "geometric",
+    "wavy",
+    "organic",
+    "dynamic",
+    "tier_uncommon",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "bend_crested_waves",
+   "tags": [
+    "slavic",
+    "russian_city",
+    "division",
+    "heraldic",
+    "geometric",
+    "wavy",
+    "organic",
+    "dynamic",
+    "maritime",
+    "sea",
+    "diagonal",
+    "asymmetric",
+    "tier_rare",
+    "weird",
+    "modern",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "per_bend_stripes_stars",
+   "tags": [
+    "spanish",
+    "sport",
+    "division",
+    "heraldic",
+    "geometric",
+    "diagonal",
+    "dynamic",
+    "asymmetric",
+    "stars",
+    "stripes",
+    "tier_uncommon",
+    "stripes_h",
+    "angular"
+   ]
+  },
+  {
+   "weight": 1.0,
+   "name": "cross_roundel",
+   "tags": [
+    "us",
+    "cross",
+    "christian",
+    "heraldic",
+    "symmetric",
+    "round",
+    "tier_common",
+    "traditional",
+    "neutral"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "triple_line_cross",
+   "tags": [
+    "us",
+    "cross",
+    "christian",
+    "heraldic",
+    "symmetric",
+    "orthodox",
+    "byzantine",
+    "tier_uncommon",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "navarre_chains",
+   "tags": [
+    "spanish",
+    "iberian",
+    "cross",
+    "christian",
+    "heraldic",
+    "symmetric",
+    "tier_uncommon",
+    "neutral",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "ragged_saltire",
+   "tags": [
+    "cross",
+    "christian",
+    "heraldic",
+    "symmetric",
+    "saltire",
+    "diagonal",
+    "celtic",
+    "angular",
+    "militant",
+    "iberian",
+    "medieval",
+    "burgundian",
+    "tier_uncommon",
+    "dynamic"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "petal_saltire",
+   "tags": [
+    "iranian",
+    "persian",
+    "historic",
+    "cross",
+    "christian",
+    "heraldic",
+    "symmetric",
+    "saltire",
+    "diagonal",
+    "celtic",
+    "organic",
+    "folk",
+    "tier_uncommon",
+    "dynamic",
+    "angular"
+   ]
+  },
+  {
+   "weight": 0.4,
+   "name": "hoist_panel_roundels",
+   "tags": [
+    "ancient",
+    "historic",
+    "frame",
+    "heraldic",
+    "solemn",
+    "round",
+    "tier_uncommon",
+    "calm"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "curved_hoist_hatched",
+   "tags": [
+    "oceanian",
+    "maritime",
+    "frame",
+    "heraldic",
+    "solemn",
+    "wavy",
+    "organic",
+    "dynamic",
+    "tier_rare",
+    "weird",
+    "modern",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "right_triangle_flag",
+   "tags": [
+    "iranian",
+    "persian",
+    "historic",
+    "shape",
+    "playful",
+    "triangle",
+    "angular",
+    "tier_rare",
+    "weird",
+    "modern",
+    "dynamic"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "venetian_tabs",
+   "tags": [
+    "italian",
+    "mediterranean",
+    "maritime",
+    "historic",
+    "shape",
+    "playful",
+    "tier_rare",
+    "weird",
+    "modern",
+    "neutral",
+    "straight"
+   ]
+  },
+  {
+   "weight": 0.12,
+   "name": "pointed_chevron_composite",
+   "tags": [
+    "us",
+    "shape",
+    "playful",
+    "triangle",
+    "angular",
+    "tier_rare",
+    "weird",
+    "modern",
+    "dynamic"
+   ]
+  }
+ ],
+ "layer2_none_weight": 95,
+ "layout_weight_total": 240.02,
+ "focus": {
+  "symbols": 0.9,
+  "layout": 0.8,
+  "colors": 0.6,
+  "heraldry_charges": 0.8,
+  "sequences": 0.9,
+  "moods": 0.0
+ },
+ "colors": [
+  {
+   "name": "red",
+   "weight": 10,
+   "variations": [
     {
-      "name": "red",
-      "weight": 10,
-      "variations": [
-        { "name": "blood_orange", "value": "#CB001E", "weight": 10 },
-        { "name": "vivid_crimson", "value": "#cc0033", "weight": 6 },
-        { "name": "persian_red", "value": "#cc3333", "weight": 6 },
-        { "name": "university_red", "value": "#cc0000", "weight": 6 },
-        { "name": "mahogany", "value": "#cc3200", "weight": 6 },
-        { "name": "primary_red", "value": "#ff0000", "weight": 6 },
-        { "name": "deep_carmine_pink", "value": "#ff3333", "weight": 5 },
-        { "name": "carmine_red", "value": "#ff0032", "weight": 4 },
-        { "name": "japanese_carmine", "value": "#993332", "weight": 3 },
-        { "name": "vivid_auburn", "value": "#971e1d", "weight": 1 },
-        { "name": "puce_red", "value": "#663233", "weight": 1 },
-        { "name": "crimson_red", "value": "#990000", "weight": 1}
-      ]
+     "name": "blood_orange",
+     "value": "#CB001E",
+     "weight": 10
     },
     {
-      "name": "blue",
-      "weight": 9,
-      "variations": [
-        { "name": "dark_powder_blue", "value": "#003897", "weight": 9 },
-        { "name": "dark_midnight_blue", "value": "#003265", "weight": 5 },
-        { "name": "rich_electric_blue", "value": "#0099cc", "weight": 5 },
-        { "name": "dark_blue", "value": "#00008b", "weight": 4 },
-        { "name": "blue_gray", "value": "#6699cc", "weight": 4 },
-        { "name": "moonstone", "value": "#3299cc", "weight": 4 },
-        { "name": "celtic_blue", "value": "#3366cc", "weight": 3 },
-        { "name": "sea_blue", "value": "#006699", "weight": 3 },
-        { "name": "true_blue", "value": "#0066cc", "weight": 3 },
-        { "name": "cornflower_blue", "value": "#6699ff", "weight": 3 },
-        { "name": "aero", "value": "#68bfe5", "weight": 3 },
-        { "name": "crayola", "value": "#0032cc", "weight": 2 },
-        { "name": "celestial_blue", "value": "#4997d0", "weight": 2 },
-        { "name": "dark_cornflower_blue", "value": "#313d83", "weight": 2 },
-        { "name": "st_patricks_blue", "value": "#221e88", "weight": 1 },
-        { "name": "philippine_blue", "value": "#0039a6", "weight": 1 },
-        { "name": "cadmium_blue", "value": "#171796", "weight": 1 },
-        { "name": "medium_persian_blue", "value": "#005da4", "weight": 1 },
-        { "name": "cobalt_blue", "value": "#0046ae", "weight": 1 }
-      ]
+     "name": "vivid_crimson",
+     "value": "#cc0033",
+     "weight": 6
     },
     {
-      "name": "green",
-      "weight": 7,
-      "variations": [
-        { "name": "sea_green", "value": "#229e45", "weight": 7 },
-        { "name": "green_cyan", "value": "#009966", "weight": 5 },
-        { "name": "bangladesh_green", "value": "#006a4e", "weight": 5 },
-        { "name": "la_salle_green", "value": "#007934", "weight": 5 },
-        { "name": "wageningen_green", "value": "#339933", "weight": 4 },
-        { "name": "pakistan_green", "value": "#006600", "weight": 3 },
-        { "name": "mughal_green", "value": "#336633", "weight": 2 },
-        { "name": "slimy_green", "value": "#3e9a00", "weight": 2 },
-        { "name": "philippine_green", "value": "#007e3a", "weight": 1 },
-        { "name": "dark_pastel_green", "value": "#14b53a", "weight": 1 }
-      ]
+     "name": "persian_red",
+     "value": "#cc3333",
+     "weight": 6
     },
     {
-      "name": "orange",
-      "weight": 4,
-      "variations": [
-        { "name": "deep_saffron", "value": "#ff9932", "weight": 5 },
-        { "name": "tawny", "value": "#cc6600", "weight": 4 },
-        { "name": "primary_orange", "value": "#ff6602", "weight": 4 },
-        { "name": "vivid_gamboge", "value": "#ff9901", "weight": 2 }
-      ]
+     "name": "university_red",
+     "value": "#cc0000",
+     "weight": 6
     },
     {
-      "name": "purple",
-      "weight": 3,
-      "variations": [
-        { "name": "patriarch", "value": "#760188", "weight": 3 },
-        { "name": "spanish_purple", "value": "#630356", "weight": 3 },
-        { "name": "razzmic_berry", "value": "#925394", "weight": 2 },
-        { "name": "midnight", "value": "#75197d", "weight": 2 },
-        { "name": "grape", "value": "#6f1aa5", "weight": 1 }
-      ]
+     "name": "mahogany",
+     "value": "#cc3200",
+     "weight": 6
     },
     {
-      "name": "pink",
-      "weight": 2,
-      "variations": [
-        { "name": "cameo_pink", "value": "#f3b3c9", "weight": 3 },
-        { "name": "telemagenta", "value": "#c42b70", "weight": 2 },
-        { "name": "cerise_pink", "value": "#e93d8c", "weight": 3 },
-        { "name": "persian_rose", "value": "#ff1ea8", "weight": 2 },
-        { "name": "pink_raspberry", "value": "#990033", "weight": 2 }
-      ]
+     "name": "primary_red",
+     "value": "#ff0000",
+     "weight": 6
     },
     {
-      "name": "brown",
-      "weight": 0.5,
-      "variations": [
-        { "name": "liver", "value": "#603814", "weight": 2 },
-        { "name": "russet", "value": "#784f16", "weight": 1 },
-        { "name": "saddle_brown", "value": "#935316", "weight": 2 }
-      ]
+     "name": "deep_carmine_pink",
+     "value": "#ff3333",
+     "weight": 5
     },
     {
-      "name": "white",
-      "weight": 8,
-      "type": "metal",
-      "variations": [
-        { "name": "white", "value": "#ffffff", "weight": 15 },
-        { "name": "gainsboro", "value": "#DCDCDC", "weight": 0.5 },
-        { "name": "silver", "value": "#C0C0C0", "weight": 0.5 }
-      ]
+     "name": "carmine_red",
+     "value": "#ff0032",
+     "weight": 4
     },
     {
-      "name": "yellow",
-      "weight": 6,
-      "type": "metal",
-      "variations": [
-        { "name": "tangerine_yellow", "value": "#ffce00", "weight": 9 },
-        { "name": "aztec_gold", "value": "#d0a650", "weight": 2 },
-        { "name": "mikado_yellow", "value": "#fec50c", "weight": 3 },
-        { "name": "sizzling_sunrise", "value": "#fcdc04", "weight": 2 },
-        { "name": "lemon_yellow", "value": "#fdef42", "weight": 1 }
-      ]
+     "name": "japanese_carmine",
+     "value": "#993332",
+     "weight": 3
     },
     {
-      "name": "black",
-      "weight": 9,
-      "variations": [
-        { "name": "black", "value": "#000000", "weight": 15 },
-        { "name": "raisin_black", "value": "#212121", "weight": 0.5 },
-        { "name": "slategray", "value": "#708090", "weight": 0.5 }
-      ]
+     "name": "vivid_auburn",
+     "value": "#971e1d",
+     "weight": 1
     },
     {
-      "name": "gray",
-      "weight": 0.2,
-      "variations": [
-        { "name": "regular_gray", "value": "#808080", "weight": 1 },
-        { "name": "dark_gray", "value": "#A9A9A9", "weight": 1 },
-        { "name": "smoke", "value": "#848884", "weight": 1 },
-        { "name": "pewter", "value": "#899499", "weight": 1 }
-      ]
+     "name": "puce_red",
+     "value": "#663233",
+     "weight": 1
+    },
+    {
+     "name": "crimson_red",
+     "value": "#990000",
+     "weight": 1
     }
-
-  ]
-
-
+   ],
+   "class": "color"
+  },
+  {
+   "name": "blue",
+   "weight": 9,
+   "variations": [
+    {
+     "name": "dark_powder_blue",
+     "value": "#003897",
+     "weight": 9
+    },
+    {
+     "name": "dark_midnight_blue",
+     "value": "#003265",
+     "weight": 5
+    },
+    {
+     "name": "rich_electric_blue",
+     "value": "#0099cc",
+     "weight": 5
+    },
+    {
+     "name": "dark_blue",
+     "value": "#00008b",
+     "weight": 4
+    },
+    {
+     "name": "blue_gray",
+     "value": "#6699cc",
+     "weight": 4
+    },
+    {
+     "name": "moonstone",
+     "value": "#3299cc",
+     "weight": 4
+    },
+    {
+     "name": "celtic_blue",
+     "value": "#3366cc",
+     "weight": 3
+    },
+    {
+     "name": "sea_blue",
+     "value": "#006699",
+     "weight": 3
+    },
+    {
+     "name": "true_blue",
+     "value": "#0066cc",
+     "weight": 3
+    },
+    {
+     "name": "cornflower_blue",
+     "value": "#6699ff",
+     "weight": 3
+    },
+    {
+     "name": "aero",
+     "value": "#68bfe5",
+     "weight": 3
+    },
+    {
+     "name": "crayola",
+     "value": "#0032cc",
+     "weight": 2
+    },
+    {
+     "name": "celestial_blue",
+     "value": "#4997d0",
+     "weight": 2
+    },
+    {
+     "name": "dark_cornflower_blue",
+     "value": "#313d83",
+     "weight": 2
+    },
+    {
+     "name": "st_patricks_blue",
+     "value": "#221e88",
+     "weight": 1
+    },
+    {
+     "name": "philippine_blue",
+     "value": "#0039a6",
+     "weight": 1
+    },
+    {
+     "name": "cadmium_blue",
+     "value": "#171796",
+     "weight": 1
+    },
+    {
+     "name": "medium_persian_blue",
+     "value": "#005da4",
+     "weight": 1
+    },
+    {
+     "name": "cobalt_blue",
+     "value": "#0046ae",
+     "weight": 1
+    }
+   ],
+   "class": "color"
+  },
+  {
+   "name": "green",
+   "weight": 7,
+   "variations": [
+    {
+     "name": "sea_green",
+     "value": "#229e45",
+     "weight": 7
+    },
+    {
+     "name": "green_cyan",
+     "value": "#009966",
+     "weight": 5
+    },
+    {
+     "name": "bangladesh_green",
+     "value": "#006a4e",
+     "weight": 5
+    },
+    {
+     "name": "la_salle_green",
+     "value": "#007934",
+     "weight": 5
+    },
+    {
+     "name": "wageningen_green",
+     "value": "#339933",
+     "weight": 4
+    },
+    {
+     "name": "pakistan_green",
+     "value": "#006600",
+     "weight": 3
+    },
+    {
+     "name": "mughal_green",
+     "value": "#336633",
+     "weight": 2
+    },
+    {
+     "name": "slimy_green",
+     "value": "#3e9a00",
+     "weight": 2
+    },
+    {
+     "name": "philippine_green",
+     "value": "#007e3a",
+     "weight": 1
+    },
+    {
+     "name": "dark_pastel_green",
+     "value": "#14b53a",
+     "weight": 1
+    }
+   ],
+   "class": "color"
+  },
+  {
+   "name": "orange",
+   "weight": 4,
+   "variations": [
+    {
+     "name": "deep_saffron",
+     "value": "#ff9932",
+     "weight": 5
+    },
+    {
+     "name": "tawny",
+     "value": "#cc6600",
+     "weight": 4
+    },
+    {
+     "name": "primary_orange",
+     "value": "#ff6602",
+     "weight": 4
+    },
+    {
+     "name": "vivid_gamboge",
+     "value": "#ff9901",
+     "weight": 2
+    }
+   ],
+   "class": "stain"
+  },
+  {
+   "name": "purple",
+   "weight": 3,
+   "variations": [
+    {
+     "name": "patriarch",
+     "value": "#760188",
+     "weight": 3
+    },
+    {
+     "name": "spanish_purple",
+     "value": "#630356",
+     "weight": 3
+    },
+    {
+     "name": "razzmic_berry",
+     "value": "#925394",
+     "weight": 2
+    },
+    {
+     "name": "midnight",
+     "value": "#75197d",
+     "weight": 2
+    },
+    {
+     "name": "grape",
+     "value": "#6f1aa5",
+     "weight": 1
+    }
+   ],
+   "class": "color"
+  },
+  {
+   "name": "pink",
+   "weight": 2,
+   "variations": [
+    {
+     "name": "cameo_pink",
+     "value": "#f3b3c9",
+     "weight": 3
+    },
+    {
+     "name": "telemagenta",
+     "value": "#c42b70",
+     "weight": 2
+    },
+    {
+     "name": "cerise_pink",
+     "value": "#e93d8c",
+     "weight": 3
+    },
+    {
+     "name": "persian_rose",
+     "value": "#ff1ea8",
+     "weight": 2
+    }
+   ],
+   "class": "stain"
+  },
+  {
+   "name": "brown",
+   "weight": 0.5,
+   "variations": [
+    {
+     "name": "liver",
+     "value": "#603814",
+     "weight": 2
+    },
+    {
+     "name": "russet",
+     "value": "#784f16",
+     "weight": 1
+    },
+    {
+     "name": "saddle_brown",
+     "value": "#935316",
+     "weight": 2
+    }
+   ],
+   "class": "stain"
+  },
+  {
+   "name": "white",
+   "weight": 8,
+   "type": "metal",
+   "variations": [
+    {
+     "name": "white",
+     "value": "#ffffff",
+     "weight": 15
+    },
+    {
+     "name": "gainsboro",
+     "value": "#DCDCDC",
+     "weight": 0.5
+    },
+    {
+     "name": "silver",
+     "value": "#C0C0C0",
+     "weight": 0.5
+    }
+   ],
+   "class": "metal"
+  },
+  {
+   "name": "yellow",
+   "weight": 6,
+   "type": "metal",
+   "variations": [
+    {
+     "name": "tangerine_yellow",
+     "value": "#ffce00",
+     "weight": 9
+    },
+    {
+     "name": "aztec_gold",
+     "value": "#d0a650",
+     "weight": 2
+    },
+    {
+     "name": "mikado_yellow",
+     "value": "#fec50c",
+     "weight": 3
+    },
+    {
+     "name": "sizzling_sunrise",
+     "value": "#fcdc04",
+     "weight": 2
+    },
+    {
+     "name": "lemon_yellow",
+     "value": "#fdef42",
+     "weight": 1
+    }
+   ],
+   "class": "metal"
+  },
+  {
+   "name": "black",
+   "weight": 9,
+   "variations": [
+    {
+     "name": "black",
+     "value": "#000000",
+     "weight": 15
+    },
+    {
+     "name": "raisin_black",
+     "value": "#212121",
+     "weight": 0.5
+    },
+    {
+     "name": "slategray",
+     "value": "#708090",
+     "weight": 0.5
+    }
+   ],
+   "class": "color"
+  },
+  {
+   "name": "gray",
+   "weight": 0.2,
+   "variations": [
+    {
+     "name": "regular_gray",
+     "value": "#808080",
+     "weight": 1
+    },
+    {
+     "name": "dark_gray",
+     "value": "#A9A9A9",
+     "weight": 1
+    },
+    {
+     "name": "smoke",
+     "value": "#848884",
+     "weight": 1
+    },
+    {
+     "name": "pewter",
+     "value": "#899499",
+     "weight": 1
+    }
+   ],
+   "class": "stain"
+  },
+  {
+   "name": "light_blue",
+   "weight": 3,
+   "variations": [
+    {
+     "name": "celeste",
+     "value": "#74acdf",
+     "weight": 4
+    },
+    {
+     "name": "sky_blue",
+     "value": "#6cace4",
+     "weight": 3
+    },
+    {
+     "name": "un_blue",
+     "value": "#5b92e5",
+     "weight": 2
+    },
+    {
+     "name": "baby_blue",
+     "value": "#9bc4e2",
+     "weight": 1
+    }
+   ],
+   "class": "color"
+  },
+  {
+   "name": "turquoise",
+   "weight": 1.5,
+   "variations": [
+    {
+     "name": "steppe_turquoise",
+     "value": "#00afca",
+     "weight": 3
+    },
+    {
+     "name": "teal",
+     "value": "#008c8c",
+     "weight": 2
+    },
+    {
+     "name": "turquoise",
+     "value": "#30c5b5",
+     "weight": 2
+    },
+    {
+     "name": "deep_teal",
+     "value": "#00626a",
+     "weight": 1
+    }
+   ],
+   "class": "color"
+  },
+  {
+   "name": "maroon",
+   "weight": 2,
+   "variations": [
+    {
+     "name": "qatar_maroon",
+     "value": "#8a1538",
+     "weight": 3
+    },
+    {
+     "name": "latvian_carmine",
+     "value": "#9e3039",
+     "weight": 3
+    },
+    {
+     "name": "maroon",
+     "value": "#800000",
+     "weight": 2
+    },
+    {
+     "name": "pink_raspberry",
+     "value": "#990033",
+     "weight": 2
+    }
+   ],
+   "class": "color"
+  },
+  {
+   "name": "gold",
+   "weight": 1.5,
+   "variations": [
+    {
+     "name": "metallic_gold",
+     "value": "#d4af37",
+     "weight": 3
+    },
+    {
+     "name": "old_gold",
+     "value": "#cfb53b",
+     "weight": 2
+    },
+    {
+     "name": "satin_gold",
+     "value": "#c9a227",
+     "weight": 2
+    }
+   ],
+   "class": "metal"
+  },
+  {
+   "name": "olive",
+   "weight": 0.6,
+   "variations": [
+    {
+     "name": "olive_drab",
+     "value": "#6b8e23",
+     "weight": 2
+    },
+    {
+     "name": "dark_olive",
+     "value": "#556b2f",
+     "weight": 2
+    },
+    {
+     "name": "olive",
+     "value": "#808000",
+     "weight": 1
+    }
+   ],
+   "class": "color"
+  },
+  {
+   "name": "cream",
+   "weight": 0.4,
+   "variations": [
+    {
+     "name": "cream",
+     "value": "#f5e6c4",
+     "weight": 2
+    },
+    {
+     "name": "ivory",
+     "value": "#fff4d6",
+     "weight": 1
+    },
+    {
+     "name": "parchment",
+     "value": "#efe1b8",
+     "weight": 1
+    }
+   ],
+   "class": "metal"
+  }
+ ],
+ "sequences": [
+  {
+   "name": "rainbow6",
+   "label": "Duga, \u0161est boja",
+   "family": "queer",
+   "weight": 0.7,
+   "colors": [
+    "#e40303",
+    "#ff8c00",
+    "#ffed00",
+    "#008026",
+    "#004dff",
+    "#750787"
+   ]
+  },
+  {
+   "name": "rainbow8",
+   "label": "Duga Gilberta Bejkera, osam boja",
+   "family": "queer",
+   "weight": 0.2,
+   "colors": [
+    "#ff69b4",
+    "#e40303",
+    "#ff8c00",
+    "#ffed00",
+    "#008026",
+    "#00c0c0",
+    "#3e0099",
+    "#8f008f"
+   ]
+  },
+  {
+   "name": "philadelphia",
+   "label": "Filadelfijska duga",
+   "family": "queer",
+   "weight": 0.1,
+   "colors": [
+    "#000000",
+    "#784f17",
+    "#e40303",
+    "#ff8c00",
+    "#ffed00",
+    "#008026",
+    "#004dff",
+    "#750787"
+   ]
+  },
+  {
+   "name": "trans",
+   "label": "Trans",
+   "family": "queer",
+   "weight": 0.02,
+   "colors": [
+    "#5bcefa",
+    "#f5a9b8",
+    "#ffffff",
+    "#f5a9b8",
+    "#5bcefa"
+   ],
+   "palindrome": true
+  },
+  {
+   "name": "bi",
+   "label": "Bi",
+   "family": "queer",
+   "weight": 0.02,
+   "colors": [
+    "#d60270",
+    "#d60270",
+    "#9b4f96",
+    "#0038a8",
+    "#0038a8"
+   ]
+  },
+  {
+   "name": "pan",
+   "label": "Pan",
+   "family": "queer",
+   "weight": 0.02,
+   "colors": [
+    "#ff218c",
+    "#ffd800",
+    "#21b1ff"
+   ]
+  },
+  {
+   "name": "lesbian",
+   "label": "Lezbejska",
+   "family": "queer",
+   "weight": 0.02,
+   "colors": [
+    "#d52d00",
+    "#ef7627",
+    "#ff9a56",
+    "#ffffff",
+    "#d162a4",
+    "#b55690",
+    "#a30262"
+   ]
+  },
+  {
+   "name": "nonbinary",
+   "label": "Nebinarna",
+   "family": "queer",
+   "weight": 0.02,
+   "colors": [
+    "#fcf434",
+    "#ffffff",
+    "#9c59d1",
+    "#2c2c2c"
+   ]
+  },
+  {
+   "name": "ace",
+   "label": "Aseksualna",
+   "family": "queer",
+   "weight": 0.02,
+   "colors": [
+    "#000000",
+    "#a3a3a3",
+    "#ffffff",
+    "#800080"
+   ]
+  },
+  {
+   "name": "pan_african",
+   "label": "Panafri\u010dka (crvena, crna, zelena)",
+   "family": "african",
+   "weight": 0.02,
+   "colors": [
+    "#e31b23",
+    "#000000",
+    "#00853f"
+   ]
+  },
+  {
+   "name": "ethiopian",
+   "label": "Panafri\u010dka (zelena, \u017euta, crvena)",
+   "family": "african",
+   "weight": 0.02,
+   "colors": [
+    "#078930",
+    "#fcdd09",
+    "#da121a"
+   ]
+  },
+  {
+   "name": "pan_slavic",
+   "label": "Panslovenska",
+   "family": "slavic",
+   "weight": 0.02,
+   "colors": [
+    "#ffffff",
+    "#0c4076",
+    "#c6363c"
+   ]
+  },
+  {
+   "name": "pan_arab",
+   "label": "Panarapska",
+   "family": "arab",
+   "weight": 0.02,
+   "colors": [
+    "#000000",
+    "#ffffff",
+    "#007a3d",
+    "#ce1126"
+   ]
+  },
+  {
+   "name": "gay_mlm",
+   "label": "Gej (MLM)",
+   "family": "queer",
+   "weight": 0.02,
+   "colors": [
+    "#078d70",
+    "#26ceaa",
+    "#98e8c1",
+    "#ffffff",
+    "#7bade2",
+    "#5049cc",
+    "#3d1a78"
+   ]
+  },
+  {
+   "name": "aro",
+   "label": "Aromanti\u010dna",
+   "family": "queer",
+   "weight": 0.02,
+   "colors": [
+    "#3da542",
+    "#a7d379",
+    "#ffffff",
+    "#a9a9a9",
+    "#000000"
+   ]
+  },
+  {
+   "name": "intersex",
+   "label": "Interseks",
+   "family": "queer",
+   "weight": 0.02,
+   "colors": [
+    "#ffd800",
+    "#7902aa",
+    "#ffd800"
+   ]
+  },
+  {
+   "name": "genderfluid",
+   "label": "Rodno fluidna",
+   "family": "queer",
+   "weight": 0.02,
+   "colors": [
+    "#ff76a4",
+    "#ffffff",
+    "#c011d7",
+    "#000000",
+    "#2f3cbe"
+   ]
+  },
+  {
+   "name": "agender",
+   "label": "Arodna",
+   "family": "queer",
+   "weight": 0.02,
+   "colors": [
+    "#000000",
+    "#bcc4c7",
+    "#ffffff",
+    "#b7f684",
+    "#ffffff",
+    "#bcc4c7",
+    "#000000"
+   ],
+   "palindrome": true
+  },
+  {
+   "name": "genderqueer",
+   "label": "Rodno kvir",
+   "family": "queer",
+   "weight": 0.02,
+   "colors": [
+    "#b57edc",
+    "#ffffff",
+    "#4a8123"
+   ]
+  },
+  {
+   "name": "polyamorous",
+   "label": "Poliamorna",
+   "family": "queer",
+   "weight": 0.02,
+   "colors": [
+    "#0000ff",
+    "#ff0000",
+    "#000000"
+   ]
+  },
+  {
+   "name": "wiphala7",
+   "label": "Andska (vipala)",
+   "family": "andean",
+   "weight": 0.01,
+   "colors": [
+    "#e4002b",
+    "#ff7f00",
+    "#ffd700",
+    "#ffffff",
+    "#009b3a",
+    "#0072ce",
+    "#6a1b9a"
+   ]
+  },
+  {
+   "name": "roma",
+   "label": "Romska",
+   "family": "roma",
+   "weight": 0.01,
+   "colors": [
+    "#0066cc",
+    "#009933"
+   ]
+  },
+  {
+   "name": "buddhist_flag",
+   "label": "Budisti\u010dka",
+   "family": "buddhist",
+   "weight": 0.01,
+   "colors": [
+    "#0052a5",
+    "#ffc61e",
+    "#da251d",
+    "#ffffff",
+    "#ff7f00"
+   ]
+  },
+  {
+   "name": "serbian",
+   "label": "Srpska trobojka",
+   "family": "national",
+   "weight": 0.02,
+   "colors": [
+    "#c6363c",
+    "#0c4076",
+    "#ffffff"
+   ]
+  }
+ ],
+ "moods": [
+  {
+   "name": "normal",
+   "label": "Obi\u010dno",
+   "weight": 0.88
+  },
+  {
+   "name": "pastel",
+   "label": "Pastelno",
+   "weight": 0.03
+  },
+  {
+   "name": "neon",
+   "label": "Neonsko",
+   "weight": 0.015
+  },
+  {
+   "name": "earth",
+   "label": "Zemljano",
+   "weight": 0.03
+  },
+  {
+   "name": "mono",
+   "label": "Jedan ton",
+   "weight": 0.02
+  },
+  {
+   "name": "complementary",
+   "label": "Komplementarno",
+   "weight": 0.01
+  },
+  {
+   "name": "analogous",
+   "label": "Susedni tonovi",
+   "weight": 0.015
+  },
+  {
+   "name": "vintage",
+   "label": "Izbledelo",
+   "weight": 0.02
+  },
+  {
+   "name": "dark",
+   "label": "Tamno",
+   "weight": 0.02
+  },
+  {
+   "name": "jewel",
+   "label": "Drago kamenje",
+   "weight": 0.015
+  }
+ ],
+ "heraldry": {
+  "tinctures": [
+   {
+    "name": "or",
+    "class": "metal",
+    "hex": "#f2c200",
+    "weight": 1
+   },
+   {
+    "name": "argent",
+    "class": "metal",
+    "hex": "#ffffff",
+    "weight": 1
+   },
+   {
+    "name": "copper",
+    "class": "metal",
+    "hex": "#b8733a",
+    "weight": 0.22
+   },
+   {
+    "name": "gules",
+    "class": "color",
+    "hex": "#d0202e",
+    "weight": 0.8
+   },
+   {
+    "name": "azure",
+    "class": "color",
+    "hex": "#1f4fa3",
+    "weight": 0.5
+   },
+   {
+    "name": "vert",
+    "class": "color",
+    "hex": "#1e8a3c",
+    "weight": 0.7
+   },
+   {
+    "name": "sable",
+    "class": "color",
+    "hex": "#141414",
+    "weight": 0.6
+   },
+   {
+    "name": "purpure",
+    "class": "color",
+    "hex": "#7b2b83",
+    "weight": 0.42
+   },
+   {
+    "name": "murrey",
+    "class": "color",
+    "hex": "#8a1538",
+    "weight": 0.32
+   },
+   {
+    "name": "celeste",
+    "class": "color",
+    "hex": "#7fb4e0",
+    "weight": 0.28
+   },
+   {
+    "name": "rose",
+    "class": "color",
+    "hex": "#e07a9a",
+    "weight": 0.24
+   },
+   {
+    "name": "brunatre",
+    "class": "color",
+    "hex": "#6b4423",
+    "weight": 0.26
+   },
+   {
+    "name": "tenne",
+    "class": "stain",
+    "hex": "#c8641e",
+    "weight": 0.3
+   },
+   {
+    "name": "cendree",
+    "class": "stain",
+    "hex": "#8c8f94",
+    "weight": 0.18
+   },
+   {
+    "name": "ermine",
+    "class": "fur",
+    "hex": "#ffffff",
+    "weight": 0.1
+   },
+   {
+    "name": "vair",
+    "class": "fur",
+    "hex": "#ffffff",
+    "weight": 0.06
+   }
+  ],
+  "styles": [
+   {
+    "name": "shield",
+    "weight": 3
+   },
+   {
+    "name": "crowned",
+    "weight": 2.5
+   },
+   {
+    "name": "full",
+    "weight": 1.5
+   },
+   {
+    "name": "civic",
+    "weight": 1.2
+   },
+   {
+    "name": "emblem",
+    "weight": 0.9
+   },
+   {
+    "name": "seal",
+    "weight": 0.6
+   },
+   {
+    "name": "flat",
+    "weight": 0.8
+   }
+  ],
+  "divisions": [
+   {
+    "name": "plain",
+    "weight": 5
+   },
+   {
+    "name": "per_pale",
+    "weight": 1.2
+   },
+   {
+    "name": "per_fess",
+    "weight": 1.2
+   },
+   {
+    "name": "per_bend",
+    "weight": 0.8
+   },
+   {
+    "name": "per_bend_sinister",
+    "weight": 0.5
+   },
+   {
+    "name": "quarterly",
+    "weight": 1
+   },
+   {
+    "name": "per_saltire",
+    "weight": 0.4
+   },
+   {
+    "name": "per_chevron",
+    "weight": 0.6
+   },
+   {
+    "name": "tierced_pale",
+    "weight": 0.4
+   },
+   {
+    "name": "tierced_fess",
+    "weight": 0.4
+   },
+   {
+    "name": "gyronny",
+    "weight": 0.35
+   },
+   {
+    "name": "chequy",
+    "weight": 0.35
+   },
+   {
+    "name": "paly",
+    "weight": 0.35
+   },
+   {
+    "name": "barry",
+    "weight": 0.35
+   },
+   {
+    "name": "bendy",
+    "weight": 0.3
+   },
+   {
+    "name": "lozengy",
+    "weight": 0.25
+   }
+  ],
+  "ordinaries": [
+   {
+    "name": "none",
+    "weight": 4
+   },
+   {
+    "name": "fess",
+    "weight": 1.2
+   },
+   {
+    "name": "pale",
+    "weight": 0.8
+   },
+   {
+    "name": "bend",
+    "weight": 1
+   },
+   {
+    "name": "bend_sinister",
+    "weight": 0.4
+   },
+   {
+    "name": "cross",
+    "weight": 1.2
+   },
+   {
+    "name": "saltire",
+    "weight": 0.8
+   },
+   {
+    "name": "chevron",
+    "weight": 1
+   },
+   {
+    "name": "chief",
+    "weight": 1.3
+   },
+   {
+    "name": "pall",
+    "weight": 0.4
+   },
+   {
+    "name": "pile",
+    "weight": 0.4
+   },
+   {
+    "name": "bordure",
+    "weight": 0.9
+   },
+   {
+    "name": "orle",
+    "weight": 0.4
+   },
+   {
+    "name": "canton",
+    "weight": 0.5
+   },
+   {
+    "name": "inescutcheon",
+    "weight": 0.3
+   }
+  ],
+  "charges": [
+   {
+    "name": "lion_rampant",
+    "weight": 3.0,
+    "tags": [
+     "lion",
+     "royal",
+     "proud",
+     "british",
+     "goat",
+     "rural",
+     "mountain",
+     "animal"
+    ]
+   },
+   {
+    "name": "lion_passant",
+    "weight": 1.5,
+    "tags": [
+     "lion",
+     "royal",
+     "proud",
+     "british",
+     "animal"
+    ]
+   },
+   {
+    "name": "bear_rampant",
+    "weight": 1.0,
+    "tags": [
+     "bear",
+     "forest",
+     "slavic",
+     "arctic",
+     "goat",
+     "rural",
+     "mountain",
+     "animal"
+    ]
+   },
+   {
+    "name": "bear_passant",
+    "weight": 0.6,
+    "tags": [
+     "bear",
+     "forest",
+     "slavic",
+     "arctic",
+     "animal"
+    ]
+   },
+   {
+    "name": "wolf_rampant",
+    "weight": 0.8,
+    "tags": [
+     "wolf",
+     "forest",
+     "wild",
+     "balkan",
+     "goat",
+     "rural",
+     "mountain",
+     "animal"
+    ]
+   },
+   {
+    "name": "wolf_passant",
+    "weight": 0.5,
+    "tags": [
+     "wolf",
+     "forest",
+     "wild",
+     "balkan",
+     "animal"
+    ]
+   },
+   {
+    "name": "horse_passant",
+    "weight": 0.6,
+    "tags": [
+     "horse",
+     "steppe",
+     "animal"
+    ]
+   },
+   {
+    "name": "unicorn_rampant",
+    "weight": 0.6,
+    "tags": [
+     "unicorn",
+     "fantasy",
+     "british",
+     "mythology",
+     "goat",
+     "rural",
+     "mountain",
+     "animal"
+    ]
+   },
+   {
+    "name": "dragon_rampant",
+    "weight": 0.8,
+    "tags": [
+     "dragon",
+     "fantasy",
+     "mythology",
+     "celtic",
+     "goat",
+     "rural",
+     "mountain",
+     "animal"
+    ]
+   },
+   {
+    "name": "ram_passant",
+    "weight": 0.4,
+    "tags": [
+     "goat",
+     "rural",
+     "mountain",
+     "animal"
+    ]
+   },
+   {
+    "name": "fox_passant",
+    "weight": 0.4,
+    "tags": [
+     "hunting",
+     "forest",
+     "animal"
+    ]
+   },
+   {
+    "name": "hound_courant",
+    "weight": 0.4,
+    "tags": [
+     "hunting",
+     "forest",
+     "animal"
+    ]
+   },
+   {
+    "name": "bat_displayed",
+    "weight": 0.3,
+    "tags": [
+     "night",
+     "goth",
+     "nordic",
+     "animal"
+    ]
+   },
+   {
+    "name": "stag_statant",
+    "weight": 0.7,
+    "tags": [
+     "deer",
+     "forest",
+     "nordic",
+     "animal"
+    ]
+   },
+   {
+    "name": "bull_passant",
+    "weight": 0.5,
+    "tags": [
+     "bull",
+     "rural",
+     "ancient",
+     "animal"
+    ]
+   },
+   {
+    "name": "boar_passant",
+    "weight": 0.5,
+    "tags": [
+     "boar",
+     "forest",
+     "celtic",
+     "animal"
+    ]
+   },
+   {
+    "name": "griffin_rampant",
+    "weight": 0.7,
+    "tags": [
+     "mythology",
+     "fantasy",
+     "goat",
+     "rural",
+     "mountain",
+     "animal"
+    ]
+   },
+   {
+    "name": "eagle_heraldic",
+    "weight": 2.5,
+    "tags": [
+     "eagle",
+     "german",
+     "polish",
+     "american",
+     "mexican",
+     "proud",
+     "bird",
+     "animal"
+    ]
+   },
+   {
+    "name": "eagle_double_headed",
+    "weight": 0.3,
+    "tags": [
+     "two_headed_eagle",
+     "eagle",
+     "byzantine",
+     "serbian",
+     "albanian",
+     "montenegrin",
+     "balkan",
+     "bird",
+     "animal"
+    ]
+   },
+   {
+    "name": "falcon_perched",
+    "weight": 0.4,
+    "tags": [
+     "bird",
+     "steppe",
+     "arab"
+    ]
+   },
+   {
+    "name": "swan_statant",
+    "weight": 0.5,
+    "tags": [
+     "bird",
+     "animal"
+    ]
+   },
+   {
+    "name": "raven_displayed",
+    "weight": 0.5,
+    "tags": [
+     "bird",
+     "night",
+     "nordic",
+     "animal"
+    ]
+   },
+   {
+    "name": "peacock_in_pride",
+    "weight": 0.3,
+    "tags": [
+     "bird",
+     "peacock",
+     "hindu",
+     "tropical",
+     "animal"
+    ]
+   },
+   {
+    "name": "dolphin_heraldic",
+    "weight": 0.5,
+    "tags": [
+     "maritime",
+     "fish",
+     "tropical",
+     "animal"
+    ]
+   },
+   {
+    "name": "fish",
+    "weight": 0.5,
+    "tags": [
+     "maritime",
+     "fish",
+     "animal"
+    ]
+   },
+   {
+    "name": "serpent_nowed",
+    "weight": 0.3,
+    "tags": [
+     "snake",
+     "mythology",
+     "animal"
+    ]
+   },
+   {
+    "name": "star5",
+    "weight": 3.0,
+    "tags": [
+     "star"
+    ]
+   },
+   {
+    "name": "star6",
+    "weight": 1.5,
+    "tags": [
+     "star"
+    ]
+   },
+   {
+    "name": "star8",
+    "weight": 0.6,
+    "tags": [
+     "star",
+     "islam",
+     "moon",
+     "night"
+    ]
+   },
+   {
+    "name": "crescent_up",
+    "weight": 1.5,
+    "tags": [
+     "islam",
+     "moon",
+     "night"
+    ]
+   },
+   {
+    "name": "sun_rays16",
+    "weight": 1.0,
+    "tags": [
+     "sun"
+    ]
+   },
+   {
+    "name": "fleur_simple",
+    "weight": 2.5,
+    "tags": [
+     "fleur",
+     "french",
+     "royal",
+     "bosnian",
+     "lily"
+    ]
+   },
+   {
+    "name": "rose_heraldic",
+    "weight": 1.2,
+    "tags": [
+     "flower",
+     "love"
+    ]
+   },
+   {
+    "name": "cross_pattee",
+    "weight": 1.2,
+    "tags": [
+     "cross",
+     "christian",
+     "german",
+     "militant"
+    ]
+   },
+   {
+    "name": "maltese_cross",
+    "weight": 0.6,
+    "tags": [
+     "cross",
+     "christian",
+     "catholic",
+     "mediterranean"
+    ]
+   },
+   {
+    "name": "cross_crosslet",
+    "weight": 0.8,
+    "tags": [
+     "cross",
+     "christian"
+    ]
+   },
+   {
+    "name": "cross_moline",
+    "weight": 0.5,
+    "tags": [
+     "cross",
+     "christian"
+    ]
+   },
+   {
+    "name": "cross_fleury",
+    "weight": 0.5,
+    "tags": [
+     "fleur",
+     "french",
+     "royal",
+     "bosnian",
+     "lily",
+     "cross",
+     "christian"
+    ]
+   },
+   {
+    "name": "castle_tower",
+    "weight": 1.5,
+    "tags": [
+     "castle",
+     "civic",
+     "medieval",
+     "spanish"
+    ]
+   },
+   {
+    "name": "castle_three_towers",
+    "weight": 1.2,
+    "tags": [
+     "castle",
+     "civic",
+     "medieval",
+     "spanish",
+     "crown",
+     "royal"
+    ]
+   },
+   {
+    "name": "crown_three",
+    "weight": 1.2,
+    "tags": [
+     "crown",
+     "royal"
+    ]
+   },
+   {
+    "name": "key",
+    "weight": 0.8,
+    "tags": [
+     "key",
+     "catholic",
+     "civic",
+     "tools"
+    ]
+   },
+   {
+    "name": "sword",
+    "weight": 0.8,
+    "tags": [
+     "weapon",
+     "militant",
+     "tools"
+    ]
+   },
+   {
+    "name": "anchor",
+    "weight": 0.8,
+    "tags": [
+     "maritime",
+     "fish",
+     "hope",
+     "tools"
+    ]
+   },
+   {
+    "name": "tree_round",
+    "weight": 0.8,
+    "tags": [
+     "tree",
+     "forest",
+     "eco",
+     "tao"
+    ]
+   },
+   {
+    "name": "wheat_sheaf",
+    "weight": 0.6,
+    "tags": [
+     "agriculture",
+     "rural",
+     "socialism"
+    ]
+   },
+   {
+    "name": "bell",
+    "weight": 0.4,
+    "tags": [
+     "tools",
+     "orthodox",
+     "civic"
+    ]
+   },
+   {
+    "name": "lion_head",
+    "weight": 0.6,
+    "tags": [
+     "lion",
+     "royal",
+     "proud",
+     "british",
+     "animal"
+    ]
+   },
+   {
+    "name": "horse_head",
+    "weight": 0.4,
+    "tags": [
+     "horse",
+     "steppe",
+     "animal"
+    ]
+   },
+   {
+    "name": "bull_head",
+    "weight": 0.5,
+    "tags": [
+     "bull",
+     "rural",
+     "ancient",
+     "animal"
+    ]
+   },
+   {
+    "name": "acorn",
+    "weight": 0.4,
+    "tags": [
+     "tree",
+     "forest",
+     "eco"
+    ]
+   },
+   {
+    "name": "keys_crossed",
+    "weight": 0.6,
+    "tags": [
+     "cross",
+     "christian",
+     "key",
+     "catholic",
+     "civic",
+     "tools"
+    ]
+   },
+   {
+    "name": "swords_crossed",
+    "weight": 0.6,
+    "tags": [
+     "cross",
+     "christian",
+     "weapon",
+     "militant",
+     "tools"
+    ]
+   },
+   {
+    "name": "scallop_shell",
+    "weight": 0.6,
+    "tags": [
+     "maritime",
+     "fish"
+    ]
+   },
+   {
+    "name": "bee",
+    "weight": 0.4,
+    "tags": [
+     "bee",
+     "labor",
+     "solarpunk",
+     "animal"
+    ]
+   },
+   {
+    "name": "wheel8",
+    "weight": 0.4,
+    "tags": [
+     "agriculture",
+     "rural",
+     "socialism",
+     "tools",
+     "wheel",
+     "buddhist",
+     "roma"
+    ]
+   },
+   {
+    "name": "linden_leaf",
+    "weight": 0.4,
+    "tags": [
+     "tree",
+     "forest",
+     "eco",
+     "slavic"
+    ]
+   },
+   {
+    "name": "trident",
+    "weight": 0.3,
+    "tags": [
+     "maritime",
+     "fish",
+     "tools"
+    ]
+   },
+   {
+    "name": "pomegranate",
+    "weight": 0.3,
+    "tags": [
+     "flower",
+     "love",
+     "pomegranate",
+     "mediterranean",
+     "spanish"
+    ]
+   },
+   {
+    "name": "grapes",
+    "weight": 0.3,
+    "tags": [
+     "flower",
+     "love",
+     "grapes",
+     "mediterranean",
+     "rural"
+    ]
+   },
+   {
+    "name": "thistle",
+    "weight": 0.2,
+    "tags": [
+     "flower",
+     "love",
+     "celtic",
+     "scottish"
+    ]
+   },
+   {
+    "name": "mountains_three",
+    "weight": 0.4,
+    "tags": [
+     "mountain"
+    ]
+   },
+   {
+    "name": "goat_rampant",
+    "weight": 0.3,
+    "tags": [
+     "goat",
+     "rural",
+     "mountain",
+     "animal"
+    ]
+   },
+   {
+    "name": "lion_sejant",
+    "weight": 0.5,
+    "tags": [
+     "lion",
+     "royal",
+     "proud",
+     "british",
+     "animal"
+    ]
+   },
+   {
+    "name": "lion_couchant",
+    "weight": 0.4,
+    "tags": [
+     "lion",
+     "royal",
+     "proud",
+     "british",
+     "animal"
+    ]
+   },
+   {
+    "name": "lion_salient",
+    "weight": 0.4,
+    "tags": [
+     "lion",
+     "royal",
+     "proud",
+     "british",
+     "animal"
+    ]
+   },
+   {
+    "name": "leopard_passant",
+    "weight": 0.5,
+    "tags": [
+     "lion",
+     "royal",
+     "proud",
+     "british"
+    ]
+   },
+   {
+    "name": "panther_incensed",
+    "weight": 0.2,
+    "tags": [
+     "lion",
+     "royal",
+     "proud",
+     "british"
+    ]
+   },
+   {
+    "name": "bear_sejant",
+    "weight": 0.3,
+    "tags": [
+     "bear",
+     "forest",
+     "slavic",
+     "arctic",
+     "animal"
+    ]
+   },
+   {
+    "name": "bear_head_erased",
+    "weight": 0.4,
+    "tags": [
+     "bear",
+     "forest",
+     "slavic",
+     "arctic",
+     "animal"
+    ]
+   },
+   {
+    "name": "wolf_sejant",
+    "weight": 0.3,
+    "tags": [
+     "wolf",
+     "forest",
+     "wild",
+     "balkan",
+     "animal"
+    ]
+   },
+   {
+    "name": "stag_rampant",
+    "weight": 0.5,
+    "tags": [
+     "goat",
+     "rural",
+     "mountain",
+     "deer",
+     "forest",
+     "nordic",
+     "animal"
+    ]
+   },
+   {
+    "name": "stag_lodged",
+    "weight": 0.3,
+    "tags": [
+     "deer",
+     "forest",
+     "nordic",
+     "animal"
+    ]
+   },
+   {
+    "name": "stag_caboshed",
+    "weight": 0.5,
+    "tags": [
+     "deer",
+     "forest",
+     "nordic",
+     "animal"
+    ]
+   },
+   {
+    "name": "horse_rampant",
+    "weight": 0.6,
+    "tags": [
+     "horse",
+     "steppe",
+     "goat",
+     "rural",
+     "mountain",
+     "animal"
+    ]
+   },
+   {
+    "name": "bull_caboshed",
+    "weight": 0.4,
+    "tags": [
+     "bull",
+     "rural",
+     "ancient",
+     "animal"
+    ]
+   },
+   {
+    "name": "boar_rampant",
+    "weight": 0.3,
+    "tags": [
+     "goat",
+     "rural",
+     "mountain",
+     "boar",
+     "forest",
+     "celtic",
+     "animal"
+    ]
+   },
+   {
+    "name": "boar_head_erased",
+    "weight": 0.4,
+    "tags": [
+     "boar",
+     "forest",
+     "celtic",
+     "animal"
+    ]
+   },
+   {
+    "name": "ram_rampant",
+    "weight": 0.3,
+    "tags": [
+     "goat",
+     "rural",
+     "mountain",
+     "animal"
+    ]
+   },
+   {
+    "name": "greyhound_rampant",
+    "weight": 0.3,
+    "tags": [
+     "goat",
+     "rural",
+     "mountain",
+     "hunting",
+     "forest",
+     "animal"
+    ]
+   },
+   {
+    "name": "eagle_double_headed_heraldic",
+    "weight": 1.2,
+    "tags": [
+     "two_headed_eagle",
+     "eagle",
+     "byzantine",
+     "serbian",
+     "albanian",
+     "montenegrin",
+     "balkan",
+     "bird",
+     "animal"
+    ]
+   },
+   {
+    "name": "eagle_rising",
+    "weight": 0.5,
+    "tags": [
+     "eagle",
+     "german",
+     "polish",
+     "american",
+     "mexican",
+     "proud",
+     "bird",
+     "animal"
+    ]
+   },
+   {
+    "name": "owl_statant",
+    "weight": 0.4,
+    "tags": [
+     "bird",
+     "owl",
+     "ancient",
+     "wisdom",
+     "animal"
+    ]
+   },
+   {
+    "name": "martlet",
+    "weight": 0.8,
+    "tags": [
+     "bird",
+     "british",
+     "animal"
+    ]
+   },
+   {
+    "name": "dove_with_olive",
+    "weight": 0.4,
+    "tags": [
+     "bird",
+     "dove",
+     "peace",
+     "christian",
+     "animal"
+    ]
+   },
+   {
+    "name": "rooster_statant",
+    "weight": 0.4,
+    "tags": [
+     "bird",
+     "french",
+     "animal"
+    ]
+   },
+   {
+    "name": "pelican_in_piety",
+    "weight": 0.3,
+    "tags": [
+     "bird",
+     "pelican",
+     "catholic",
+     "animal"
+    ]
+   },
+   {
+    "name": "griffin_passant",
+    "weight": 0.4,
+    "tags": [
+     "mythology",
+     "fantasy"
+    ]
+   },
+   {
+    "name": "pegasus_rampant",
+    "weight": 0.4,
+    "tags": [
+     "horse",
+     "steppe",
+     "mythology",
+     "fantasy",
+     "goat",
+     "rural",
+     "mountain",
+     "animal"
+    ]
+   },
+   {
+    "name": "phoenix_rising",
+    "weight": 0.4,
+    "tags": [
+     "mythology",
+     "fantasy"
+    ]
+   },
+   {
+    "name": "wyvern_displayed",
+    "weight": 0.4,
+    "tags": [
+     "dragon",
+     "fantasy",
+     "mythology",
+     "celtic"
+    ]
+   },
+   {
+    "name": "cockatrice_statant",
+    "weight": 0.2,
+    "tags": [
+     "dragon",
+     "fantasy",
+     "mythology",
+     "celtic"
+    ]
+   },
+   {
+    "name": "sea_lion_rampant",
+    "weight": 0.3,
+    "tags": [
+     "lion",
+     "royal",
+     "proud",
+     "british",
+     "mythology",
+     "fantasy",
+     "goat",
+     "rural",
+     "mountain",
+     "maritime",
+     "fish",
+     "animal"
+    ]
+   },
+   {
+    "name": "sea_horse_erect",
+    "weight": 0.3,
+    "tags": [
+     "horse",
+     "steppe",
+     "mythology",
+     "fantasy",
+     "maritime",
+     "fish",
+     "animal"
+    ]
+   },
+   {
+    "name": "salmon_hauriant",
+    "weight": 0.3,
+    "tags": [
+     "maritime",
+     "fish",
+     "animal"
+    ]
+   },
+   {
+    "name": "tortoise_passant",
+    "weight": 0.2,
+    "tags": [
+     "tropical",
+     "east_asian",
+     "serene",
+     "animal"
+    ]
+   },
+   {
+    "name": "elephant_and_castle",
+    "weight": 0.2,
+    "tags": [
+     "castle",
+     "civic",
+     "medieval",
+     "spanish",
+     "tropical",
+     "elephant",
+     "hindu",
+     "african",
+     "animal"
+    ]
+   },
+   {
+    "name": "squirrel_sejant",
+    "weight": 0.2,
+    "tags": [
+     "forest",
+     "beaver",
+     "animal"
+    ]
+   },
+   {
+    "name": "beaver_passant",
+    "weight": 0.2,
+    "tags": [
+     "forest",
+     "beaver",
+     "animal"
+    ]
+   },
+   {
+    "name": "heron_statant",
+    "weight": 0.2,
+    "tags": [
+     "bird",
+     "crane",
+     "east_asian",
+     "animal"
+    ]
+   },
+   {
+    "name": "crane_in_vigilance",
+    "weight": 0.2,
+    "tags": [
+     "bird",
+     "crane",
+     "east_asian",
+     "animal"
+    ]
+   },
+   {
+    "name": "bee_volant",
+    "weight": 0.3,
+    "tags": [
+     "bee",
+     "labor",
+     "solarpunk",
+     "animal"
+    ]
+   },
+   {
+    "name": "butterfly_displayed",
+    "weight": 0.2,
+    "tags": [
+     "flower",
+     "dreamy",
+     "animal"
+    ]
+   }
+  ],
+  "pair_penalty": {
+   "azure|or": 0.25,
+   "celeste|or": 0.45
+  }
+ }
 }

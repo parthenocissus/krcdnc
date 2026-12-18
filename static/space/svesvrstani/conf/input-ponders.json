@@ -1,620 +1,6682 @@
 {
-  "warm": {
-    "meta_data": {"label": "Cold/warm", "label_sr": "Hladna/topla", "type": "bipolar"},
-    "colors": {
-      "red": 1,
-      "orange": 1,
-      "yellow": 1,
-      "pink": 0.5,
-      "brown": 0.2,
-      "blue": -1,
-      "green": -1,
-      "purple": -0.2
-    }
+ "warm": {
+  "meta_data": {
+   "label": "Cold/warm",
+   "label_sr": "Hladna/topla",
+   "type": "bipolar",
+   "group": "form",
+   "order": 0
   },
-  "monochrome": {
-    "meta_data": {"label": "Color/BW", "label_sr": "Šarena/crnobela", "type": "bipolar"},
-    "colors": {
-      "black": 1,
-      "white": 1,
-      "red": -1,
-      "orange": -1,
-      "yellow": -1,
-      "pink": -1,
-      "blue": -1,
-      "green": -1,
-      "purple": -1
-    }
+  "colors": {
+   "red": 1,
+   "orange": 1,
+   "yellow": 1,
+   "pink": 0.5,
+   "brown": 0.2,
+   "blue": -1,
+   "green": -1,
+   "purple": -0.2
   },
-  "light": {
-    "meta_data": {"label": "Dark/light", "label_sr": "Mračna/vedra", "type": "bipolar"},
-    "colors": {
-      "white": 1,
-      "yellow": 1,
-      "pink": 0.5,
-      "orange": 0.2,
-      "purple": -0.2,
-      "brown": -1,
-      "black": -1
-    },
-    "particular_colors": {
-      "deep_carmine_pink": 1,
-      "blue_gray": 1,
-      "cornflower_blue": 1,
-      "aero": 1,
-      "cameo_pink": 1,
-      "cerise_pink": 1,
-      "persian_rose": 1,
-      "deep_saffron": 1,
-      "primary_orange": 1,
-      "vivid_gamboge": 1,
-      "celestial_blue": 1,
-      "white": 1,
-      "gainsboro": 1,
-      "silver": 1,
-      "tangerine_yellow": 1,
-      "aztec_gold": 1,
-      "mikado_yellow": 1,
-      "sizzling_sunrise": 1,
-      "lemon_yellow": 1,
-      "blood_orange": -1,
-      "japanese_carmine": -1,
-      "vivid_auburn": -1,
-      "puce_red": -1,
-      "crimson_red": -1,
-      "dark_powder_blue": -1,
-      "dark_midnight_blue": -1,
-      "dark_blue": -1,
-      "sea_blue": -1,
-      "dark_cornflower_blue": -1,
-      "st_patricks_blue": -1,
-      "philippine_blue": -1,
-      "cadmium_blue": -1,
-      "medium_persian_blue": -1,
-      "cobalt_blue": -1,
-      "sea_green": -1,
-      "green_cyan": -1,
-      "bangladesh_green": -1,
-      "la_salle_green": -1,
-      "pakistan_green": -1,
-      "mughal_green": -1,
-      "philippine_green": -1,
-      "patriarch": -1,
-      "spanish_purple": -1,
-      "midnight": -1,
-      "grape": -1,
-      "pink_raspberry": -1,
-      "liver": -1,
-      "russet": -1,
-      "saddle_brown": -1,
-      "black": -1,
-      "raisin_black": -1
-    }
+  "moods": {
+   "earth": 0.4
   },
-  "complex": {
-    "meta_data": {"label": "Simple/complex", "label_sr": "Laka/teška", "type": "bipolar"},
-    "direct_rules": {
-      "complexity": 1,
-      "symbol_chance": 1
-    },
-    "layout": {
-      "unicolor": -1,
-      "tricolor_vertical": -0.7,
-      "tricolor_horizontal": -0.7,
-      "bicolor_vertical": -0.9,
-      "bicolor_horizontal": -0.9,
-      "bicolor_diagonal_left": -0.6,
-      "bicolor_diagonal_right": -0.6,
-      "pale": -0.3,
-      "chevron": -0.3,
-      "canton": 0.5,
-      "canton_cross": 0.5,
-      "stripes_horizontal": 0.5,
-      "stripes_vertical": 0.5,
-      "checkered": 0.6,
-      "sunburst": 0.6,
-      "lozenges": 0.6
-    }
+  "heraldry_tinctures": {
+   "gules": 0.6,
+   "or": 0.5,
+   "tenne": 0.5,
+   "azure": -0.5,
+   "celeste": -0.5
   },
-  "symbolic": {
-    "meta_data": {"label": "Symbolic", "label_sr": "Nema/ima simbola", "type": "bipolar"},
-    "direct_rules": {
-      "symbol_chance": 1
-    }
-  },
-  "anarchist": {
-    "meta_data": {"label": "Anarchist", "label_sr": "Anarhistička", "type": "unipolar"},
-    "layout": {
-      "bicolor_diagonal_left": 1,
-      "bicolor_diagonal_right": 1,
-      "bend_left": 0.2,
-      "bend_right": 0.2
-    },
-    "colors": {
-      "red": 0.5,
-      "black": 1
-    },
-    "symbols": {
-      "anarchism": 1
-    }
-  },
-  "african": {
-    "meta_data": {"label": "African", "label_sr": "Afrička", "type": "unipolar"},
-    "layout": {
-      "tricolor_vertical": 0.1,
-      "tricolor_horizontal": 0.1,
-      "bicolor_vertical": 0.1,
-      "bicolor_horizontal": 0.1,
-      "chevron": 0.1,
-      "pall": 0.5
-    },
-    "colors": {
-      "red": 1,
-      "green": 1,
-      "black": 1,
-      "yellow": 1
-    },
-    "symbols": {
-      "african": 1
-    }
-  },
-  "montenegrin": {
-    "meta_data": {"label": "Montenegrin", "label_sr": "Crnogorska", "type": "unipolar"},
-    "layout": {
-      "border": 1,
-      "tricolor_horizontal": 0.3
-    },
-    "colors": {
-      "red": 1,
-      "yellow": 0.8,
-      "white": 0.3,
-      "blue": 0.3
-    },
-    "particular_colors": {
-      "blue_gray": 1,
-      "cornflower_blue": 1,
-      "aero": 1,
-      "celestial_blue": 1
-    },
-    "symbols": {
-      "montenegro": 1,
-      "serbian": 0.4,
-      "yugoslav": 0.5
-    }
-  },
-  "slavic": {
-    "meta_data": {"label": "Slavic", "label_sr": "Slovenska", "type": "unipolar"},
-    "layout": {
-      "tricolor_vertical": 0.2,
-      "tricolor_horizontal": 1,
-      "bicolor_vertical": 0.1,
-      "bicolor_horizontal": 0.1,
-      "chevron": 0.1
-    },
-    "colors": {
-      "red": 1,
-      "white": 1,
-      "blue": 1
-    },
-    "symbols": {
-      "slavic": 1
-    }
-  },
-  "queer": {
-    "meta_data": {"label": "Queer", "label_sr": "Kvir-LGBT", "type": "unipolar"},
-    "colors": {
-      "purple": 1,
-      "pink": 1,
-      "red": 0.5,
-      "orange": 0.2,
-      "yellow": 0.2,
-      "blue": 0.5,
-      "brown": 0.3
-    },
-    "layout": {
-      "stripes_horizontal": 1,
-      "stripes_vertical": 0.7,
-      "lozenges": 0.5,
-      "checkered": 0.5,
-      "sunburst": 0.5
-    },
-    "symbols": {
-      "queer": 1
-    },
-    "direct_rules": {
-      "complexity": 0.7,
-      "alternating_colors_chance": 0,
-      "rainbow_palette": 1
-    }
-  },
-  "corporate": {
-    "meta_data": {"label": "Corporate", "label_sr": "Korporativna", "type": "unipolar"},
-    "symbols": {
-      "corporate": 1,
-      "capitalism": 1,
-      "crypto": 0.5
-    }
-  },
-  "zodiac": {
-    "meta_data": {"label": "Zodiac", "label_sr": "Horoskopska", "type": "unipolar"},
-    "symbols": {
-      "zodiac": 1
-    }
-  },
-  "socialist": {
-    "meta_data": {"label": "Socialist", "label_sr": "Socijalistička", "type": "unipolar"},
-    "layout": {
-      "unicolor": 0.7,
-      "bicolor_diagonal_left": 0.1,
-      "bicolor_diagonal_right": 0.4,
-      "sunburst": 0.1,
-      "tricolor_horizontal": 0.2
-    },
-    "colors": {
-      "red": 1,
-      "black": 0.3,
-      "white": 0.2
-    },
-    "symbols": {
-      "socialism": 1,
-      "communism": 1
-    }
-  },
-  "serbian": {
-    "meta_data": {"label": "Serbian", "label_sr": "Srpska", "type": "unipolar"},
-    "layout": {
-      "tricolor_horizontal": 1,
-      "bicolor_horizontal": 0.3
-    },
-    "colors": {
-      "red": 1,
-      "white": 1,
-      "blue": 1
-    },
-    "symbols": {
-      "serbian": 1,
-      "yugoslav": 0.5
-    }
-  },
-  "belgrade": {
-    "meta_data": {"label": "Belgrade", "label_sr": "Beogradska", "type": "unipolar"},
-    "direct_rules": {
-      "symbol_chance": 1
-    },
-    "symbols": {
-      "belgrade": 1
-    }
-  },
-  "croatian": {
-    "meta_data": {"label": "Croatian", "label_sr": "Hrvatska", "type": "unipolar"},
-    "layout": {
-      "tricolor_horizontal": 1,
-      "bicolor_horizontal": 0.3,
-      "checkered": 1
-    },
-    "colors": {
-      "red": 1,
-      "white": 1,
-      "blue": 1
-    },
-    "symbols": {
-      "croatian": 1,
-      "yugoslav": 0.5
-    }
-  },
-  "south_american": {
-    "meta_data": {"label": "South American", "label_sr": "Latinoamerička", "type": "unipolar"},
-    "layout": {
-      "tricolor_horizontal": 0.9,
-      "diamond": 0.9,
-      "stripes_horizontal": 0.5,
-      "checkered": 0.2
-    },
-    "colors": {
-      "red": 1,
-      "yellow": 1,
-      "blue": 1,
-      "white": 1
-    },
-    "symbols": {
-      "south_american": 1,
-      "hispanic": 1
-    },
-    "direct_rules": {
-      "alternating_colors_chance": 0.6
-    }
-  },
-  "love": {
-    "meta_data": {"label": "Love", "label_sr": "Ljubavna", "type": "unipolar"},
-    "direct_rules": {
-      "symbol_chance": 1
-    },
-    "symbols": {
-      "love": 1
-    }
-  },
-  "student": {
-    "meta_data": {"label": "Student", "label_sr": "Studentska", "type": "unipolar"},
-    "direct_rules": {
-      "symbol_chance": 1
-    },
-    "symbols": {
-      "student": 1
-    }
-  },
-  "scandinavian": {
-    "meta_data": {"label": "Nordic", "label_sr": "Nordijska", "type": "unipolar"},
-    "layout": {
-      "nordic_cross": 1,
-      "cross": 0.5,
-      "saltire": 0.5,
-      "unicolor": 0.4,
-      "canton_cross": 0.2
-    },
-    "colors": {
-      "blue": 1,
-      "white": 1,
-      "red": 1,
-      "yellow": 0.5,
-      "black": 0.5
-    },
-    "symbols": {
-      "nordic": 1
-    }
-  },
-  "antivax": {
-    "meta_data": {"label": "Antivax", "label_sr": "Antivakserska", "type": "unipolar"},
-    "symbols": {
-      "antivax": 1,
-      "covid": 1
-    },
-    "direct_rules": {
-      "symbol_chance": 1
-    }
-  },
-  "pirate": {
-    "meta_data": {"label": "Pirate", "label_sr": "Gusarska", "type": "unipolar"},
-    "colors": {
-      "black": 1,
-      "white": 1,
-      "red": -1,
-      "orange": -1,
-      "yellow": -1,
-      "pink": -1,
-      "blue": -1,
-      "green": -1,
-      "purple": -1
-    },
-    "layout": {
-      "unicolor": 1
-    },
-    "symbols": {
-      "pirate": 1
-    },
-    "direct_rules": {
-      "symbol_chance": 1
-    }
-  },
-  "arab": {
-    "meta_data": {"label": "Arab", "label_sr": "Arapska", "type": "unipolar"},
-    "colors": {
-      "green": 1,
-      "white": 1,
-      "red": 1,
-      "black": 1
-    },
-    "layout": {
-      "unicolor": 1,
-      "chevron": 1,
-      "tricolor_horizontal": 1
-    },
-    "symbols": {
-      "islam": 0.8,
-      "arab": 1
-    }
-  },
-  "eco": {
-    "meta_data": {"label": "Eco", "label_sr": "Ekološka", "type": "unipolar"},
-    "layout": {
-      "unicolor": 0.6
-    },
-    "colors": {
-      "green": 1,
-      "yellow": 0.5
-    },
-    "symbols": {
-      "eco": 1
-    }
-  },
-  "yugoslav": {
-    "meta_data": {"label": "Yugoslav", "label_sr": "Jugoslovenska", "type": "unipolar"},
-    "layout": {
-      "unicolor": 0.8,
-      "sunburst": 0.2,
-      "tricolor_horizontal": 1
-    },
-    "colors": {
-      "red": 1,
-      "blue": 1,
-      "white": 1,
-      "yellow": 0.2
-    },
-    "symbols": {
-      "yugoslav": 1,
-      "socialism": 0.5,
-      "communism": 0.5,
-      "balkan": 0.3
-    }
-  },
-  "hindu": {
-    "meta_data": {"label": "Hindu", "label_sr": "Indijska", "type": "unipolar"},
-    "layout": {
-      "unicolor": 0.5,
-      "tricolor_horizontal": 0.5
-    },
-    "colors": {
-      "orange": 1,
-      "red": 0.5,
-      "yellow": 1,
-      "white": 0.3
-    },
-    "symbols": {
-      "hindu": 1,
-      "buddhism": 1
-    }
-  },
-  "east_asian": {
-    "meta_data": {"label": "East Asian", "label_sr": "Istočnoazijska", "type": "unipolar"},
-    "layout": {
-      "unicolor": 0.5,
-      "sunburst": 0.5
-    },
-    "colors": {
-      "orange": 1,
-      "red": 1,
-      "white": 1,
-      "black": 0.3,
-      "blue": 0.9
-    },
-    "symbols": {
-      "buddhism": 1,
-      "east_asian": 1,
-      "chinese": 1
-    }
-  },
-  "libertarian": {
-    "meta_data": {"label": "Libertarian", "label_sr": "Libertarijanska", "type": "unipolar"},
-    "layout": {
-      "unicolor": 1,
-      "bicolor_diagonal_left": 1,
-      "bicolor_diagonal_right": 1,
-      "bend_left": 0.2,
-      "bend_right": 0.2
-    },
-    "colors": {
-      "yellow": 1,
-      "black": 1
-    },
-    "symbols": {
-      "libertarian": 1,
-      "liberal": 0.8,
-      "anarchism": 0.8,
-      "pirate": 0.7,
-      "crypto": 0.8
-    },
-     "direct_rules": {
-      "symbol_chance": 0.75
-    }
-  },
-  "balkan": {
-    "meta_data": {"label": "Balkan", "label_sr": "Balkanska", "type": "unipolar"},
-    "layout": {
-      "tricolor_horizontal": 1,
-      "unicolor": 1,
-      "bosnian": 0.7,
-      "quadrisection": 0.8,
-      "sunburst": 0.5,
-      "stripes_horizontal": 0.5,
-      "bicolor_diagonal_left": 1,
-      "bicolor_diagonal_right": 1
-    },
-    "colors": {
-      "red": 1,
-      "white": 1,
-      "blue": 1,
-      "yellow": 1,
-      "black": 0.5
-    },
-    "symbols": {
-      "balkan": 1,
-      "yugoslav": 1,
-      "star": 1
-    },
-     "direct_rules": {
-      "symbol_chance": 0.8
-    }
-  },
-  "incel": {
-    "meta_data": {"label": "Incel", "label_sr": "Inselska", "type": "unipolar"},
-    "colors": {
-      "black": 1,
-      "white": 1,
-      "gray": 1,
-      "red": -1,
-      "orange": -1,
-      "yellow": -1,
-      "pink": -1,
-      "blue": -1,
-      "green": -1,
-      "purple": -1
-    },
-    "layout": {
-      "unicolor": 1,
-      "stripes_vertical": 0.9,
-      "tricolor_vertical": 1,
-      "stripes_horizontal": 0.3
-    },
-    "symbols": {
-      "incel": 1,
-      "memetic": 0.5
-    },
-    "direct_rules": {
-      "symbol_chance": 1,
-      "alternating_colors_chance": 0.1
-    }
-  },
-  "bosnian": {
-    "meta_data": {"label": "Bosnian", "label_sr": "Bosanska", "type": "unipolar"},
-    "layout": {
-      "bosnian": 1
-    },
-    "colors": {
-      "blue": 1,
-      "yellow": 1,
-      "white": 1,
-      "green": 0.4,
-      "red": 0.4
-    },
-    "symbols": {
-      "bosnian": 1,
-      "balkan": 0.5,
-      "yugoslav": 0.5,
-      "star": 1
-    }
-  },
-  "american": {
-    "meta_data": {"label": "American", "label_sr": "Američka", "type": "unipolar"},
-    "layout": {
-      "american": 1,
-      "stripes_horizontal": 0.5
-    },
-    "colors": {
-      "red": 1,
-      "white": 1,
-      "blue": 1
-    },
-    "symbols": {
-      "american": 1,
-      "star": 1,
-      "corporate": 1,
-      "capitalism": 1,
-      "south_american": 0.5,
-      "hispanic": 0.5
-    },
-     "direct_rules": {
-      "symbol_chance": 0.8
-    }
-  },
-  "meme": {
-    "meta_data": {"label": "Meme", "label_sr": "Internet-mimovska", "type": "unipolar"},
-    "direct_rules": {
-      "symbol_chance": 1
-    },
-    "symbols": {
-      "memetic": 1,
-      "internet": 1,
-      "meme": 1,
-      "fun": 1
-    }
+  "hue": {
+   "deg": 30,
+   "strength": 0.45
   }
+ },
+ "monochrome": {
+  "meta_data": {
+   "label": "Color/BW",
+   "label_sr": "\u0160arena/crnobela",
+   "type": "bipolar",
+   "group": "form",
+   "order": 1
+  },
+  "colors": {
+   "black": 1,
+   "white": 1,
+   "red": -1,
+   "orange": -1,
+   "yellow": -1,
+   "pink": -1,
+   "blue": -1,
+   "green": -1,
+   "purple": -1
+  },
+  "moods": {
+   "mono": 0.6,
+   "normal": 0.2
+  },
+  "direct_targets": {
+   "saturation_level": 0.1,
+   "color_budget": 0.2,
+   "off_palette": 0.0,
+   "wild_color": 0.0,
+   "sequence_chance": 0.0,
+   "mood_chance": 0.57
+  },
+  "heraldry_tinctures": {
+   "sable": 1,
+   "argent": 1,
+   "cendree": 0.6
+  }
+ },
+ "light": {
+  "meta_data": {
+   "label": "Dark/light",
+   "label_sr": "Mra\u010dna/vedra",
+   "type": "bipolar",
+   "group": "form",
+   "order": 2
+  },
+  "colors": {
+   "white": 1,
+   "yellow": 1,
+   "pink": 0.5,
+   "orange": 0.2,
+   "purple": -0.2,
+   "brown": -1,
+   "black": -1
+  },
+  "particular_colors": {
+   "deep_carmine_pink": 1,
+   "blue_gray": 1,
+   "cornflower_blue": 1,
+   "aero": 1,
+   "cameo_pink": 1,
+   "cerise_pink": 1,
+   "persian_rose": 1,
+   "deep_saffron": 1,
+   "primary_orange": 1,
+   "vivid_gamboge": 1,
+   "celestial_blue": 1,
+   "white": 1,
+   "gainsboro": 1,
+   "silver": 1,
+   "tangerine_yellow": 1,
+   "aztec_gold": 1,
+   "mikado_yellow": 1,
+   "sizzling_sunrise": 1,
+   "lemon_yellow": 1,
+   "blood_orange": -1,
+   "japanese_carmine": -1,
+   "vivid_auburn": -1,
+   "puce_red": -1,
+   "crimson_red": -1,
+   "dark_powder_blue": -1,
+   "dark_midnight_blue": -1,
+   "dark_blue": -1,
+   "sea_blue": -1,
+   "dark_cornflower_blue": -1,
+   "st_patricks_blue": -1,
+   "philippine_blue": -1,
+   "cadmium_blue": -1,
+   "medium_persian_blue": -1,
+   "cobalt_blue": -1,
+   "sea_green": -1,
+   "green_cyan": -1,
+   "bangladesh_green": -1,
+   "la_salle_green": -1,
+   "pakistan_green": -1,
+   "mughal_green": -1,
+   "philippine_green": -1,
+   "patriarch": -1,
+   "spanish_purple": -1,
+   "midnight": -1,
+   "grape": -1,
+   "pink_raspberry": -1,
+   "liver": -1,
+   "russet": -1,
+   "saddle_brown": -1,
+   "black": -1,
+   "raisin_black": -1
+  },
+  "moods": {
+   "pastel": 0.6,
+   "dark": -0.8
+  },
+  "direct_targets": {
+   "lightness_level": 0.85,
+   "mood_chance": 0.57
+  },
+  "heraldry_tinctures": {
+   "argent": 0.6,
+   "celeste": 0.5,
+   "sable": -0.6
+  }
+ },
+ "complex": {
+  "meta_data": {
+   "label": "Simple/complex",
+   "label_sr": "Laka/te\u0161ka",
+   "type": "bipolar",
+   "group": "form",
+   "order": 3
+  },
+  "direct_rules": {
+   "complexity": 1,
+   "symbol_chance": 1
+  },
+  "layout": {
+   "unicolor": -1,
+   "tricolor_vertical": -0.7,
+   "tricolor_horizontal": -0.7,
+   "bicolor_vertical": -0.9,
+   "bicolor_horizontal": -0.9,
+   "bicolor_diagonal_left": -0.6,
+   "bicolor_diagonal_right": -0.6,
+   "pale": -0.3,
+   "chevron": -0.3,
+   "canton": 0.5,
+   "canton_cross": 0.5,
+   "stripes_horizontal": 0.5,
+   "stripes_vertical": 0.5,
+   "checkered": 0.6,
+   "sunburst": 0.6,
+   "lozenges": 0.6,
+   "nested_chevrons": 0.4,
+   "quarterly": 0.3,
+   "polka_dots": 0.3,
+   "fimbriated_tricolor": 0.3,
+   "spanish_fess": -0.5,
+   "disc": -0.6
+  },
+  "layout_tags": {
+   "complex": 1,
+   "pattern": 0.7,
+   "many_symbols": 0.6,
+   "simple": -1,
+   "minimal": -1,
+   "weird": 0.4
+  },
+  "direct_targets": {
+   "heraldry_complexity": 0.95,
+   "color_budget": 0.8
+  },
+  "heraldry_styles": {
+   "full": 0.8,
+   "shield": -0.5,
+   "flat": -0.7
+  }
+ },
+ "symbolic": {
+  "meta_data": {
+   "label": "Symbolic",
+   "label_sr": "Nema/ima simbola",
+   "type": "bipolar",
+   "group": "form",
+   "order": 4
+  },
+  "direct_rules": {
+   "symbol_chance": 1
+  },
+  "layout_tags": {
+   "charges": 0.8,
+   "many_symbols": 0.6
+  },
+  "direct_targets": {
+   "heraldry_chance": 0.3
+  }
+ },
+ "anarchist": {
+  "meta_data": {
+   "label": "Anarchist",
+   "label_sr": "Anarhisti\u010dka",
+   "type": "unipolar",
+   "group": "politics",
+   "order": 5
+  },
+  "layout": {
+   "bicolor_diagonal_left": 1,
+   "bicolor_diagonal_right": 1,
+   "bend_left": 0.2,
+   "bend_right": 0.2
+  },
+  "colors": {
+   "red": 0.5,
+   "black": 1
+  },
+  "symbols": {
+   "anarchism": 1
+  },
+  "layout_tags": {
+   "diagonal": 0.8,
+   "punk": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_styles": {
+   "flat": 1,
+   "shield": -0.5,
+   "crowned": -1
+  }
+ },
+ "african": {
+  "meta_data": {
+   "label": "African",
+   "label_sr": "Afri\u010dka",
+   "type": "unipolar",
+   "group": "region",
+   "order": 6
+  },
+  "layout": {
+   "tricolor_vertical": 0.1,
+   "tricolor_horizontal": 0.1,
+   "bicolor_vertical": 0.1,
+   "bicolor_horizontal": 0.1,
+   "chevron": 0.1,
+   "pall": 0.5,
+   "corner_triangle": 0.4,
+   "per_saltire": 0.3,
+   "rising_disc": 0.3
+  },
+  "colors": {
+   "red": 1,
+   "green": 1,
+   "black": 1,
+   "yellow": 1
+  },
+  "symbols": {
+   "african": 1
+  },
+  "layout_tags": {
+   "african": 1,
+   "triangle": 0.4
+  },
+  "sequences": {
+   "pan_african": 1,
+   "ethiopian": 1
+  },
+  "direct_targets": {
+   "sequence_chance": 0.5,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  }
+ },
+ "montenegrin": {
+  "meta_data": {
+   "label": "Montenegrin",
+   "label_sr": "Crnogorska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 7
+  },
+  "layout": {
+   "border": 1,
+   "tricolor_horizontal": 0.3
+  },
+  "colors": {
+   "red": 1,
+   "yellow": 0.8,
+   "white": 0.3,
+   "blue": 0.3
+  },
+  "particular_colors": {
+   "blue_gray": 1,
+   "cornflower_blue": 1,
+   "aero": 1,
+   "celestial_blue": 1
+  },
+  "symbols": {
+   "montenegro": 1,
+   "serbian": 0.4,
+   "yugoslav": 0.5
+  },
+  "layout_tags": {
+   "frame": 0.6,
+   "heraldic": 0.5
+  },
+  "direct_targets": {
+   "heraldry_chance": 0.35,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.0,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_styles": {
+   "crowned": 1,
+   "full": 0.5
+  },
+  "heraldry_tinctures": {
+   "gules": 1,
+   "or": 1
+  },
+  "heraldry_charges": {
+   "two_headed_eagle": 1,
+   "lion": 0.6
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "slavic": {
+  "meta_data": {
+   "label": "Slavic",
+   "label_sr": "Slovenska",
+   "type": "unipolar",
+   "group": "region",
+   "order": 8
+  },
+  "layout": {
+   "tricolor_vertical": 0.2,
+   "tricolor_horizontal": 1,
+   "bicolor_vertical": 0.1,
+   "bicolor_horizontal": 0.1,
+   "chevron": 0.1
+  },
+  "colors": {
+   "red": 1,
+   "white": 1,
+   "blue": 1
+  },
+  "symbols": {
+   "slavic": 1
+  },
+  "layout_tags": {
+   "slavic": 1,
+   "tricolor": 0.6,
+   "folk": 0.3
+  },
+  "sequences": {
+   "pan_slavic": 1
+  },
+  "direct_targets": {
+   "sequence_chance": 0.4,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_charges": {
+   "eagle": 0.6,
+   "bear": 0.5,
+   "wolf": 0.4
+  }
+ },
+ "queer": {
+  "meta_data": {
+   "label": "Queer",
+   "label_sr": "Kvir-LGBT",
+   "type": "unipolar",
+   "group": "gender",
+   "order": 9
+  },
+  "colors": {
+   "purple": 1,
+   "pink": 1,
+   "red": 0.5,
+   "orange": 0.2,
+   "yellow": 0.2,
+   "blue": 0.5,
+   "brown": 0.3
+  },
+  "layout": {
+   "stripes_horizontal": 1,
+   "stripes_vertical": 0.7,
+   "lozenges": 0.5,
+   "checkered": 0.5,
+   "sunburst": 0.5,
+   "rainbow_arc": 1,
+   "polka_dots": 0.3
+  },
+  "symbols": {
+   "queer": 1
+  },
+  "direct_rules": {
+   "complexity": 0.7,
+   "alternating_colors_chance": 0,
+   "rainbow_palette": 1
+  },
+  "layout_tags": {
+   "pride": 1,
+   "stripes_h": 0.6
+  },
+  "sequences": {
+   "rainbow6": 1,
+   "rainbow8": 0.5,
+   "philadelphia": 0.4
+  },
+  "direct_targets": {
+   "sequence_chance": 0.6,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "purpure": 0.6,
+   "rose": 0.6
+  }
+ },
+ "corporate": {
+  "meta_data": {
+   "label": "Corporate",
+   "label_sr": "Korporativna",
+   "type": "unipolar",
+   "group": "culture",
+   "order": 10
+  },
+  "symbols": {
+   "corporate": 1,
+   "capitalism": 1,
+   "crypto": 0.5
+  },
+  "layout": {
+   "concentric_circles": 0.3,
+   "disc": 0.3
+  },
+  "colors": {
+   "blue": 0.8,
+   "gray": 0.6,
+   "white": 0.6
+  },
+  "layout_tags": {
+   "minimal": 0.8,
+   "modern": 0.5,
+   "corporate": 1,
+   "folk": -0.8,
+   "heraldic": -0.6
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_styles": {
+   "flat": 1,
+   "full": -1
+  }
+ },
+ "zodiac": {
+  "meta_data": {
+   "label": "Zodiac",
+   "label_sr": "Horoskopska",
+   "type": "unipolar",
+   "group": "religion",
+   "order": 11
+  },
+  "symbols": {
+   "zodiac": 1
+  },
+  "layout_tags": {
+   "space": 0.7,
+   "night": 0.6,
+   "zodiac": 1
+  },
+  "moods": {
+   "dark": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "hue": {
+   "deg": 260,
+   "strength": 0.3
+  }
+ },
+ "socialist": {
+  "meta_data": {
+   "label": "Socialist",
+   "label_sr": "Socijalisti\u010dka",
+   "type": "unipolar",
+   "group": "politics",
+   "order": 12
+  },
+  "layout": {
+   "unicolor": 0.7,
+   "bicolor_diagonal_left": 0.1,
+   "bicolor_diagonal_right": 0.4,
+   "sunburst": 0.1,
+   "tricolor_horizontal": 0.2
+  },
+  "colors": {
+   "red": 1,
+   "black": 0.3,
+   "white": 0.2
+  },
+  "symbols": {
+   "socialism": 1,
+   "communism": 1
+  },
+  "layout_tags": {
+   "socialist": 1,
+   "avantgarde": 0.6,
+   "stars": 0.5
+  },
+  "direct_targets": {
+   "heraldry_chance": 0.2,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_styles": {
+   "emblem": 1,
+   "crowned": -1
+  },
+  "heraldry_charges": {
+   "agriculture": 0.8,
+   "star": 0.7
+  }
+ },
+ "serbian": {
+  "meta_data": {
+   "label": "Serbian",
+   "label_sr": "Srpska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 13
+  },
+  "layout": {
+   "tricolor_horizontal": 1,
+   "bicolor_horizontal": 0.3,
+   "tricolor_vertical": 0.25
+  },
+  "colors": {
+   "red": 1,
+   "white": 1,
+   "blue": 1
+  },
+  "symbols": {
+   "serbian": 1,
+   "yugoslav": 0.5
+  },
+  "layout_tags": {
+   "tricolor": 0.6,
+   "heraldic": 0.08
+  },
+  "sequences": {
+   "serbian": 1
+  },
+  "direct_targets": {
+   "heraldry_chance": 0.45,
+   "sequence_chance": 0.3,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.3333,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_styles": {
+   "crowned": 1,
+   "full": 0.6
+  },
+  "heraldry_tinctures": {
+   "gules": 1,
+   "argent": 1
+  },
+  "heraldry_charges": {
+   "two_headed_eagle": 1,
+   "cross": 0.6
+  },
+  "particular_colors": {
+   "persian_red": 1,
+   "dark_midnight_blue": 1,
+   "white": 0.7
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "belgrade": {
+  "meta_data": {
+   "label": "Belgrade",
+   "label_sr": "Beogradska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 14
+  },
+  "direct_rules": {
+   "symbol_chance": 1
+  },
+  "symbols": {
+   "belgrade": 1
+  },
+  "direct_targets": {
+   "heraldry_chance": 0.25,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_styles": {
+   "civic": 1
+  },
+  "heraldry_charges": {
+   "castle": 0.8,
+   "maritime": 0.4
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "croatian": {
+  "meta_data": {
+   "label": "Croatian",
+   "label_sr": "Hrvatska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 15
+  },
+  "layout": {
+   "tricolor_horizontal": 1,
+   "bicolor_horizontal": 0.3,
+   "checkered": 1
+  },
+  "colors": {
+   "red": 1,
+   "white": 1,
+   "blue": 1
+  },
+  "symbols": {
+   "croatian": 1,
+   "yugoslav": 0.5
+  },
+  "layout_tags": {
+   "croatian": 1,
+   "tricolor": 0.6
+  },
+  "direct_targets": {
+   "heraldry_chance": 0.3,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.3333,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_styles": {
+   "crowned": 0.6,
+   "shield": 0.6
+  },
+  "heraldry_tinctures": {
+   "gules": 1,
+   "argent": 1
+  },
+  "heraldry_divisions": {
+   "chequy": 1
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "south_american": {
+  "meta_data": {
+   "label": "South American",
+   "label_sr": "Latinoameri\u010dka",
+   "type": "unipolar",
+   "group": "region",
+   "order": 16
+  },
+  "layout": {
+   "tricolor_horizontal": 0.9,
+   "diamond": 0.9,
+   "stripes_horizontal": 0.5,
+   "checkered": 0.2,
+   "rising_disc": 0.4
+  },
+  "colors": {
+   "red": 1,
+   "yellow": 1,
+   "blue": 1,
+   "white": 1
+  },
+  "symbols": {
+   "south_american": 1,
+   "hispanic": 1
+  },
+  "direct_rules": {
+   "alternating_colors_chance": 0.6
+  },
+  "layout_tags": {
+   "south_american": 1,
+   "andean": 0.6,
+   "sun": 0.4
+  },
+  "sequences": {
+   "wiphala7": 0.5
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_charges": {
+   "sun": 0.6,
+   "bird": 0.4
+  }
+ },
+ "love": {
+  "meta_data": {
+   "label": "Love",
+   "label_sr": "Ljubavna",
+   "type": "unipolar",
+   "group": "mood",
+   "order": 17
+  },
+  "direct_rules": {
+   "symbol_chance": 1
+  },
+  "symbols": {
+   "love": 1,
+   "heart": 1,
+   "flower": 0.4,
+   "kawaii": 0.3
+  },
+  "colors": {
+   "pink": 1,
+   "red": 0.8
+  },
+  "moods": {
+   "pastel": 0.5
+  },
+  "direct_targets": {
+   "mood_chance": 0.525
+  },
+  "heraldry_tinctures": {
+   "rose": 1,
+   "gules": 0.6
+  },
+  "heraldry_charges": {
+   "love": 1,
+   "bird": 0.3
+  }
+ },
+ "student": {
+  "meta_data": {
+   "label": "Student",
+   "label_sr": "Studentska",
+   "type": "unipolar",
+   "group": "culture",
+   "order": 18
+  },
+  "direct_rules": {
+   "symbol_chance": 1
+  },
+  "symbols": {
+   "student": 1
+  },
+  "layout_tags": {
+   "punk": 0.3,
+   "modern": 0.3
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_styles": {
+   "seal": 0.8
+  }
+ },
+ "scandinavian": {
+  "meta_data": {
+   "label": "Nordic",
+   "label_sr": "Nordijska",
+   "type": "unipolar",
+   "group": "region",
+   "order": 19
+  },
+  "layout": {
+   "nordic_cross": 1,
+   "cross": 0.5,
+   "saltire": 0.5,
+   "unicolor": 0.4,
+   "canton_cross": 0.2
+  },
+  "colors": {
+   "blue": 1,
+   "white": 1,
+   "red": 1,
+   "yellow": 0.5,
+   "black": 0.5
+  },
+  "symbols": {
+   "nordic": 1
+  },
+  "layout_tags": {
+   "nordic_cross": 1,
+   "nordic": 1
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_charges": {
+   "lion": 0.4,
+   "deer": 0.4,
+   "bear": 0.3,
+   "nordic": 0.5
+  }
+ },
+ "antivax": {
+  "meta_data": {
+   "label": "Antivax",
+   "label_sr": "Antivakserska",
+   "type": "unipolar",
+   "group": "politics",
+   "order": 20
+  },
+  "symbols": {
+   "antivax": 1,
+   "covid": 1
+  },
+  "direct_rules": {
+   "symbol_chance": 1
+  },
+  "layout_tags": {
+   "digital": 0.3,
+   "chaotic": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  }
+ },
+ "pirate": {
+  "meta_data": {
+   "label": "Pirate",
+   "label_sr": "Gusarska",
+   "type": "unipolar",
+   "group": "culture",
+   "order": 21
+  },
+  "colors": {
+   "black": 1,
+   "white": 1,
+   "red": -1,
+   "orange": -1,
+   "yellow": -1,
+   "pink": -1,
+   "blue": -1,
+   "green": -1,
+   "purple": -1
+  },
+  "layout": {
+   "unicolor": 1
+  },
+  "symbols": {
+   "pirate": 1
+  },
+  "direct_rules": {
+   "symbol_chance": 1
+  },
+  "layout_tags": {
+   "shape": 0.6,
+   "maritime": 0.6
+  },
+  "moods": {
+   "dark": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  }
+ },
+ "arab": {
+  "meta_data": {
+   "label": "Arab",
+   "label_sr": "Arapska",
+   "type": "unipolar",
+   "group": "region",
+   "order": 22
+  },
+  "colors": {
+   "green": 1,
+   "white": 1,
+   "red": 1,
+   "black": 1
+  },
+  "layout": {
+   "unicolor": 1,
+   "chevron": 1,
+   "tricolor_horizontal": 1,
+   "hoist_band_tricolor": 1,
+   "serrated_hoist": 0.6
+  },
+  "symbols": {
+   "islam": 0.8,
+   "arab": 1
+  },
+  "layout_tags": {
+   "arab": 1
+  },
+  "sequences": {
+   "pan_arab": 1
+  },
+  "direct_targets": {
+   "sequence_chance": 0.5,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_charges": {
+   "bird": 0.5,
+   "islam": 0.4
+  }
+ },
+ "eco": {
+  "meta_data": {
+   "label": "Eco",
+   "label_sr": "Ekolo\u0161ka",
+   "type": "unipolar",
+   "group": "politics",
+   "order": 23
+  },
+  "layout": {
+   "unicolor": 0.6
+  },
+  "colors": {
+   "green": 1,
+   "yellow": 0.5
+  },
+  "symbols": {
+   "eco": 1
+  },
+  "layout_tags": {
+   "nature": 0.8,
+   "organic": 0.6,
+   "landscape": 0.6
+  },
+  "moods": {
+   "earth": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "vert": 1,
+   "brunatre": 0.4
+  },
+  "heraldry_charges": {
+   "tree": 1,
+   "flower": 0.5
+  },
+  "hue": {
+   "deg": 110,
+   "strength": 0.4
+  }
+ },
+ "yugoslav": {
+  "meta_data": {
+   "label": "Yugoslav",
+   "label_sr": "Jugoslovenska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 24
+  },
+  "layout": {
+   "unicolor": 0.8,
+   "sunburst": 0.2,
+   "tricolor_horizontal": 1
+  },
+  "colors": {
+   "red": 1,
+   "blue": 1,
+   "white": 1,
+   "yellow": 0.2
+  },
+  "symbols": {
+   "yugoslav": 1,
+   "socialism": 0.6,
+   "communism": 0.5,
+   "balkan": 0.3,
+   "star": 0.6
+  },
+  "layout_tags": {
+   "tricolor": 0.7,
+   "stars": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.3333,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_styles": {
+   "emblem": 1
+  },
+  "heraldry_charges": {
+   "socialism": 0.6
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "hindu": {
+  "meta_data": {
+   "label": "Hindu",
+   "label_sr": "Indijska",
+   "type": "unipolar",
+   "group": "region",
+   "order": 25
+  },
+  "layout": {
+   "unicolor": 0.5,
+   "tricolor_horizontal": 0.5,
+   "spanish_fess": 0.3
+  },
+  "colors": {
+   "orange": 0.6,
+   "red": 0.5,
+   "yellow": 1,
+   "white": 0.3
+  },
+  "symbols": {
+   "hindu": 1,
+   "buddhism": 1
+  },
+  "layout_tags": {
+   "tricolor": 0.4,
+   "round": 0.4
+  },
+  "moods": {
+   "jewel": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_charges": {
+   "peacock": 0.8,
+   "elephant": 0.6
+  }
+ },
+ "east_asian": {
+  "meta_data": {
+   "label": "East Asian",
+   "label_sr": "Isto\u010dnoazijska",
+   "type": "unipolar",
+   "group": "region",
+   "order": 26
+  },
+  "layout": {
+   "unicolor": 0.5,
+   "sunburst": 0.5,
+   "disc": 1
+  },
+  "colors": {
+   "orange": 1,
+   "red": 1,
+   "white": 1,
+   "black": 0.3,
+   "blue": 0.9
+  },
+  "symbols": {
+   "buddhism": 1,
+   "east_asian": 1,
+   "chinese": 1
+  },
+  "layout_tags": {
+   "east_asian": 1,
+   "round": 0.4,
+   "minimal": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_charges": {
+   "dragon": 0.5,
+   "crane": 0.6,
+   "bird": 0.3
+  }
+ },
+ "libertarian": {
+  "meta_data": {
+   "label": "Libertarian",
+   "label_sr": "Libertarijanska",
+   "type": "unipolar",
+   "group": "politics",
+   "order": 27
+  },
+  "layout": {
+   "unicolor": 1,
+   "bicolor_diagonal_left": 1,
+   "bicolor_diagonal_right": 1,
+   "bend_left": 0.2,
+   "bend_right": 0.2
+  },
+  "colors": {
+   "yellow": 1,
+   "black": 1
+  },
+  "symbols": {
+   "libertarian": 1,
+   "liberal": 0.8,
+   "anarchism": 0.8,
+   "pirate": 0.7,
+   "crypto": 0.8
+  },
+  "direct_rules": {
+   "symbol_chance": 0.75
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_styles": {
+   "flat": 0.5
+  },
+  "heraldry_charges": {
+   "snake": 0.8,
+   "eagle": 0.4
+  }
+ },
+ "balkan": {
+  "meta_data": {
+   "label": "Balkan",
+   "label_sr": "Balkanska",
+   "type": "unipolar",
+   "group": "region",
+   "order": 28
+  },
+  "layout": {
+   "tricolor_horizontal": 1,
+   "unicolor": 1,
+   "bosnian": 0.7,
+   "quadrisection": 0.8,
+   "sunburst": 0.5,
+   "stripes_horizontal": 0.5,
+   "bicolor_diagonal_left": 1,
+   "bicolor_diagonal_right": 1,
+   "zigzag_division": 0.3
+  },
+  "colors": {
+   "red": 1,
+   "white": 1,
+   "blue": 1,
+   "yellow": 1,
+   "black": 0.5
+  },
+  "symbols": {
+   "balkan": 1,
+   "yugoslav": 1,
+   "star": 1
+  },
+  "direct_rules": {
+   "symbol_chance": 0.8
+  },
+  "layout_tags": {
+   "balkan": 1,
+   "tricolor": 0.6,
+   "heraldic": 0.3
+  },
+  "direct_targets": {
+   "heraldry_chance": 0.2,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_charges": {
+   "two_headed_eagle": 0.8,
+   "lion": 0.5
+  }
+ },
+ "incel": {
+  "meta_data": {
+   "label": "Incel",
+   "label_sr": "Inselska",
+   "type": "unipolar",
+   "group": "politics",
+   "order": 29
+  },
+  "colors": {
+   "black": 1,
+   "white": 1,
+   "gray": 1,
+   "red": -1,
+   "orange": -1,
+   "yellow": -1,
+   "pink": -1,
+   "blue": -1,
+   "green": -1,
+   "purple": -1
+  },
+  "layout": {
+   "unicolor": 1,
+   "stripes_vertical": 0.9,
+   "tricolor_vertical": 1,
+   "stripes_horizontal": 0.3
+  },
+  "symbols": {
+   "incel": 1,
+   "memetic": 0.5
+  },
+  "direct_rules": {
+   "symbol_chance": 1,
+   "alternating_colors_chance": 0.1
+  },
+  "moods": {
+   "mono": 0.5
+  },
+  "direct_targets": {
+   "saturation_level": 0.1,
+   "mood_chance": 0.525,
+   "off_palette": 0.03,
+   "wild_color": 0.0
+  }
+ },
+ "bosnian": {
+  "meta_data": {
+   "label": "Bosnian",
+   "label_sr": "Bosanska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 30
+  },
+  "layout": {
+   "bosnian": 1
+  },
+  "colors": {
+   "blue": 1,
+   "yellow": 1,
+   "white": 1,
+   "green": 0.4,
+   "red": 0.4
+  },
+  "symbols": {
+   "bosnian": 1,
+   "balkan": 0.5,
+   "yugoslav": 0.5,
+   "star": 1
+  },
+  "layout_tags": {
+   "bosnian": 1,
+   "diagonal": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.3333,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_tinctures": {
+   "azure": 0.6,
+   "argent": 0.8,
+   "or": 0.3
+  },
+  "heraldry_charges": {
+   "fleur": 1,
+   "lily": 1
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "american": {
+  "meta_data": {
+   "label": "American",
+   "label_sr": "Ameri\u010dka",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 31
+  },
+  "layout": {
+   "american": 1,
+   "stripes_horizontal": 0.5
+  },
+  "colors": {
+   "red": 1,
+   "white": 1,
+   "blue": 1
+  },
+  "symbols": {
+   "american": 1,
+   "star": 1,
+   "corporate": 1,
+   "capitalism": 1,
+   "south_american": 0.5,
+   "hispanic": 0.5
+  },
+  "direct_rules": {
+   "symbol_chance": 0.8
+  },
+  "layout_tags": {
+   "us": 1,
+   "stars": 0.6,
+   "canton": 0.6
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.3333,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_tinctures": {
+   "azure": 0.6,
+   "gules": 0.7,
+   "argent": 0.7
+  },
+  "heraldry_charges": {
+   "eagle": 1,
+   "star": 0.6
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "meme": {
+  "meta_data": {
+   "label": "Meme",
+   "label_sr": "Internet-mimovska",
+   "type": "unipolar",
+   "group": "culture",
+   "order": 32
+  },
+  "direct_rules": {
+   "symbol_chance": 1
+  },
+  "symbols": {
+   "memetic": 1,
+   "internet": 1,
+   "meme": 1,
+   "fun": 1
+  },
+  "layout_tags": {
+   "weird": 0.8,
+   "playful": 0.6,
+   "digital": 0.4
+  },
+  "moods": {
+   "neon": 0.4
+  },
+  "direct_targets": {
+   "wild_color": 0.15,
+   "off_palette": 0.03,
+   "mood_chance": 0.04
+  }
+ },
+ "sport": {
+  "meta_data": {
+   "label": "Sport",
+   "label_sr": "Sportska",
+   "type": "unipolar",
+   "group": "culture",
+   "order": 33
+  },
+  "layout": {
+   "checkered": 0.5,
+   "diagonal_stripes": 0.6,
+   "quarterly": 0.4,
+   "stripes_vertical": 0.3
+  },
+  "symbols": {
+   "sport": 1,
+   "victory": 0.6,
+   "game": 0.4
+  },
+  "direct_rules": {
+   "symbol_chance": 0.9
+  },
+  "layout_tags": {
+   "sport": 1,
+   "dynamic": 0.5,
+   "diagonal": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_styles": {
+   "flat": 0.5
+  }
+ },
+ "maritime": {
+  "meta_data": {
+   "label": "Maritime",
+   "label_sr": "Pomorska",
+   "type": "unipolar",
+   "group": "nature",
+   "order": 34
+  },
+  "layout": {
+   "wavy_stripes": 1,
+   "rising_disc": 0.4,
+   "stripes_horizontal": 0.3,
+   "nordic_cross": 0.2
+  },
+  "colors": {
+   "blue": 1,
+   "white": 0.7,
+   "red": 0.3
+  },
+  "symbols": {
+   "maritime": 1,
+   "sailor": 1,
+   "water": 0.7
+  },
+  "direct_rules": {
+   "symbol_chance": 0.8
+  },
+  "layout_tags": {
+   "maritime": 1,
+   "wavy": 0.7,
+   "shape": 0.4
+  },
+  "heraldry_tinctures": {
+   "azure": 0.6,
+   "argent": 0.6
+  },
+  "heraldry_charges": {
+   "maritime": 1,
+   "fish": 0.6
+  }
+ },
+ "science": {
+  "meta_data": {
+   "label": "Science & tech",
+   "label_sr": "Nau\u010dno-tehnolo\u0161ka",
+   "type": "unipolar",
+   "group": "culture",
+   "order": 35
+  },
+  "layout": {
+   "concentric_circles": 0.6,
+   "nested_rectangles": 0.4,
+   "polka_dots": 0.3,
+   "disc": 0.3
+  },
+  "symbols": {
+   "science": 1,
+   "tech": 1,
+   "space": 0.6,
+   "digital": 0.5,
+   "ai": 0.5
+  },
+  "direct_rules": {
+   "symbol_chance": 0.9
+  },
+  "layout_tags": {
+   "science": 1,
+   "geometric": 0.5
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_styles": {
+   "seal": 0.6
+  }
+ },
+ "mythic": {
+  "meta_data": {
+   "label": "Mythic",
+   "label_sr": "Mitolo\u0161ka",
+   "type": "unipolar",
+   "group": "religion",
+   "order": 36
+  },
+  "layout": {
+   "rising_disc": 0.4,
+   "disc": 0.4,
+   "sunburst": 0.3,
+   "pile": 0.3
+  },
+  "colors": {
+   "purple": 0.6,
+   "black": 0.5,
+   "yellow": 0.5
+  },
+  "symbols": {
+   "mythology": 1,
+   "mystic": 1,
+   "pagan": 0.8,
+   "sacred": 0.6,
+   "moon": 0.5
+  },
+  "direct_rules": {
+   "symbol_chance": 0.9
+  },
+  "layout_tags": {
+   "mystic": 0.6,
+   "sun": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_styles": {
+   "full": 0.4
+  },
+  "heraldry_charges": {
+   "fantasy": 1,
+   "mythology": 1
+  }
+ },
+ "medieval": {
+  "meta_data": {
+   "label": "Medieval",
+   "label_sr": "Srednjovekovna",
+   "type": "unipolar",
+   "group": "era",
+   "order": 37
+  },
+  "layout": {
+   "quarterly": 1,
+   "per_saltire": 0.6,
+   "pile": 0.6,
+   "cross": 0.5,
+   "border": 0.4,
+   "canton_cross": 0.3
+  },
+  "colors": {
+   "red": 0.6,
+   "yellow": 0.6,
+   "white": 0.3,
+   "blue": 0.3
+  },
+  "symbols": {
+   "heraldic": 1,
+   "medieval": 1,
+   "royal": 0.7,
+   "monarchist": 0.4
+  },
+  "direct_rules": {
+   "symbol_chance": 0.9
+  },
+  "layout_tags": {
+   "heraldic": 1,
+   "medieval": 1,
+   "frame": 0.5,
+   "digital": -1
+  },
+  "direct_targets": {
+   "heraldry_chance": 0.4
+  },
+  "heraldry_styles": {
+   "full": 1,
+   "shield": 0.8,
+   "crowned": 0.6,
+   "flat": -1,
+   "emblem": -1
+  },
+  "heraldry_charges": {
+   "animal": 0.6,
+   "castle": 0.6,
+   "cross": 0.5
+  }
+ },
+ "folk": {
+  "meta_data": {
+   "label": "Folk",
+   "label_sr": "Folklorna",
+   "type": "unipolar",
+   "group": "culture",
+   "order": 38
+  },
+  "layout": {
+   "zigzag_division": 0.6,
+   "nested_rectangles": 0.5,
+   "lozenges": 0.5,
+   "fimbriated_tricolor": 0.3
+  },
+  "colors": {
+   "red": 1,
+   "black": 0.5,
+   "white": 0.5,
+   "yellow": 0.3
+  },
+  "symbols": {
+   "folk": 1,
+   "kilim": 1,
+   "embroidery": 1,
+   "ornament": 0.6
+  },
+  "direct_rules": {
+   "symbol_chance": 0.9
+  },
+  "layout_tags": {
+   "folk": 1,
+   "pattern": 0.5
+  },
+  "moods": {
+   "earth": 0.3
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_charges": {
+   "flower": 0.6,
+   "bird": 0.4
+  },
+  "heraldry_divisions": {
+   "lozengy": 0.5
+  }
+ },
+ "animal": {
+  "meta_data": {
+   "label": "Animal",
+   "label_sr": "\u017divotinjska",
+   "type": "unipolar",
+   "group": "nature",
+   "order": 39
+  },
+  "symbols": {
+   "animal": 1,
+   "bird": 0.7,
+   "insect": 0.5
+  },
+  "direct_rules": {
+   "symbol_chance": 1
+  },
+  "direct_targets": {
+   "heraldry_chance": 0.25
+  },
+  "heraldry_charges": {
+   "animal": 1
+  }
+ },
+ "geometric": {
+  "meta_data": {
+   "label": "Geometric",
+   "label_sr": "Geometrijska",
+   "type": "unipolar",
+   "group": "form",
+   "order": 40
+  },
+  "layout": {
+   "polka_dots": 0.6,
+   "concentric_circles": 0.6,
+   "nested_rectangles": 0.6,
+   "checkered": 0.5,
+   "diagonal_stripes": 0.4,
+   "nested_chevrons": 0.4
+  },
+  "symbols": {
+   "geometric": 1,
+   "pattern": 0.8,
+   "op_art": 0.7,
+   "fractal": 0.7
+  },
+  "layout_tags": {
+   "geometric": 1,
+   "pattern": 0.7,
+   "op_art": 0.8,
+   "organic": -0.7,
+   "landscape": -0.8
+  },
+  "heraldry_divisions": {
+   "chequy": 0.8,
+   "lozengy": 0.8,
+   "gyronny": 0.7
+  }
+ },
+ "feminist": {
+  "meta_data": {
+   "label": "Feminist",
+   "label_sr": "Feministi\u010dka",
+   "type": "unipolar",
+   "group": "politics",
+   "order": 41
+  },
+  "colors": {
+   "purple": 1,
+   "pink": 0.6,
+   "white": 0.3
+  },
+  "symbols": {
+   "feminist": 1,
+   "female": 1,
+   "lesbian": 0.3
+  },
+  "direct_rules": {
+   "symbol_chance": 0.9
+  },
+  "layout_tags": {
+   "round": 0.4
+  },
+  "moods": {
+   "pastel": 0.3
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "purpure": 1,
+   "argent": 0.5
+  }
+ },
+ "saturated": {
+  "meta_data": {
+   "label": "Muted/vivid",
+   "label_sr": "Bleda/jarka",
+   "type": "bipolar",
+   "group": "form",
+   "order": 42
+  },
+  "moods": {
+   "neon": 0.7,
+   "pastel": -0.4,
+   "earth": -0.6
+  },
+  "direct_targets": {
+   "saturation_level": 1.0,
+   "mood_chance": 0.615
+  },
+  "heraldry_tinctures": {
+   "cendree": -0.8,
+   "brunatre": -0.6
+  }
+ },
+ "symmetric": {
+  "meta_data": {
+   "label": "Asymmetric/symmetric",
+   "label_sr": "Asimetri\u010dna/simetri\u010dna",
+   "type": "bipolar",
+   "group": "form",
+   "order": 43
+  },
+  "layout_tags": {
+   "symmetric": 1,
+   "asymmetric": -1,
+   "diagonal": -0.5,
+   "canton": -0.6
+  },
+  "heraldry_divisions": {
+   "quarterly": 0.6,
+   "per_bend": -0.6,
+   "per_bend_sinister": -0.6
+  }
+ },
+ "dynamic": {
+  "meta_data": {
+   "label": "Static/dynamic",
+   "label_sr": "Stati\u010dna/dinami\u010dna",
+   "type": "bipolar",
+   "group": "form",
+   "order": 44
+  },
+  "layout_tags": {
+   "dynamic": 1,
+   "diagonal": 0.8,
+   "wavy": 0.6,
+   "calm": -1,
+   "stripes_h": -0.3
+  },
+  "heraldry_divisions": {
+   "per_bend": 0.6,
+   "bendy": 0.6,
+   "plain": -0.4
+  }
+ },
+ "modern": {
+  "meta_data": {
+   "label": "Traditional/modern",
+   "label_sr": "Tradicionalna/moderna",
+   "type": "bipolar",
+   "group": "form",
+   "order": 45
+  },
+  "layout_tags": {
+   "modern": 1,
+   "digital": 0.6,
+   "art": 0.6,
+   "traditional": -1,
+   "heraldic": -0.6,
+   "tier_original": -0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.5,
+   "heraldry_chance": 0.02
+  },
+  "heraldry_styles": {
+   "flat": 1,
+   "full": -1,
+   "crowned": -0.8
+  }
+ },
+ "angular": {
+  "meta_data": {
+   "label": "Round/sharp",
+   "label_sr": "Obla/o\u0161tra",
+   "type": "bipolar",
+   "group": "form",
+   "order": 46
+  },
+  "layout_tags": {
+   "angular": 1,
+   "triangle": 0.7,
+   "round": -1,
+   "wavy": -0.7
+  },
+  "heraldry_divisions": {
+   "per_chevron": 0.5,
+   "gyronny": 0.5
+  },
+  "heraldry_ordinaries": {
+   "chevron": 0.6,
+   "pile": 0.6
+  }
+ },
+ "vertical": {
+  "meta_data": {
+   "label": "Horizontal/vertical",
+   "label_sr": "Vodoravna/uspravna",
+   "type": "bipolar",
+   "group": "form",
+   "order": 47
+  },
+  "layout_tags": {
+   "stripes_v": 1,
+   "stripes_h": -1
+  },
+  "heraldry_divisions": {
+   "per_pale": 1,
+   "paly": 0.8,
+   "per_fess": -1,
+   "barry": -0.8
+  },
+  "heraldry_ordinaries": {
+   "pale": 0.8,
+   "fess": -0.8
+  }
+ },
+ "many_colors": {
+  "meta_data": {
+   "label": "Few/many colors",
+   "label_sr": "Sa malo/mnogo boja",
+   "type": "bipolar",
+   "group": "form",
+   "order": 48
+  },
+  "layout_tags": {
+   "many_colors": 1,
+   "minimal": -0.6
+  },
+  "direct_targets": {
+   "color_budget": 1.0
+  },
+  "heraldry_divisions": {
+   "tierced_pale": 0.5,
+   "tierced_fess": 0.5
+  }
+ },
+ "tincture": {
+  "meta_data": {
+   "label": "Free/heraldically strict",
+   "label_sr": "Slobodna/heraldi\u010dki pravilna",
+   "type": "bipolar",
+   "group": "form",
+   "order": 49
+  },
+  "direct_targets": {
+   "tincture_rule": 1.0,
+   "heraldic_tincture_rule": 1.0,
+   "wild_color": 0.0
+  }
+ },
+ "heraldic": {
+  "meta_data": {
+   "label": "No coat of arms/coat of arms",
+   "label_sr": "Bez grba/sa grbom",
+   "type": "bipolar",
+   "group": "form",
+   "order": 50
+  },
+  "layout_tags": {
+   "heraldic": 0.6,
+   "frame": 0.3
+  },
+  "direct_targets": {
+   "heraldry_chance": 0.85,
+   "symbol_chance": 0.9
+  }
+ },
+ "ironic": {
+  "meta_data": {
+   "label": "Serious/ironic",
+   "label_sr": "Ozbiljna/ironi\u010dna",
+   "type": "bipolar",
+   "group": "form",
+   "order": 51
+  },
+  "layout_tags": {
+   "weird": 1,
+   "playful": 0.8,
+   "solemn": -0.8
+  },
+  "symbols": {
+   "meme": 0.8,
+   "fun": 0.8,
+   "ironic": 1,
+   "internet": 0.4
+  },
+  "moods": {
+   "neon": 0.4
+  },
+  "direct_targets": {
+   "wild_color": 0.2
+  },
+  "heraldry_styles": {
+   "flat": 0.6
+  }
+ },
+ "joyful": {
+  "meta_data": {
+   "label": "Joyful",
+   "label_sr": "Radosna",
+   "type": "unipolar",
+   "group": "mood",
+   "order": 52
+  },
+  "colors": {
+   "yellow": 1,
+   "orange": 0.8,
+   "light_blue": 0.6,
+   "pink": 0.5,
+   "black": -0.6,
+   "gray": -0.8,
+   "brown": -0.5
+  },
+  "layout_tags": {
+   "round": 0.6,
+   "sun": 0.8,
+   "playful": 0.6
+  },
+  "symbols": {
+   "joyful": 1,
+   "sun": 0.6,
+   "flower": 0.5,
+   "heart": 0.3
+  },
+  "moods": {
+   "analogous": 0.5,
+   "pastel": 0.3
+  },
+  "direct_targets": {
+   "lightness_level": 0.7,
+   "saturation_level": 0.75,
+   "mood_chance": 0.525
+  },
+  "heraldry_tinctures": {
+   "or": 0.6,
+   "celeste": 0.6,
+   "sable": -0.8
+  }
+ },
+ "melancholic": {
+  "meta_data": {
+   "label": "Melancholic",
+   "label_sr": "Melanholi\u010dna",
+   "type": "unipolar",
+   "group": "mood",
+   "order": 53
+  },
+  "colors": {
+   "blue": 0.8,
+   "gray": 1,
+   "light_blue": 0.5,
+   "purple": 0.4,
+   "yellow": -0.6,
+   "orange": -0.7
+  },
+  "layout_tags": {
+   "calm": 0.6,
+   "stripes_h": 0.4,
+   "night": 0.6
+  },
+  "symbols": {
+   "melancholic": 1,
+   "moon": 0.6,
+   "weather": 0.4
+  },
+  "moods": {
+   "vintage": 0.8,
+   "mono": 0.4
+  },
+  "direct_targets": {
+   "saturation_level": 0.25,
+   "lightness_level": 0.4,
+   "mood_chance": 0.66
+  },
+  "heraldry_tinctures": {
+   "azure": 0.5,
+   "cendree": 1,
+   "sable": 0.4
+  },
+  "hue": {
+   "deg": 220,
+   "strength": 0.5
+  }
+ },
+ "angry": {
+  "meta_data": {
+   "label": "Angry",
+   "label_sr": "Besna",
+   "type": "unipolar",
+   "group": "mood",
+   "order": 54
+  },
+  "colors": {
+   "red": 1,
+   "black": 1,
+   "orange": 0.5,
+   "pink": -0.7,
+   "light_blue": -0.7
+  },
+  "layout_tags": {
+   "angular": 1,
+   "diagonal": 0.8,
+   "militant": 0.6,
+   "angry": 1,
+   "round": -0.6
+  },
+  "symbols": {
+   "angry": 1,
+   "lightning": 0.7,
+   "fire": 0.7,
+   "skull": 0.4
+  },
+  "moods": {
+   "complementary": 0.5
+  },
+  "direct_targets": {
+   "saturation_level": 0.9,
+   "lightness_level": 0.3,
+   "mood_chance": 0.525
+  },
+  "heraldry_tinctures": {
+   "gules": 1,
+   "sable": 1
+  },
+  "heraldry_charges": {
+   "weapon": 0.6,
+   "lion": 0.4
+  },
+  "hue": {
+   "deg": 0,
+   "strength": 0.6
+  }
+ },
+ "serene": {
+  "meta_data": {
+   "label": "Serene",
+   "label_sr": "Spokojna",
+   "type": "unipolar",
+   "group": "mood",
+   "order": 55
+  },
+  "colors": {
+   "light_blue": 1,
+   "turquoise": 0.8,
+   "white": 0.6,
+   "green": 0.5,
+   "red": -0.6,
+   "black": -0.6
+  },
+  "layout_tags": {
+   "calm": 1,
+   "wavy": 0.4,
+   "minimal": 0.6,
+   "angular": -0.6,
+   "chaotic": -1
+  },
+  "symbols": {
+   "serene": 1,
+   "tao": 0.4,
+   "flower": 0.3
+  },
+  "moods": {
+   "analogous": 0.7,
+   "pastel": 0.4
+  },
+  "direct_targets": {
+   "saturation_level": 0.4,
+   "lightness_level": 0.65,
+   "color_budget": 0.25,
+   "mood_chance": 0.615
+  },
+  "heraldry_tinctures": {
+   "celeste": 1,
+   "argent": 0.6
+  },
+  "hue": {
+   "deg": 190,
+   "strength": 0.5
+  }
+ },
+ "nostalgic": {
+  "meta_data": {
+   "label": "Nostalgic",
+   "label_sr": "Nostalgi\u010dna",
+   "type": "unipolar",
+   "group": "mood",
+   "order": 56
+  },
+  "colors": {
+   "cream": 1,
+   "brown": 0.6,
+   "maroon": 0.6,
+   "olive": 0.5,
+   "turquoise": 0.3
+  },
+  "layout_tags": {
+   "retro": 1,
+   "traditional": 0.5,
+   "nostalgic": 1,
+   "sun": 0.3
+  },
+  "symbols": {
+   "nostalgic": 1,
+   "retro": 0.8,
+   "folk": 0.3
+  },
+  "moods": {
+   "vintage": 1,
+   "earth": 0.5
+  },
+  "direct_targets": {
+   "saturation_level": 0.35,
+   "mood_chance": 0.75
+  },
+  "heraldry_tinctures": {
+   "brunatre": 0.6,
+   "murrey": 0.5
+  }
+ },
+ "dreamy": {
+  "meta_data": {
+   "label": "Dreamy",
+   "label_sr": "Sanjiva",
+   "type": "unipolar",
+   "group": "mood",
+   "order": 57
+  },
+  "colors": {
+   "light_blue": 0.8,
+   "pink": 0.8,
+   "purple": 0.7,
+   "cream": 0.4,
+   "black": -0.5
+  },
+  "layout_tags": {
+   "dreamy": 1,
+   "round": 0.6,
+   "wavy": 0.5,
+   "gradient": 0.4
+  },
+  "symbols": {
+   "dreamy": 1,
+   "moon": 0.5,
+   "star": 0.4
+  },
+  "moods": {
+   "pastel": 1
+  },
+  "direct_targets": {
+   "lightness_level": 0.75,
+   "saturation_level": 0.45,
+   "mood_chance": 0.75
+  },
+  "heraldry_tinctures": {
+   "celeste": 0.8,
+   "rose": 0.8
+  },
+  "hue": {
+   "deg": 280,
+   "strength": 0.4
+  }
+ },
+ "mystic": {
+  "meta_data": {
+   "label": "Mystical",
+   "label_sr": "Misti\u010dna",
+   "type": "unipolar",
+   "group": "mood",
+   "order": 58
+  },
+  "colors": {
+   "purple": 1,
+   "black": 0.7,
+   "gold": 0.8,
+   "maroon": 0.4
+  },
+  "layout_tags": {
+   "mystic": 1,
+   "night": 0.7,
+   "round": 0.4,
+   "space": 0.4
+  },
+  "symbols": {
+   "mystic": 1,
+   "occult": 0.7,
+   "eye": 0.6,
+   "moon": 0.5,
+   "mandala": 0.5
+  },
+  "moods": {
+   "dark": 0.6,
+   "jewel": 0.6
+  },
+  "direct_targets": {
+   "lightness_level": 0.3,
+   "mood_chance": 0.57
+  },
+  "heraldry_tinctures": {
+   "purpure": 1,
+   "sable": 0.6,
+   "or": 0.4
+  },
+  "heraldry_charges": {
+   "mythology": 0.6,
+   "snake": 0.5
+  },
+  "hue": {
+   "deg": 275,
+   "strength": 0.5
+  }
+ },
+ "solemn": {
+  "meta_data": {
+   "label": "Solemn",
+   "label_sr": "Sve\u010dana",
+   "type": "unipolar",
+   "group": "mood",
+   "order": 59
+  },
+  "colors": {
+   "maroon": 0.8,
+   "gold": 1,
+   "white": 0.7,
+   "blue": 0.5,
+   "pink": -0.6,
+   "orange": -0.5
+  },
+  "layout_tags": {
+   "solemn": 1,
+   "frame": 0.8,
+   "heraldic": 0.7,
+   "symmetric": 0.6,
+   "playful": -0.8,
+   "weird": -1
+  },
+  "symbols": {
+   "solemn": 1,
+   "wreath": 0.7,
+   "crown": 0.6,
+   "civic": 0.5
+  },
+  "moods": {
+   "jewel": 0.5,
+   "neon": -1
+  },
+  "direct_targets": {
+   "heraldry_chance": 0.3,
+   "tincture_rule": 0.9,
+   "mood_chance": 0.525
+  },
+  "heraldry_styles": {
+   "full": 1,
+   "crowned": 0.8,
+   "seal": 0.5,
+   "flat": -1
+  },
+  "heraldry_tinctures": {
+   "or": 0.6,
+   "murrey": 0.8,
+   "argent": 0.5
+  }
+ },
+ "playful": {
+  "meta_data": {
+   "label": "Playful",
+   "label_sr": "Razigrana",
+   "type": "unipolar",
+   "group": "mood",
+   "order": 60
+  },
+  "colors": {
+   "yellow": 0.8,
+   "pink": 0.8,
+   "turquoise": 0.8,
+   "orange": 0.7,
+   "gray": -0.8
+  },
+  "layout_tags": {
+   "playful": 1,
+   "weird": 0.6,
+   "round": 0.5,
+   "many_colors": 0.5,
+   "solemn": -1
+  },
+  "symbols": {
+   "playful": 1,
+   "fun": 0.8,
+   "kawaii": 0.5,
+   "game": 0.4
+  },
+  "moods": {
+   "neon": 0.4,
+   "complementary": 0.4
+  },
+  "direct_targets": {
+   "color_budget": 0.8,
+   "saturation_level": 0.8,
+   "wild_color": 0.08
+  },
+  "heraldry_styles": {
+   "flat": 0.6,
+   "full": -0.4
+  }
+ },
+ "militant": {
+  "meta_data": {
+   "label": "Militant",
+   "label_sr": "Ratoborna",
+   "type": "unipolar",
+   "group": "mood",
+   "order": 61
+  },
+  "colors": {
+   "red": 0.8,
+   "black": 0.8,
+   "olive": 1,
+   "brown": 0.4,
+   "pink": -1,
+   "light_blue": -0.6
+  },
+  "layout_tags": {
+   "militant": 1,
+   "angular": 0.7,
+   "stars": 0.5,
+   "playful": -0.8
+  },
+  "symbols": {
+   "militant": 1,
+   "weapon": 0.8,
+   "eagle": 0.5,
+   "star": 0.4
+  },
+  "moods": {
+   "earth": 0.4
+  },
+  "direct_targets": {
+   "heraldry_chance": 0.25
+  },
+  "heraldry_styles": {
+   "emblem": 0.6,
+   "shield": 0.5
+  },
+  "heraldry_tinctures": {
+   "gules": 0.6,
+   "sable": 0.7,
+   "vert": 0.4
+  },
+  "heraldry_charges": {
+   "weapon": 1,
+   "lion": 0.6,
+   "eagle": 0.6,
+   "wolf": 0.4
+  }
+ },
+ "anxious": {
+  "meta_data": {
+   "label": "Anxious",
+   "label_sr": "Anksiozna",
+   "type": "unipolar",
+   "group": "mood",
+   "order": 62
+  },
+  "colors": {
+   "gray": 0.8,
+   "olive": 0.5,
+   "purple": 0.5,
+   "yellow": 0.4
+  },
+  "layout_tags": {
+   "chaotic": 1,
+   "digital": 0.6,
+   "op_art": 0.8,
+   "weird": 0.5,
+   "calm": -0.6
+  },
+  "symbols": {
+   "anxious": 1,
+   "eye": 0.6,
+   "spiral": 0.6,
+   "surveillance": 0.5
+  },
+  "moods": {
+   "complementary": 0.4,
+   "mono": 0.3
+  },
+  "direct_targets": {
+   "saturation_level": 0.35,
+   "wild_color": 0.1,
+   "tincture_rule": 0.3
+  }
+ },
+ "proud": {
+  "meta_data": {
+   "label": "Proud",
+   "label_sr": "Ponosna",
+   "type": "unipolar",
+   "group": "mood",
+   "order": 63
+  },
+  "colors": {
+   "red": 0.7,
+   "gold": 0.8,
+   "blue": 0.5,
+   "white": 0.5
+  },
+  "layout_tags": {
+   "heraldic": 0.6,
+   "stars": 0.5,
+   "sun": 0.5,
+   "symmetric": 0.4
+  },
+  "symbols": {
+   "proud": 1,
+   "eagle": 0.6,
+   "lion": 0.6,
+   "crown": 0.5,
+   "trophy": 0.5
+  },
+  "moods": {
+   "jewel": 0.4
+  },
+  "direct_targets": {
+   "heraldry_chance": 0.3,
+   "saturation_level": 0.8
+  },
+  "heraldry_styles": {
+   "full": 0.8,
+   "crowned": 0.8
+  },
+  "heraldry_charges": {
+   "lion": 1,
+   "eagle": 1
+  }
+ },
+ "bored": {
+  "meta_data": {
+   "label": "Bored",
+   "label_sr": "Dosadna",
+   "type": "unipolar",
+   "group": "mood",
+   "order": 64
+  },
+  "colors": {
+   "gray": 1,
+   "white": 0.6,
+   "cream": 0.6,
+   "blue": 0.3,
+   "pink": -0.6,
+   "orange": -0.6
+  },
+  "layout_tags": {
+   "minimal": 1,
+   "simple": 1,
+   "stripes": 0.5,
+   "complex": -1,
+   "chaotic": -1
+  },
+  "symbols": {
+   "bored": 1,
+   "corporate": 0.6,
+   "geometric": 0.3
+  },
+  "moods": {
+   "mono": 0.6
+  },
+  "direct_targets": {
+   "saturation_level": 0.15,
+   "color_budget": 0.1,
+   "symbol_chance": 0.2,
+   "complexity": 0.15,
+   "mood_chance": 0.57
+  },
+  "heraldry_styles": {
+   "flat": 1
+  },
+  "heraldry_tinctures": {
+   "cendree": 1,
+   "argent": 0.5
+  }
+ },
+ "slovenian": {
+  "meta_data": {
+   "label": "Slovenian",
+   "label_sr": "Slovena\u010dka",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 65
+  },
+  "layout_tags": {
+   "tricolor": 0.8,
+   "slavic": 0.6,
+   "mountain": 0.6
+  },
+  "symbols": {
+   "slovenian": 1,
+   "mountain": 0.7,
+   "alpine": 0.5,
+   "star": 0.3
+  },
+  "direct_targets": {
+   "heraldry_chance": 0.25,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.3333,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_tinctures": {
+   "azure": 0.8,
+   "argent": 0.8
+  },
+  "heraldry_charges": {
+   "mountain": 1,
+   "star": 0.5
+  },
+  "particular_colors": {
+   "white": 1,
+   "medium_persian_blue": 1,
+   "deep_carmine_pink": 1
+  },
+  "colors": {
+   "white": 1,
+   "blue": 1,
+   "red": 1
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "macedonian": {
+  "meta_data": {
+   "label": "Macedonian",
+   "label_sr": "Makedonska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 66
+  },
+  "layout_tags": {
+   "macedonian": 1,
+   "rays": 1,
+   "sun": 1
+  },
+  "symbols": {
+   "macedonian": 1,
+   "sun": 1
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.0,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_tinctures": {
+   "gules": 1,
+   "or": 1
+  },
+  "heraldry_charges": {
+   "sun": 1,
+   "lion": 0.6
+  },
+  "particular_colors": {
+   "university_red": 1,
+   "sizzling_sunrise": 1
+  },
+  "colors": {
+   "red": 1,
+   "yellow": 1
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "bulgarian": {
+  "meta_data": {
+   "label": "Bulgarian",
+   "label_sr": "Bugarska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 67
+  },
+  "layout_tags": {
+   "tricolor": 1,
+   "bulgarian": 1
+  },
+  "symbols": {
+   "lion": 0.8,
+   "slavic": 0.5,
+   "orthodox": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.3333,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_styles": {
+   "crowned": 0.8
+  },
+  "heraldry_tinctures": {
+   "gules": 0.8,
+   "or": 0.6,
+   "vert": 0.5
+  },
+  "heraldry_charges": {
+   "lion": 1,
+   "crown": 0.5
+  },
+  "particular_colors": {
+   "white": 1,
+   "green_cyan": 1,
+   "mahogany": 1
+  },
+  "colors": {
+   "white": 1,
+   "green": 1,
+   "red": 1
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "albanian": {
+  "meta_data": {
+   "label": "Albanian",
+   "label_sr": "Albanska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 68
+  },
+  "layout": {
+   "unicolor": 1
+  },
+  "layout_tags": {
+   "heraldic": 0.3
+  },
+  "symbols": {
+   "albanian": 1,
+   "two_headed_eagle": 1,
+   "eagle": 0.6
+  },
+  "direct_targets": {
+   "symbol_chance": 0.95,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.0,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_tinctures": {
+   "gules": 1,
+   "sable": 1
+  },
+  "heraldry_charges": {
+   "two_headed_eagle": 1
+  },
+  "particular_colors": {
+   "persian_red": 1,
+   "black": 1
+  },
+  "colors": {
+   "red": 1,
+   "black": 1
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "greek": {
+  "meta_data": {
+   "label": "Greek",
+   "label_sr": "Gr\u010dka",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 69
+  },
+  "layout_tags": {
+   "greek": 1,
+   "stripes_h": 0.6,
+   "cross": 0.6,
+   "mediterranean": 0.5
+  },
+  "symbols": {
+   "greek": 1,
+   "ancient": 0.7,
+   "orthodox": 0.4,
+   "maritime": 0.3
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.0,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_tinctures": {
+   "azure": 1,
+   "argent": 1
+  },
+  "heraldry_charges": {
+   "owl": 0.6,
+   "cross": 0.6
+  },
+  "particular_colors": {
+   "medium_persian_blue": 1,
+   "white": 1
+  },
+  "colors": {
+   "blue": 1,
+   "white": 1
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "romanian": {
+  "meta_data": {
+   "label": "Romanian",
+   "label_sr": "Rumunska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 70
+  },
+  "layout_tags": {
+   "tricolor": 1,
+   "stripes_v": 0.6
+  },
+  "symbols": {
+   "eagle": 0.6,
+   "orthodox": 0.3
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.0,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_styles": {
+   "crowned": 0.4
+  },
+  "heraldry_tinctures": {
+   "azure": 0.4,
+   "gules": 0.8
+  },
+  "heraldry_charges": {
+   "eagle": 1,
+   "cross": 0.3
+  },
+  "particular_colors": {
+   "dark_midnight_blue": 1,
+   "mikado_yellow": 0.35,
+   "blood_orange": 1
+  },
+  "colors": {
+   "blue": 1,
+   "yellow": 0.35,
+   "red": 1
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "hungarian": {
+  "meta_data": {
+   "label": "Hungarian",
+   "label_sr": "Ma\u0111arska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 71
+  },
+  "layout_tags": {
+   "tricolor": 1,
+   "hungarian": 1,
+   "stripes_h": 0.5
+  },
+  "symbols": {
+   "hungarian": 1,
+   "cross": 0.5,
+   "crown": 0.6,
+   "austro_hungarian": 0.5
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.3333,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_styles": {
+   "crowned": 1
+  },
+  "heraldry_tinctures": {
+   "gules": 1,
+   "argent": 1,
+   "vert": 0.6
+  },
+  "heraldry_charges": {
+   "cross": 0.8,
+   "crown": 0.8
+  },
+  "heraldry_divisions": {
+   "barry": 0.8
+  },
+  "particular_colors": {
+   "persian_red": 1,
+   "white": 1,
+   "mughal_green": 1
+  },
+  "colors": {
+   "red": 1,
+   "white": 1,
+   "green": 1
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "turkish": {
+  "meta_data": {
+   "label": "Turkish",
+   "label_sr": "Turska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 72
+  },
+  "layout": {
+   "unicolor": 1
+  },
+  "layout_tags": {
+   "minimal": 0.5,
+   "ottoman": 0.6
+  },
+  "symbols": {
+   "turkish": 1,
+   "islam": 0.6,
+   "turkic": 0.6,
+   "moon": 0.6,
+   "ottoman": 0.5
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.0,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_tinctures": {
+   "gules": 1,
+   "argent": 1
+  },
+  "heraldry_charges": {
+   "islam": 1,
+   "star": 0.5
+  },
+  "particular_colors": {
+   "blood_orange": 1,
+   "white": 1
+  },
+  "colors": {
+   "red": 1,
+   "white": 1
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "german": {
+  "meta_data": {
+   "label": "German",
+   "label_sr": "Nema\u010dka",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 73
+  },
+  "layout_tags": {
+   "tricolor": 1,
+   "german": 1,
+   "stripes_h": 0.5
+  },
+  "symbols": {
+   "german": 1,
+   "eagle": 0.8,
+   "mitteleuropa": 0.5
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.3333,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_tinctures": {
+   "sable": 1,
+   "gules": 0.8,
+   "or": 1
+  },
+  "heraldry_charges": {
+   "eagle": 1,
+   "cross": 0.4
+  },
+  "particular_colors": {
+   "black": 1,
+   "university_red": 1,
+   "tangerine_yellow": 1
+  },
+  "colors": {
+   "black": 1,
+   "red": 1,
+   "yellow": 1
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "french": {
+  "meta_data": {
+   "label": "French",
+   "label_sr": "Francuska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 74
+  },
+  "layout_tags": {
+   "tricolor": 1,
+   "french": 1,
+   "stripes_v": 0.8
+  },
+  "symbols": {
+   "french": 1,
+   "fleur": 0.7,
+   "rooster": 0.7,
+   "enlightenment": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.3333,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_styles": {
+   "crowned": 0.4
+  },
+  "heraldry_tinctures": {
+   "azure": 1,
+   "or": 0.6,
+   "argent": 0.4
+  },
+  "heraldry_charges": {
+   "fleur": 1,
+   "bird": 0.4
+  },
+  "particular_colors": {
+   "medium_persian_blue": 1,
+   "white": 1,
+   "deep_carmine_pink": 1
+  },
+  "colors": {
+   "blue": 1,
+   "white": 1,
+   "red": 1
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "italian": {
+  "meta_data": {
+   "label": "Italian",
+   "label_sr": "Italijanska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 75
+  },
+  "layout_tags": {
+   "tricolor": 1,
+   "italian": 1,
+   "stripes_v": 0.8,
+   "mediterranean": 0.4
+  },
+  "symbols": {
+   "italian": 1,
+   "mediterranean": 0.5,
+   "ancient": 0.4,
+   "roman": 0.5,
+   "catholic": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.3333,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_tinctures": {
+   "vert": 0.8,
+   "gules": 0.8,
+   "argent": 0.8
+  },
+  "heraldry_charges": {
+   "castle": 0.5,
+   "wolf": 0.5,
+   "star": 0.4
+  },
+  "particular_colors": {
+   "philippine_green": 1,
+   "white": 1,
+   "persian_red": 1
+  },
+  "colors": {
+   "green": 1,
+   "white": 1,
+   "red": 1
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "spanish": {
+  "meta_data": {
+   "label": "Spanish",
+   "label_sr": "\u0160panska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 76
+  },
+  "layout_tags": {
+   "iberian": 1,
+   "spanish": 1,
+   "stripes_h": 0.4
+  },
+  "symbols": {
+   "hispanic": 0.7,
+   "castle": 0.7,
+   "crown": 0.5,
+   "catholic": 0.4
+  },
+  "direct_targets": {
+   "heraldry_chance": 0.3,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.0,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_styles": {
+   "crowned": 1
+  },
+  "heraldry_tinctures": {
+   "gules": 1,
+   "or": 1
+  },
+  "heraldry_charges": {
+   "castle": 1,
+   "lion": 0.8,
+   "pomegranate": 0.5
+  },
+  "heraldry_divisions": {
+   "quarterly": 0.8
+  },
+  "particular_colors": {
+   "vivid_auburn": 1,
+   "mikado_yellow": 1
+  },
+  "colors": {
+   "red": 1,
+   "yellow": 1
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "british": {
+  "meta_data": {
+   "label": "British",
+   "label_sr": "Britanska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 77
+  },
+  "layout_tags": {
+   "british": 1,
+   "cross": 0.6,
+   "saltire": 0.6,
+   "canton": 0.5
+  },
+  "symbols": {
+   "british": 1,
+   "english": 0.7,
+   "crown": 0.7,
+   "lion": 0.6,
+   "royal": 0.5
+  },
+  "direct_targets": {
+   "heraldry_chance": 0.3,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.3333,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_styles": {
+   "full": 1,
+   "crowned": 0.8
+  },
+  "heraldry_tinctures": {
+   "gules": 1,
+   "or": 0.8,
+   "azure": 0.5
+  },
+  "heraldry_charges": {
+   "lion": 1,
+   "crown": 0.8,
+   "unicorn": 0.6,
+   "british": 0.8
+  },
+  "particular_colors": {
+   "dark_midnight_blue": 1,
+   "white": 1,
+   "vivid_crimson": 1
+  },
+  "colors": {
+   "blue": 1,
+   "white": 1,
+   "red": 1
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "irish": {
+  "meta_data": {
+   "label": "Irish",
+   "label_sr": "Irska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 78
+  },
+  "layout_tags": {
+   "tricolor": 1,
+   "irish": 1,
+   "celtic": 0.6,
+   "stripes_v": 0.6
+  },
+  "symbols": {
+   "irish": 1,
+   "celtic": 0.8,
+   "clover": 1,
+   "harp": 0.8
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.3333,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_tinctures": {
+   "vert": 1,
+   "or": 0.5,
+   "azure": 0.4
+  },
+  "heraldry_charges": {
+   "celtic": 0.6
+  },
+  "particular_colors": {
+   "green_cyan": 1,
+   "white": 1,
+   "deep_saffron": 1
+  },
+  "colors": {
+   "green": 1,
+   "white": 1,
+   "orange": 1
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "polish": {
+  "meta_data": {
+   "label": "Polish",
+   "label_sr": "Poljska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 79
+  },
+  "layout": {
+   "bicolor_horizontal": 1
+  },
+  "layout_tags": {
+   "bicolor": 1,
+   "polish": 1,
+   "stripes_h": 0.4
+  },
+  "symbols": {
+   "eagle": 0.8,
+   "slavic": 0.5,
+   "catholic": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.0,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_styles": {
+   "crowned": 0.6
+  },
+  "heraldry_tinctures": {
+   "gules": 1,
+   "argent": 1
+  },
+  "heraldry_charges": {
+   "eagle": 1
+  },
+  "particular_colors": {
+   "white": 1,
+   "vivid_crimson": 1
+  },
+  "colors": {
+   "white": 1,
+   "red": 1
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "roma": {
+  "meta_data": {
+   "label": "Roma",
+   "label_sr": "Romska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 80
+  },
+  "layout": {
+   "bicolor_horizontal": 1
+  },
+  "layout_tags": {
+   "bicolor": 1
+  },
+  "symbols": {
+   "roma": 1,
+   "wheel": 0.8,
+   "mandala": 0.4,
+   "music": 0.3,
+   "travel": 0.4
+  },
+  "sequences": {
+   "roma": 1
+  },
+  "direct_targets": {
+   "sequence_chance": 0.3,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.3333,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_tinctures": {
+   "azure": 0.6,
+   "vert": 1,
+   "gules": 0.6
+  },
+  "heraldry_charges": {
+   "wheel": 1,
+   "horse": 0.5
+  },
+  "particular_colors": {
+   "true_blue": 0.8,
+   "philippine_green": 1,
+   "blood_orange": 0.8
+  },
+  "colors": {
+   "blue": 0.8,
+   "green": 1,
+   "red": 0.8
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "japanese": {
+  "meta_data": {
+   "label": "Japanese",
+   "label_sr": "Japanska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 81
+  },
+  "layout": {
+   "disc": 1,
+   "rising_disc": 0.6
+  },
+  "layout_tags": {
+   "japanese": 1,
+   "minimal": 0.7,
+   "rays": 0.4
+  },
+  "symbols": {
+   "japanese": 1,
+   "sun": 0.5,
+   "shinto": 0.5
+  },
+  "direct_targets": {
+   "color_budget": 0.15,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.0,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_styles": {
+   "flat": 0.6,
+   "seal": 0.6
+  },
+  "heraldry_tinctures": {
+   "gules": 1,
+   "argent": 1
+  },
+  "heraldry_charges": {
+   "crane": 0.8,
+   "flower": 0.6
+  },
+  "particular_colors": {
+   "vivid_crimson": 1,
+   "white": 1
+  },
+  "colors": {
+   "red": 1,
+   "white": 1
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "chinese": {
+  "meta_data": {
+   "label": "Chinese",
+   "label_sr": "Kineska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 82
+  },
+  "layout_tags": {
+   "chinese": 1,
+   "east_asian": 0.8,
+   "stars": 0.6,
+   "canton": 0.4,
+   "historic": 0.3
+  },
+  "symbols": {
+   "chinese": 1,
+   "dragon": 0.8,
+   "star": 0.6,
+   "tao": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.0,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_tinctures": {
+   "gules": 1,
+   "or": 1
+  },
+  "heraldry_charges": {
+   "dragon": 1,
+   "star": 0.6
+  },
+  "particular_colors": {
+   "deep_carmine_pink": 1,
+   "sizzling_sunrise": 1,
+   "mahogany": 0.8
+  },
+  "colors": {
+   "red": 1,
+   "yellow": 1
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "korean": {
+  "meta_data": {
+   "label": "Korean",
+   "label_sr": "Korejska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 83
+  },
+  "layout_tags": {
+   "korean": 1,
+   "taoist": 0.8,
+   "east_asian": 0.6
+  },
+  "symbols": {
+   "korean": 1,
+   "tao": 1,
+   "east_asian": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.3333,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_tinctures": {
+   "argent": 1,
+   "gules": 0.6,
+   "azure": 0.6
+  },
+  "heraldry_charges": {
+   "crane": 0.6,
+   "tao": 0.6
+  },
+  "particular_colors": {
+   "white": 1,
+   "persian_red": 1,
+   "cobalt_blue": 1,
+   "black": 0.6
+  },
+  "colors": {
+   "white": 1,
+   "red": 1,
+   "blue": 1,
+   "black": 0.6
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "mexican": {
+  "meta_data": {
+   "label": "Mexican",
+   "label_sr": "Meksi\u010dka",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 84
+  },
+  "layout_tags": {
+   "tricolor": 1,
+   "mexican": 1,
+   "stripes_v": 0.6
+  },
+  "symbols": {
+   "mexican": 1,
+   "eagle": 0.8,
+   "cactus": 0.6,
+   "hispanic": 0.6,
+   "snake": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.3333,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_tinctures": {
+   "vert": 1,
+   "gules": 0.8,
+   "argent": 0.5
+  },
+  "heraldry_charges": {
+   "eagle": 1,
+   "snake": 0.6
+  },
+  "particular_colors": {
+   "bangladesh_green": 1,
+   "white": 1,
+   "blood_orange": 1
+  },
+  "colors": {
+   "green": 1,
+   "white": 1,
+   "red": 1
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "brazilian": {
+  "meta_data": {
+   "label": "Brazilian",
+   "label_sr": "Brazilska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 85
+  },
+  "layout": {
+   "diamond": 1
+  },
+  "layout_tags": {
+   "brazilian": 1,
+   "south_american": 0.6,
+   "stars": 0.4
+  },
+  "symbols": {
+   "south_american": 0.6,
+   "star": 0.6,
+   "tropical": 0.6,
+   "sport": 0.3
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.3333,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_tinctures": {
+   "vert": 1,
+   "or": 1
+  },
+  "heraldry_charges": {
+   "star": 0.8,
+   "tropical": 0.4
+  },
+  "particular_colors": {
+   "philippine_green": 1,
+   "sizzling_sunrise": 1,
+   "dark_midnight_blue": 0.8
+  },
+  "colors": {
+   "green": 1,
+   "yellow": 1,
+   "blue": 0.8
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "argentine": {
+  "meta_data": {
+   "label": "Argentine",
+   "label_sr": "Argentinska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 86
+  },
+  "layout_tags": {
+   "tricolor": 0.8,
+   "sun": 1,
+   "south_american": 0.6
+  },
+  "symbols": {
+   "argentinian": 1,
+   "sun": 1,
+   "sport": 0.3
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.3333,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_tinctures": {
+   "celeste": 1,
+   "argent": 1,
+   "or": 0.4
+  },
+  "heraldry_charges": {
+   "sun": 1
+  },
+  "particular_colors": {
+   "celeste": 1,
+   "white": 1,
+   "mikado_yellow": 0.8
+  },
+  "colors": {
+   "light_blue": 1,
+   "white": 1,
+   "yellow": 0.8
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "nigerian": {
+  "meta_data": {
+   "label": "Nigerian",
+   "label_sr": "Nigerijska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 87
+  },
+  "layout_tags": {
+   "tricolor": 1,
+   "nigerian": 1,
+   "stripes_v": 0.6,
+   "african": 0.5
+  },
+  "symbols": {
+   "african": 0.6,
+   "eagle": 0.5,
+   "agriculture": 0.3
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.0,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_tinctures": {
+   "vert": 1,
+   "argent": 1
+  },
+  "heraldry_charges": {
+   "eagle": 0.6,
+   "horse": 0.5
+  },
+  "particular_colors": {
+   "philippine_green": 1,
+   "white": 1
+  },
+  "colors": {
+   "green": 1,
+   "white": 1
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "ethiopian": {
+  "meta_data": {
+   "label": "Ethiopian",
+   "label_sr": "Etiopska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 88
+  },
+  "layout_tags": {
+   "tricolor": 1,
+   "african": 0.6,
+   "stars": 0.4
+  },
+  "symbols": {
+   "ethiopian": 1,
+   "african": 0.5,
+   "star": 0.5,
+   "lion": 0.6,
+   "orthodox": 0.4,
+   "coptic": 0.5
+  },
+  "sequences": {
+   "ethiopian": 1
+  },
+  "direct_targets": {
+   "sequence_chance": 0.4,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.3333,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_tinctures": {
+   "vert": 0.8,
+   "or": 0.8,
+   "gules": 0.8
+  },
+  "heraldry_charges": {
+   "lion": 1,
+   "cross": 0.5
+  },
+  "particular_colors": {
+   "philippine_green": 1,
+   "sizzling_sunrise": 1,
+   "blood_orange": 1,
+   "cobalt_blue": 0.5
+  },
+  "colors": {
+   "green": 1,
+   "yellow": 1,
+   "red": 1,
+   "blue": 0.5
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "iranian": {
+  "meta_data": {
+   "label": "Iranian",
+   "label_sr": "Iranska",
+   "type": "unipolar",
+   "group": "nation",
+   "order": 89
+  },
+  "layout_tags": {
+   "tricolor": 1,
+   "iranian": 1,
+   "persian": 0.8,
+   "frame": 0.3
+  },
+  "symbols": {
+   "persian": 1,
+   "islam": 0.5,
+   "lion": 0.5,
+   "sun": 0.5,
+   "zoroastrian": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04,
+   "palette_size": 0.3333,
+   "palette_size_strength": 0.85,
+   "tincture_rule": 0.3
+  },
+  "heraldry_tinctures": {
+   "vert": 1,
+   "gules": 1,
+   "argent": 0.6
+  },
+  "heraldry_charges": {
+   "lion": 0.8,
+   "sun": 0.8
+  },
+  "particular_colors": {
+   "sea_green": 1,
+   "white": 1,
+   "university_red": 1
+  },
+  "colors": {
+   "green": 1,
+   "white": 1,
+   "red": 1
+  },
+  "focus": {
+   "layout": 0.97
+  }
+ },
+ "mediterranean": {
+  "meta_data": {
+   "label": "Mediterranean",
+   "label_sr": "Mediteranska",
+   "type": "unipolar",
+   "group": "region",
+   "order": 90
+  },
+  "colors": {
+   "blue": 0.8,
+   "white": 1,
+   "turquoise": 0.6,
+   "yellow": 0.4,
+   "olive": 0.4
+  },
+  "layout_tags": {
+   "mediterranean": 1,
+   "maritime": 0.6,
+   "wavy": 0.5,
+   "greek": 0.5
+  },
+  "symbols": {
+   "mediterranean": 1,
+   "maritime": 0.6,
+   "sun": 0.5,
+   "ancient": 0.4,
+   "olive": 0.5,
+   "fish": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "azure": 0.6,
+   "argent": 1
+  },
+  "heraldry_charges": {
+   "maritime": 0.6,
+   "grapes": 0.6,
+   "pomegranate": 0.5
+  },
+  "hue": {
+   "deg": 205,
+   "strength": 0.35
+  }
+ },
+ "steppe": {
+  "meta_data": {
+   "label": "Steppe and Turkic",
+   "label_sr": "Stepska i turkijska",
+   "type": "unipolar",
+   "group": "region",
+   "order": 91
+  },
+  "colors": {
+   "light_blue": 1,
+   "turquoise": 1,
+   "gold": 0.8,
+   "yellow": 0.4,
+   "red": 0.3
+  },
+  "layout_tags": {
+   "sun": 0.8,
+   "east_asian": 0.2,
+   "folk": 0.4
+  },
+  "symbols": {
+   "turkic": 1,
+   "nomadic": 1,
+   "kazakh": 0.7,
+   "kyrgyz": 0.7,
+   "mongolian": 0.7,
+   "sun": 0.6,
+   "horse": 0.6,
+   "moon": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "celeste": 1,
+   "or": 0.8
+  },
+  "heraldry_charges": {
+   "horse": 1,
+   "bird": 0.6,
+   "sun": 0.6
+  },
+  "hue": {
+   "deg": 190,
+   "strength": 0.35
+  }
+ },
+ "caribbean": {
+  "meta_data": {
+   "label": "Caribbean",
+   "label_sr": "Karipska",
+   "type": "unipolar",
+   "group": "region",
+   "order": 92
+  },
+  "colors": {
+   "turquoise": 1,
+   "yellow": 0.8,
+   "green": 0.6,
+   "black": 0.5,
+   "light_blue": 0.6
+  },
+  "layout_tags": {
+   "caribbean": 1,
+   "triangle": 0.6,
+   "diagonal": 0.6,
+   "tropical": 0.8,
+   "sun": 0.4
+  },
+  "symbols": {
+   "tropical": 1,
+   "sun": 0.5,
+   "bird": 0.4,
+   "maritime": 0.4,
+   "palm": 0.6
+  },
+  "direct_targets": {
+   "saturation_level": 0.85,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "vert": 0.6,
+   "or": 0.6
+  },
+  "heraldry_charges": {
+   "tropical": 0.8,
+   "bird": 0.6
+  }
+ },
+ "polynesian": {
+  "meta_data": {
+   "label": "Polynesian and Oceanian",
+   "label_sr": "Polinezijska i okeanijska",
+   "type": "unipolar",
+   "group": "region",
+   "order": 93
+  },
+  "colors": {
+   "red": 0.7,
+   "blue": 0.7,
+   "white": 0.6,
+   "light_blue": 0.5,
+   "brown": 0.4
+  },
+  "layout_tags": {
+   "oceanian": 1,
+   "maritime": 0.8,
+   "wavy": 0.6,
+   "stars": 0.5,
+   "canton": 0.3
+  },
+  "symbols": {
+   "oceania": 1,
+   "polynesian": 1,
+   "maori": 1,
+   "tropical": 0.6,
+   "maritime": 0.6,
+   "star": 0.4,
+   "fish": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "azure": 0.6,
+   "gules": 0.6,
+   "argent": 0.5
+  },
+  "heraldry_charges": {
+   "maritime": 0.8,
+   "fish": 0.6,
+   "bird": 0.5
+  }
+ },
+ "celtic": {
+  "meta_data": {
+   "label": "Celtic",
+   "label_sr": "Keltska",
+   "type": "unipolar",
+   "group": "region",
+   "order": 94
+  },
+  "colors": {
+   "green": 1,
+   "white": 0.5,
+   "orange": 0.4,
+   "blue": 0.4,
+   "gold": 0.4
+  },
+  "layout_tags": {
+   "celtic": 1,
+   "saltire": 0.8,
+   "scottish": 0.6,
+   "irish": 0.5,
+   "pattern": 0.3
+  },
+  "symbols": {
+   "celtic": 1,
+   "irish": 0.6,
+   "scottish": 0.6,
+   "welsh": 0.6,
+   "knot": 1,
+   "clover": 0.6,
+   "spiral": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "vert": 1,
+   "argent": 0.6,
+   "or": 0.4
+  },
+  "heraldry_charges": {
+   "celtic": 1,
+   "dragon": 0.5,
+   "boar": 0.5
+  },
+  "hue": {
+   "deg": 130,
+   "strength": 0.3
+  }
+ },
+ "baltic": {
+  "meta_data": {
+   "label": "Baltic",
+   "label_sr": "Balti\u010dka",
+   "type": "unipolar",
+   "group": "region",
+   "order": 95
+  },
+  "colors": {
+   "maroon": 0.8,
+   "green": 0.6,
+   "white": 0.6,
+   "yellow": 0.4,
+   "blue": 0.4,
+   "black": 0.4
+  },
+  "layout_tags": {
+   "tricolor": 0.8,
+   "stripes_h": 0.6,
+   "folk": 0.4,
+   "nordic": 0.3
+  },
+  "symbols": {
+   "folk": 0.6,
+   "sun": 0.4,
+   "oak": 0.6,
+   "pagan": 0.4,
+   "maritime": 0.3
+  },
+  "moods": {
+   "earth": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "murrey": 0.8,
+   "argent": 0.6,
+   "vert": 0.5
+  },
+  "heraldry_charges": {
+   "tree": 0.6,
+   "animal": 0.4
+  }
+ },
+ "european": {
+  "meta_data": {
+   "label": "European",
+   "label_sr": "Evropska",
+   "type": "unipolar",
+   "group": "region",
+   "order": 96
+  },
+  "colors": {
+   "blue": 0.8,
+   "white": 0.6,
+   "gold": 0.5
+  },
+  "layout": {
+   "symbol_ring": 1
+  },
+  "layout_tags": {
+   "european": 1,
+   "stars": 0.8,
+   "eu": 1,
+   "tricolor": 0.4
+  },
+  "symbols": {
+   "european": 1,
+   "star": 0.6,
+   "un": 0.4,
+   "liberal": 0.3
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_styles": {
+   "flat": 0.4
+  },
+  "heraldry_tinctures": {
+   "azure": 0.6,
+   "argent": 0.6
+  },
+  "heraldry_charges": {
+   "star": 0.8
+  }
+ },
+ "southeast_asian": {
+  "meta_data": {
+   "label": "Southeast Asian",
+   "label_sr": "Jugoisto\u010dnoazijska",
+   "type": "unipolar",
+   "group": "region",
+   "order": 97
+  },
+  "colors": {
+   "red": 0.8,
+   "white": 0.6,
+   "blue": 0.6,
+   "yellow": 0.5,
+   "gold": 0.4
+  },
+  "layout_tags": {
+   "southeast_asian": 1,
+   "stripes_h": 0.6,
+   "buddhist": 0.6,
+   "sun": 0.4,
+   "stars": 0.4
+  },
+  "symbols": {
+   "thai": 1,
+   "malaysian": 1,
+   "filipino": 1,
+   "buddhism": 0.6,
+   "temple": 0.6,
+   "tropical": 0.5,
+   "elephant": 0.5
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "gules": 0.6,
+   "or": 0.6,
+   "azure": 0.4
+  },
+  "heraldry_charges": {
+   "elephant": 1,
+   "bird": 0.5,
+   "tropical": 0.4
+  }
+ },
+ "gay": {
+  "meta_data": {
+   "label": "Gay (MLM)",
+   "label_sr": "Gej",
+   "type": "unipolar",
+   "group": "gender",
+   "order": 98
+  },
+  "colors": {
+   "green": 0.8,
+   "turquoise": 1,
+   "blue": 0.8,
+   "purple": 0.6,
+   "white": 0.5
+  },
+  "layout_tags": {
+   "pride": 0.8,
+   "stripes_h": 1,
+   "tier_original": 0.2
+  },
+  "symbols": {
+   "queer": 0.6,
+   "identity": 0.4,
+   "gay": 1,
+   "male": 0.6
+  },
+  "sequences": {
+   "gay_mlm": 1,
+   "rainbow6": 0.4
+  },
+  "direct_targets": {
+   "sequence_chance": 0.75,
+   "alternating_colors_chance": 0.0,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "vert": 0.6,
+   "azure": 0.6
+  }
+ },
+ "lesbian": {
+  "meta_data": {
+   "label": "Lesbian",
+   "label_sr": "Lezbejska",
+   "type": "unipolar",
+   "group": "gender",
+   "order": 99
+  },
+  "colors": {
+   "orange": 1,
+   "pink": 1,
+   "white": 0.6,
+   "maroon": 0.5
+  },
+  "layout_tags": {
+   "pride": 0.8,
+   "stripes_h": 1,
+   "tier_original": 0.2
+  },
+  "symbols": {
+   "queer": 0.6,
+   "identity": 0.4,
+   "lesbian": 1,
+   "female": 0.8,
+   "feminist": 0.4,
+   "flower": 0.3
+  },
+  "sequences": {
+   "lesbian": 1,
+   "rainbow6": 0.3
+  },
+  "direct_targets": {
+   "sequence_chance": 0.75,
+   "alternating_colors_chance": 0.0,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "tenne": 0.8,
+   "rose": 1
+  }
+ },
+ "bi": {
+  "meta_data": {
+   "label": "Bisexual",
+   "label_sr": "Biseksualna",
+   "type": "unipolar",
+   "group": "gender",
+   "order": 100
+  },
+  "colors": {
+   "pink": 1,
+   "purple": 1,
+   "blue": 1
+  },
+  "layout_tags": {
+   "pride": 0.8,
+   "stripes_h": 1,
+   "tier_original": 0.2
+  },
+  "symbols": {
+   "queer": 0.6,
+   "identity": 0.4
+  },
+  "sequences": {
+   "bi": 1
+  },
+  "direct_targets": {
+   "sequence_chance": 0.75,
+   "alternating_colors_chance": 0.0,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "rose": 0.8,
+   "purpure": 1,
+   "azure": 0.6
+  }
+ },
+ "trans": {
+  "meta_data": {
+   "label": "Trans",
+   "label_sr": "Trans",
+   "type": "unipolar",
+   "group": "gender",
+   "order": 101
+  },
+  "colors": {
+   "light_blue": 1,
+   "pink": 1,
+   "white": 1
+  },
+  "layout_tags": {
+   "pride": 0.8,
+   "stripes_h": 1,
+   "tier_original": 0.2
+  },
+  "symbols": {
+   "queer": 0.6,
+   "identity": 0.4,
+   "trans": 1
+  },
+  "sequences": {
+   "trans": 1
+  },
+  "moods": {
+   "pastel": 0.5
+  },
+  "direct_targets": {
+   "sequence_chance": 0.75,
+   "alternating_colors_chance": 0.0,
+   "mood_chance": 0.525,
+   "off_palette": 0.03,
+   "wild_color": 0.0
+  },
+  "heraldry_tinctures": {
+   "celeste": 1,
+   "rose": 1,
+   "argent": 1
+  }
+ },
+ "nonbinary": {
+  "meta_data": {
+   "label": "Nonbinary",
+   "label_sr": "Nebinarna",
+   "type": "unipolar",
+   "group": "gender",
+   "order": 102
+  },
+  "colors": {
+   "yellow": 1,
+   "white": 0.8,
+   "purple": 1,
+   "black": 0.8
+  },
+  "layout_tags": {
+   "pride": 0.8,
+   "stripes_h": 1,
+   "tier_original": 0.2
+  },
+  "symbols": {
+   "queer": 0.6,
+   "identity": 0.4,
+   "nonbinary": 1
+  },
+  "sequences": {
+   "nonbinary": 1
+  },
+  "direct_targets": {
+   "sequence_chance": 0.75,
+   "alternating_colors_chance": 0.0,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "or": 0.8,
+   "purpure": 1,
+   "sable": 0.6
+  }
+ },
+ "pan": {
+  "meta_data": {
+   "label": "Pansexual",
+   "label_sr": "Panseksualna",
+   "type": "unipolar",
+   "group": "gender",
+   "order": 103
+  },
+  "colors": {
+   "pink": 1,
+   "yellow": 1,
+   "light_blue": 1
+  },
+  "layout_tags": {
+   "pride": 0.8,
+   "stripes_h": 1,
+   "tier_original": 0.2
+  },
+  "symbols": {
+   "queer": 0.6,
+   "identity": 0.4,
+   "heart": 0.4
+  },
+  "sequences": {
+   "pan": 1
+  },
+  "direct_targets": {
+   "sequence_chance": 0.75,
+   "alternating_colors_chance": 0.0,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "rose": 1,
+   "or": 0.8,
+   "celeste": 0.8
+  }
+ },
+ "ace": {
+  "meta_data": {
+   "label": "Asexual",
+   "label_sr": "Aseksualna",
+   "type": "unipolar",
+   "group": "gender",
+   "order": 104
+  },
+  "colors": {
+   "black": 1,
+   "gray": 1,
+   "white": 1,
+   "purple": 1
+  },
+  "layout_tags": {
+   "pride": 0.8,
+   "stripes_h": 1,
+   "tier_original": 0.2
+  },
+  "symbols": {
+   "queer": 0.6,
+   "identity": 0.4,
+   "card": 0.4
+  },
+  "sequences": {
+   "ace": 1
+  },
+  "direct_targets": {
+   "sequence_chance": 0.75,
+   "alternating_colors_chance": 0.0,
+   "saturation_level": 0.3,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "sable": 1,
+   "cendree": 1,
+   "purpure": 1
+  }
+ },
+ "aro": {
+  "meta_data": {
+   "label": "Aromantic",
+   "label_sr": "Aromanti\u010dna",
+   "type": "unipolar",
+   "group": "gender",
+   "order": 105
+  },
+  "colors": {
+   "green": 1,
+   "white": 0.8,
+   "gray": 0.8,
+   "black": 0.8
+  },
+  "layout_tags": {
+   "pride": 0.8,
+   "stripes_h": 1,
+   "tier_original": 0.2
+  },
+  "symbols": {
+   "queer": 0.6,
+   "identity": 0.4,
+   "arrow": 0.5
+  },
+  "sequences": {
+   "aro": 1
+  },
+  "direct_targets": {
+   "sequence_chance": 0.75,
+   "alternating_colors_chance": 0.0,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "vert": 1,
+   "cendree": 0.6
+  }
+ },
+ "intersex": {
+  "meta_data": {
+   "label": "Intersex",
+   "label_sr": "Interseks",
+   "type": "unipolar",
+   "group": "gender",
+   "order": 106
+  },
+  "colors": {
+   "yellow": 1,
+   "purple": 1
+  },
+  "layout": {
+   "disc": 0.6,
+   "ring_field": 1,
+   "open_ring": 1
+  },
+  "layout_tags": {
+   "pride": 0.8,
+   "stripes_h": -0.5,
+   "tier_original": 0.2,
+   "round": 0.8
+  },
+  "symbols": {
+   "queer": 0.6,
+   "identity": 0.4,
+   "intersex": 1
+  },
+  "sequences": {
+   "intersex": 1
+  },
+  "direct_targets": {
+   "sequence_chance": 0.75,
+   "alternating_colors_chance": 0.0,
+   "symbol_chance": 0.6,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "or": 1,
+   "purpure": 1
+  }
+ },
+ "genderfluid": {
+  "meta_data": {
+   "label": "Genderfluid",
+   "label_sr": "Rodno fluidna",
+   "type": "unipolar",
+   "group": "gender",
+   "order": 107
+  },
+  "colors": {
+   "pink": 1,
+   "white": 0.6,
+   "purple": 1,
+   "black": 0.6,
+   "blue": 0.8
+  },
+  "layout_tags": {
+   "pride": 0.8,
+   "stripes_h": 1,
+   "tier_original": 0.2,
+   "wavy": 0.6
+  },
+  "symbols": {
+   "queer": 0.6,
+   "identity": 0.4,
+   "water": 0.3
+  },
+  "sequences": {
+   "genderfluid": 1
+  },
+  "direct_targets": {
+   "sequence_chance": 0.75,
+   "alternating_colors_chance": 0.0,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "rose": 1,
+   "purpure": 0.8,
+   "azure": 0.6
+  }
+ },
+ "agender": {
+  "meta_data": {
+   "label": "Agender",
+   "label_sr": "Arodna",
+   "type": "unipolar",
+   "group": "gender",
+   "order": 108
+  },
+  "colors": {
+   "black": 1,
+   "gray": 1,
+   "white": 1,
+   "green": 0.6
+  },
+  "layout_tags": {
+   "pride": 0.8,
+   "stripes_h": 1,
+   "tier_original": 0.2
+  },
+  "symbols": {
+   "queer": 0.6,
+   "identity": 0.4
+  },
+  "sequences": {
+   "agender": 1
+  },
+  "direct_targets": {
+   "sequence_chance": 0.75,
+   "alternating_colors_chance": 0.0,
+   "saturation_level": 0.3,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "sable": 1,
+   "cendree": 0.8,
+   "vert": 0.5
+  }
+ },
+ "genderqueer": {
+  "meta_data": {
+   "label": "Genderqueer",
+   "label_sr": "Rodno kvir",
+   "type": "unipolar",
+   "group": "gender",
+   "order": 109
+  },
+  "colors": {
+   "purple": 1,
+   "white": 0.8,
+   "green": 1
+  },
+  "layout_tags": {
+   "pride": 0.8,
+   "stripes_h": 1,
+   "tier_original": 0.2
+  },
+  "symbols": {
+   "queer": 0.6,
+   "identity": 0.4
+  },
+  "sequences": {
+   "genderqueer": 1
+  },
+  "direct_targets": {
+   "sequence_chance": 0.75,
+   "alternating_colors_chance": 0.0,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "purpure": 1,
+   "argent": 0.6,
+   "vert": 1
+  }
+ },
+ "liberal": {
+  "meta_data": {
+   "label": "Liberal",
+   "label_sr": "Liberalna",
+   "type": "unipolar",
+   "group": "politics",
+   "order": 110
+  },
+  "colors": {
+   "yellow": 0.8,
+   "light_blue": 0.6,
+   "blue": 0.5,
+   "white": 0.5
+  },
+  "layout_tags": {
+   "modern": 0.4,
+   "minimal": 0.4,
+   "european": 0.4
+  },
+  "symbols": {
+   "liberal": 1,
+   "freedom": 0.8,
+   "justice": 0.6,
+   "global": 0.5,
+   "democracy": 0.6,
+   "enlightenment": 0.6
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_styles": {
+   "flat": 0.6,
+   "crowned": -0.6
+  },
+  "heraldry_tinctures": {
+   "or": 0.6,
+   "celeste": 0.6
+  },
+  "heraldry_charges": {
+   "bird": 0.5,
+   "star": 0.4
+  }
+ },
+ "conservative": {
+  "meta_data": {
+   "label": "Conservative",
+   "label_sr": "Konzervativna",
+   "type": "unipolar",
+   "group": "politics",
+   "order": 111
+  },
+  "colors": {
+   "blue": 1,
+   "red": 0.6,
+   "white": 0.6,
+   "gold": 0.4,
+   "pink": -0.6
+  },
+  "layout_tags": {
+   "traditional": 1,
+   "heraldic": 0.8,
+   "tricolor": 0.6,
+   "weird": -1,
+   "digital": -0.8
+  },
+  "symbols": {
+   "conservative": 1,
+   "christian": 0.5,
+   "heraldic": 0.5,
+   "royal": 0.4,
+   "family": 0.5
+  },
+  "direct_targets": {
+   "heraldry_chance": 0.3,
+   "tincture_rule": 0.85,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_styles": {
+   "full": 0.8,
+   "crowned": 0.8,
+   "flat": -0.8
+  },
+  "heraldry_charges": {
+   "lion": 0.6,
+   "eagle": 0.6,
+   "cross": 0.5,
+   "tree": 0.4
+  }
+ },
+ "social_democrat": {
+  "meta_data": {
+   "label": "Social democratic",
+   "label_sr": "Socijaldemokratska",
+   "type": "unipolar",
+   "group": "politics",
+   "order": 112
+  },
+  "colors": {
+   "red": 1,
+   "pink": 0.5,
+   "white": 0.5
+  },
+  "layout_tags": {
+   "modern": 0.4,
+   "round": 0.4,
+   "stripes": 0.3
+  },
+  "symbols": {
+   "social_democrat": 1,
+   "rose": 1,
+   "labor": 0.5,
+   "solidarity": 0.6,
+   "equality": 0.5
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_styles": {
+   "flat": 0.6,
+   "emblem": 0.4
+  },
+  "heraldry_tinctures": {
+   "gules": 1,
+   "rose": 0.6
+  },
+  "heraldry_charges": {
+   "flower": 0.8,
+   "love": 0.3
+  }
+ },
+ "communist": {
+  "meta_data": {
+   "label": "Communist",
+   "label_sr": "Komunisti\u010dka",
+   "type": "unipolar",
+   "group": "politics",
+   "order": 113
+  },
+  "colors": {
+   "red": 1,
+   "gold": 0.8,
+   "yellow": 0.6,
+   "blue": -0.6
+  },
+  "layout_tags": {
+   "socialist": 1,
+   "stars": 0.8,
+   "avantgarde": 0.8,
+   "canton": 0.4
+  },
+  "symbols": {
+   "communism": 1,
+   "socialism": 0.8,
+   "labor": 0.6,
+   "star": 0.6,
+   "agriculture": 0.4
+  },
+  "direct_targets": {
+   "heraldry_chance": 0.25,
+   "color_budget": 0.2,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_styles": {
+   "emblem": 1,
+   "crowned": -1,
+   "full": -1
+  },
+  "heraldry_tinctures": {
+   "gules": 1,
+   "or": 1
+  },
+  "heraldry_charges": {
+   "agriculture": 1,
+   "star": 1,
+   "tools": 0.6
+  },
+  "hue": {
+   "deg": 355,
+   "strength": 0.6
+  }
+ },
+ "monarchist": {
+  "meta_data": {
+   "label": "Monarchist",
+   "label_sr": "Monarhisti\u010dka",
+   "type": "unipolar",
+   "group": "politics",
+   "order": 114
+  },
+  "colors": {
+   "purple": 0.8,
+   "gold": 1,
+   "maroon": 0.8,
+   "white": 0.5,
+   "blue": 0.4
+  },
+  "layout_tags": {
+   "monarchist": 1,
+   "heraldic": 1,
+   "royal": 1,
+   "frame": 0.6
+  },
+  "symbols": {
+   "royal": 1,
+   "monarchist": 1,
+   "crown": 1,
+   "lion": 0.5,
+   "fleur": 0.5
+  },
+  "moods": {
+   "jewel": 0.5
+  },
+  "direct_targets": {
+   "heraldry_chance": 0.7,
+   "mood_chance": 0.525,
+   "off_palette": 0.03,
+   "wild_color": 0.0
+  },
+  "heraldry_styles": {
+   "crowned": 1,
+   "full": 1,
+   "emblem": -1,
+   "flat": -1
+  },
+  "heraldry_tinctures": {
+   "or": 1,
+   "purpure": 0.8,
+   "ermine": 1,
+   "murrey": 0.6
+  },
+  "heraldry_charges": {
+   "crown": 1,
+   "lion": 0.8,
+   "fleur": 0.6,
+   "eagle": 0.5
+  }
+ },
+ "pacifist": {
+  "meta_data": {
+   "label": "Pacifist",
+   "label_sr": "Pacifisti\u010dka",
+   "type": "unipolar",
+   "group": "politics",
+   "order": 115
+  },
+  "colors": {
+   "white": 1,
+   "light_blue": 0.8,
+   "green": 0.5,
+   "red": -0.6,
+   "black": -0.6
+  },
+  "layout_tags": {
+   "calm": 0.8,
+   "round": 0.6,
+   "militant": -1,
+   "angular": -0.5
+  },
+  "symbols": {
+   "pacifist": 1,
+   "peace": 1,
+   "dove": 1,
+   "anti_war": 0.8,
+   "antiwar": 0.8,
+   "weapon": -1
+  },
+  "sequences": {
+   "rainbow6": 0.3
+  },
+  "moods": {
+   "pastel": 0.5
+  },
+  "direct_targets": {
+   "mood_chance": 0.525,
+   "off_palette": 0.03,
+   "wild_color": 0.0
+  },
+  "heraldry_tinctures": {
+   "argent": 1,
+   "celeste": 0.8
+  },
+  "heraldry_charges": {
+   "dove": 1,
+   "bird": 0.5,
+   "weapon": -1
+  }
+ },
+ "antifascist": {
+  "meta_data": {
+   "label": "Antifascist",
+   "label_sr": "Antifa\u0161isti\u010dka",
+   "type": "unipolar",
+   "group": "politics",
+   "order": 116
+  },
+  "colors": {
+   "red": 1,
+   "black": 1,
+   "white": 0.4
+  },
+  "layout_tags": {
+   "diagonal": 0.6,
+   "stars": 0.5,
+   "socialist": 0.5,
+   "frame": 0.3
+  },
+  "symbols": {
+   "star": 0.6,
+   "protest": 0.6,
+   "activism": 0.5,
+   "liberation": 0.6,
+   "arrow": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_styles": {
+   "flat": 0.8,
+   "emblem": 0.5,
+   "crowned": -1
+  },
+  "heraldry_tinctures": {
+   "gules": 1,
+   "sable": 1
+  },
+  "heraldry_charges": {
+   "star": 0.8
+  }
+ },
+ "orthodox": {
+  "meta_data": {
+   "label": "Orthodox Christian",
+   "label_sr": "Pravoslavna",
+   "type": "unipolar",
+   "group": "religion",
+   "order": 117
+  },
+  "colors": {
+   "red": 0.8,
+   "gold": 1,
+   "white": 0.6,
+   "blue": 0.5,
+   "maroon": 0.5
+  },
+  "layout_tags": {
+   "orthodox": 1,
+   "cross": 0.8,
+   "byzantine": 0.8,
+   "christian": 0.6,
+   "frame": 0.4
+  },
+  "symbols": {
+   "orthodox": 1,
+   "cross": 0.6,
+   "church": 0.8,
+   "byzantine": 0.7,
+   "two_headed_eagle": 0.4
+  },
+  "moods": {
+   "jewel": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "or": 1,
+   "gules": 0.8,
+   "murrey": 0.4
+  },
+  "heraldry_charges": {
+   "cross": 1,
+   "two_headed_eagle": 0.6
+  }
+ },
+ "catholic": {
+  "meta_data": {
+   "label": "Catholic",
+   "label_sr": "Katoli\u010dka",
+   "type": "unipolar",
+   "group": "religion",
+   "order": 118
+  },
+  "colors": {
+   "yellow": 0.8,
+   "white": 1,
+   "red": 0.5,
+   "gold": 0.6,
+   "blue": 0.4
+  },
+  "layout_tags": {
+   "cross": 1,
+   "christian": 0.8,
+   "heraldic": 0.6
+  },
+  "symbols": {
+   "catholic": 1,
+   "vatican": 1,
+   "cross": 0.7,
+   "christian": 0.6,
+   "franciscan": 0.5,
+   "church": 0.5
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_styles": {
+   "crowned": 0.6
+  },
+  "heraldry_tinctures": {
+   "or": 1,
+   "argent": 1,
+   "gules": 0.5
+  },
+  "heraldry_charges": {
+   "cross": 1,
+   "key": 1,
+   "crown": 0.4,
+   "pelican": 0.6
+  }
+ },
+ "protestant": {
+  "meta_data": {
+   "label": "Protestant",
+   "label_sr": "Protestantska",
+   "type": "unipolar",
+   "group": "religion",
+   "order": 119
+  },
+  "colors": {
+   "white": 1,
+   "black": 0.8,
+   "blue": 0.5,
+   "red": 0.4,
+   "gold": -0.5
+  },
+  "layout_tags": {
+   "cross": 0.8,
+   "nordic_cross": 0.8,
+   "minimal": 0.6,
+   "simple": 0.5
+  },
+  "symbols": {
+   "cross": 1,
+   "christian": 0.8,
+   "hussite": 0.6,
+   "rose": 0.4,
+   "book": 0.5
+  },
+  "direct_targets": {
+   "saturation_level": 0.4,
+   "color_budget": 0.2,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_styles": {
+   "flat": 0.6,
+   "crowned": -0.6
+  },
+  "heraldry_tinctures": {
+   "argent": 1,
+   "sable": 1,
+   "gules": 0.4
+  },
+  "heraldry_charges": {
+   "cross": 1,
+   "flower": 0.4
+  }
+ },
+ "islamic": {
+  "meta_data": {
+   "label": "Islamic",
+   "label_sr": "Islamska",
+   "type": "unipolar",
+   "group": "religion",
+   "order": 120
+  },
+  "colors": {
+   "green": 1,
+   "white": 0.8,
+   "black": 0.4,
+   "gold": 0.4,
+   "red": 0.3
+  },
+  "layout_tags": {
+   "arab": 0.7,
+   "islamic": 1,
+   "ottoman": 0.5,
+   "islamic_style": 0.6,
+   "pattern": 0.4,
+   "geometric": 0.5
+  },
+  "symbols": {
+   "islam": 1,
+   "mosque": 0.8,
+   "moon": 0.6,
+   "arab": 0.5,
+   "geometric": 0.3,
+   "ramadan": 0.5
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "vert": 1,
+   "argent": 0.8,
+   "or": 0.4
+  },
+  "heraldry_charges": {
+   "islam": 1,
+   "star": 0.4
+  },
+  "hue": {
+   "deg": 140,
+   "strength": 0.4
+  }
+ },
+ "jewish": {
+  "meta_data": {
+   "label": "Jewish",
+   "label_sr": "Jevrejska",
+   "type": "unipolar",
+   "group": "religion",
+   "order": 121
+  },
+  "colors": {
+   "blue": 1,
+   "white": 1,
+   "gold": 0.4
+  },
+  "layout_tags": {
+   "jewish": 1,
+   "stripes_h": 0.6,
+   "stars": 0.4
+  },
+  "symbols": {
+   "jewish": 1,
+   "judaism": 1,
+   "star": 0.4,
+   "lion": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "azure": 1,
+   "argent": 1
+  },
+  "heraldry_charges": {
+   "lion": 0.6,
+   "star": 0.6
+  }
+ },
+ "buddhist": {
+  "meta_data": {
+   "label": "Buddhist",
+   "label_sr": "Budisti\u010dka",
+   "type": "unipolar",
+   "group": "religion",
+   "order": 122
+  },
+  "colors": {
+   "orange": 1,
+   "yellow": 0.8,
+   "gold": 0.6,
+   "red": 0.5,
+   "white": 0.5,
+   "blue": 0.4
+  },
+  "layout_tags": {
+   "buddhist": 1,
+   "round": 0.6,
+   "calm": 0.4
+  },
+  "symbols": {
+   "buddhism": 1,
+   "mandala": 0.8,
+   "wheel": 0.8,
+   "temple": 0.6,
+   "flower": 0.4,
+   "tibetan": 0.5
+  },
+  "sequences": {
+   "buddhist_flag": 1
+  },
+  "direct_targets": {
+   "sequence_chance": 0.3,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "or": 1,
+   "tenne": 1
+  },
+  "heraldry_charges": {
+   "wheel": 0.8,
+   "elephant": 0.6,
+   "flower": 0.6
+  }
+ },
+ "taoist": {
+  "meta_data": {
+   "label": "Taoist",
+   "label_sr": "Taoisti\u010dka",
+   "type": "unipolar",
+   "group": "religion",
+   "order": 123
+  },
+  "colors": {
+   "black": 1,
+   "white": 1,
+   "red": 0.4,
+   "gold": 0.4
+  },
+  "layout_tags": {
+   "taoist": 1,
+   "round": 0.8,
+   "symmetric": 0.5,
+   "east_asian": 0.5
+  },
+  "symbols": {
+   "tao": 1,
+   "taoist": 1,
+   "east_asian": 0.5,
+   "dragon": 0.4,
+   "mountain": 0.3
+  },
+  "direct_targets": {
+   "color_budget": 0.2,
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_tinctures": {
+   "sable": 1,
+   "argent": 1
+  },
+  "heraldry_charges": {
+   "tao": 1,
+   "dragon": 0.5,
+   "crane": 0.5
+  }
+ },
+ "pagan": {
+  "meta_data": {
+   "label": "Pagan",
+   "label_sr": "Paganska",
+   "type": "unipolar",
+   "group": "religion",
+   "order": 124
+  },
+  "colors": {
+   "green": 0.8,
+   "brown": 0.8,
+   "red": 0.6,
+   "gold": 0.5,
+   "black": 0.4
+  },
+  "layout_tags": {
+   "folk": 0.8,
+   "sun": 0.8,
+   "organic": 0.6,
+   "nature": 0.6
+  },
+  "symbols": {
+   "pagan": 1,
+   "mythology": 0.6,
+   "sun": 0.7,
+   "tree": 0.6,
+   "folk": 0.4,
+   "nordic": 0.3,
+   "slavic": 0.3,
+   "moon": 0.4
+  },
+  "moods": {
+   "earth": 0.7
+  },
+  "direct_targets": {
+   "mood_chance": 0.615,
+   "off_palette": 0.03,
+   "wild_color": 0.0
+  },
+  "heraldry_tinctures": {
+   "vert": 0.8,
+   "brunatre": 0.8,
+   "or": 0.5
+  },
+  "heraldry_charges": {
+   "tree": 0.8,
+   "sun": 0.8,
+   "animal": 0.6,
+   "mythology": 0.5
+  }
+ },
+ "occult": {
+  "meta_data": {
+   "label": "Occult",
+   "label_sr": "Okultna",
+   "type": "unipolar",
+   "group": "religion",
+   "order": 125
+  },
+  "colors": {
+   "black": 1,
+   "purple": 0.8,
+   "maroon": 0.6,
+   "gold": 0.5,
+   "red": 0.4
+  },
+  "layout_tags": {
+   "mystic": 1,
+   "night": 0.8,
+   "geometric": 0.4,
+   "frame": 0.3
+  },
+  "symbols": {
+   "occult": 1,
+   "esoteric": 1,
+   "mystic": 0.8,
+   "eye": 0.6,
+   "moon": 0.5,
+   "alchemy": 0.6,
+   "snake": 0.4,
+   "skull": 0.3
+  },
+  "moods": {
+   "dark": 0.8
+  },
+  "direct_targets": {
+   "lightness_level": 0.2,
+   "mood_chance": 0.66,
+   "off_palette": 0.03,
+   "wild_color": 0.0
+  },
+  "heraldry_tinctures": {
+   "sable": 1,
+   "purpure": 0.8,
+   "or": 0.4
+  },
+  "heraldry_charges": {
+   "snake": 0.8,
+   "mythology": 0.6,
+   "night": 0.6
+  }
+ },
+ "atheist": {
+  "meta_data": {
+   "label": "Atheist",
+   "label_sr": "Ateisti\u010dka",
+   "type": "unipolar",
+   "group": "religion",
+   "order": 126
+  },
+  "colors": {
+   "black": 0.6,
+   "white": 0.6,
+   "blue": 0.5,
+   "gray": 0.5
+  },
+  "layout_tags": {
+   "minimal": 0.8,
+   "modern": 0.6,
+   "cross": -1,
+   "christian": -1,
+   "islamic": -1,
+   "orthodox": -1
+  },
+  "symbols": {
+   "science": 0.8,
+   "atom": 0.8,
+   "enlightenment": 0.6,
+   "christian": -1,
+   "islam": -1,
+   "religion": -1,
+   "cross": -1
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_styles": {
+   "flat": 0.8,
+   "seal": 0.4,
+   "crowned": -0.6
+  },
+  "heraldry_charges": {
+   "cross": -1
+  }
+ },
+ "punk": {
+  "meta_data": {
+   "label": "Punk",
+   "label_sr": "Pankerska",
+   "type": "unipolar",
+   "group": "culture",
+   "order": 127
+  },
+  "colors": {
+   "black": 1,
+   "red": 0.8,
+   "pink": 0.8,
+   "yellow": 0.5
+  },
+  "layout_tags": {
+   "punk": 1,
+   "chaotic": 0.8,
+   "angular": 0.6,
+   "diagonal": 0.6,
+   "solemn": -1,
+   "heraldic": -0.6
+  },
+  "symbols": {
+   "punk": 1,
+   "anarchism": 0.8,
+   "skull": 0.6,
+   "protest": 0.5,
+   "lightning": 0.4
+  },
+  "moods": {
+   "neon": 0.5
+  },
+  "direct_targets": {
+   "tincture_rule": 0.2,
+   "wild_color": 0.15,
+   "mood_chance": 0.525,
+   "off_palette": 0.03
+  },
+  "heraldry_styles": {
+   "flat": 1,
+   "crowned": -1
+  },
+  "heraldry_tinctures": {
+   "sable": 1,
+   "rose": 0.6
+  }
+ },
+ "metalhead": {
+  "meta_data": {
+   "label": "Metalhead",
+   "label_sr": "Metalska",
+   "type": "unipolar",
+   "group": "culture",
+   "order": 128
+  },
+  "colors": {
+   "black": 1,
+   "gray": 0.6,
+   "red": 0.6,
+   "white": 0.4,
+   "pink": -1
+  },
+  "layout_tags": {
+   "angular": 0.8,
+   "militant": 0.6,
+   "night": 0.5,
+   "playful": -1
+  },
+  "symbols": {
+   "metal": 1,
+   "skull": 0.8,
+   "lightning": 0.6,
+   "goth": 0.5,
+   "fire": 0.5,
+   "weapon": 0.4,
+   "dragon": 0.4
+  },
+  "moods": {
+   "dark": 0.8,
+   "mono": 0.4
+  },
+  "direct_targets": {
+   "saturation_level": 0.2,
+   "lightness_level": 0.15,
+   "mood_chance": 0.66,
+   "off_palette": 0.03,
+   "wild_color": 0.0
+  },
+  "heraldry_tinctures": {
+   "sable": 1,
+   "argent": 0.6,
+   "gules": 0.5
+  },
+  "heraldry_charges": {
+   "dragon": 0.8,
+   "wolf": 0.6,
+   "weapon": 0.6,
+   "night": 0.5
+  }
+ },
+ "hippie": {
+  "meta_data": {
+   "label": "Hippie",
+   "label_sr": "Hipi",
+   "type": "unipolar",
+   "group": "culture",
+   "order": 129
+  },
+  "colors": {
+   "orange": 0.8,
+   "yellow": 0.8,
+   "pink": 0.6,
+   "purple": 0.6,
+   "green": 0.5,
+   "turquoise": 0.5
+  },
+  "layout_tags": {
+   "hippie": 1,
+   "psychedelic": 0.8,
+   "round": 0.7,
+   "wavy": 0.7,
+   "angular": -0.6,
+   "militant": -1
+  },
+  "symbols": {
+   "hippie": 1,
+   "peace": 0.8,
+   "flower": 0.7,
+   "psychedelic": 0.6,
+   "sun": 0.4,
+   "mushroom": 0.4
+  },
+  "sequences": {
+   "rainbow6": 0.6
+  },
+  "moods": {
+   "analogous": 0.5,
+   "earth": 0.3
+  },
+  "direct_targets": {
+   "sequence_chance": 0.15,
+   "mood_chance": 0.525,
+   "off_palette": 0.03,
+   "wild_color": 0.0
+  },
+  "heraldry_styles": {
+   "flat": 0.8
+  },
+  "heraldry_tinctures": {
+   "tenne": 0.8,
+   "rose": 0.6,
+   "or": 0.6
+  }
+ },
+ "goth": {
+  "meta_data": {
+   "label": "Goth",
+   "label_sr": "Gotska",
+   "type": "unipolar",
+   "group": "culture",
+   "order": 130
+  },
+  "colors": {
+   "black": 1,
+   "purple": 0.8,
+   "maroon": 0.8,
+   "gray": 0.4,
+   "yellow": -0.8,
+   "orange": -0.8
+  },
+  "layout_tags": {
+   "night": 0.8,
+   "mystic": 0.5,
+   "frame": 0.4,
+   "playful": -0.8
+  },
+  "symbols": {
+   "goth": 1,
+   "gothic": 1,
+   "bat": 0.8,
+   "skull": 0.6,
+   "raven": 0.6,
+   "moon": 0.5,
+   "spider": 0.4,
+   "rose": 0.4
+  },
+  "moods": {
+   "dark": 1
+  },
+  "direct_targets": {
+   "lightness_level": 0.15,
+   "mood_chance": 0.75,
+   "off_palette": 0.03,
+   "wild_color": 0.0
+  },
+  "heraldry_tinctures": {
+   "sable": 1,
+   "purpure": 0.8,
+   "murrey": 0.8
+  },
+  "heraldry_charges": {
+   "night": 1
+  }
+ },
+ "cyberpunk": {
+  "meta_data": {
+   "label": "Cyberpunk",
+   "label_sr": "Sajberpank",
+   "type": "unipolar",
+   "group": "culture",
+   "order": 131
+  },
+  "colors": {
+   "pink": 1,
+   "turquoise": 1,
+   "purple": 0.8,
+   "black": 0.8,
+   "yellow": 0.4
+  },
+  "layout_tags": {
+   "cyberpunk": 1,
+   "digital": 1,
+   "urban": 0.6,
+   "modern": 0.6,
+   "heraldic": -0.8,
+   "folk": -0.8
+  },
+  "symbols": {
+   "cyberpunk": 1,
+   "digital": 0.8,
+   "tech": 0.8,
+   "ai": 0.6,
+   "eye": 0.4,
+   "surveillance": 0.5,
+   "city": 0.4
+  },
+  "moods": {
+   "neon": 1
+  },
+  "direct_targets": {
+   "saturation_level": 0.95,
+   "tincture_rule": 0.3,
+   "mood_chance": 0.75,
+   "off_palette": 0.03,
+   "wild_color": 0.0
+  },
+  "heraldry_styles": {
+   "flat": 1,
+   "full": -1
+  },
+  "heraldry_divisions": {
+   "chequy": 0.5
+  }
+ },
+ "solarpunk": {
+  "meta_data": {
+   "label": "Solarpunk",
+   "label_sr": "Solarpank",
+   "type": "unipolar",
+   "group": "culture",
+   "order": 132
+  },
+  "colors": {
+   "green": 1,
+   "yellow": 0.8,
+   "turquoise": 0.6,
+   "white": 0.5,
+   "gold": 0.4
+  },
+  "layout_tags": {
+   "solarpunk": 1,
+   "sun": 0.8,
+   "nature": 0.6,
+   "organic": 0.6,
+   "modern": 0.4
+  },
+  "symbols": {
+   "solarpunk": 1,
+   "eco": 0.8,
+   "sun": 0.6,
+   "bee": 0.5,
+   "tree": 0.5,
+   "energy": 0.5
+  },
+  "moods": {
+   "analogous": 0.5
+  },
+  "direct_targets": {
+   "mood_chance": 0.525,
+   "off_palette": 0.03,
+   "wild_color": 0.0
+  },
+  "heraldry_styles": {
+   "flat": 0.6
+  },
+  "heraldry_tinctures": {
+   "vert": 1,
+   "or": 0.8
+  },
+  "heraldry_charges": {
+   "tree": 0.8,
+   "bee": 0.8,
+   "sun": 0.8
+  },
+  "hue": {
+   "deg": 85,
+   "strength": 0.4
+  }
+ },
+ "rave": {
+  "meta_data": {
+   "label": "Rave",
+   "label_sr": "Rejv",
+   "type": "unipolar",
+   "group": "culture",
+   "order": 133
+  },
+  "colors": {
+   "pink": 1,
+   "yellow": 0.8,
+   "turquoise": 0.8,
+   "green": 0.6,
+   "black": 0.8
+  },
+  "layout_tags": {
+   "digital": 0.6,
+   "op_art": 0.8,
+   "rays": 0.8,
+   "many_colors": 0.6,
+   "chaotic": 0.5,
+   "calm": -0.6
+  },
+  "symbols": {
+   "rave": 1,
+   "music": 0.8,
+   "euphoric": 0.8,
+   "spiral": 0.4
+  },
+  "moods": {
+   "neon": 1
+  },
+  "direct_targets": {
+   "saturation_level": 1,
+   "wild_color": 0.12,
+   "color_budget": 0.8,
+   "mood_chance": 0.75,
+   "off_palette": 0.03
+  },
+  "heraldry_styles": {
+   "flat": 1
+  }
+ },
+ "hiphop": {
+  "meta_data": {
+   "label": "Hip-hop",
+   "label_sr": "Hip-hop",
+   "type": "unipolar",
+   "group": "culture",
+   "order": 134
+  },
+  "colors": {
+   "gold": 1,
+   "black": 1,
+   "red": 0.6,
+   "white": 0.4
+  },
+  "layout_tags": {
+   "urban": 0.8,
+   "modern": 0.6,
+   "diagonal": 0.4,
+   "stars": 0.3
+  },
+  "symbols": {
+   "hiphop": 1,
+   "music": 0.6,
+   "crown": 0.6,
+   "city": 0.6,
+   "money": 0.4
+  },
+  "moods": {
+   "jewel": 0.4
+  },
+  "direct_targets": {
+   "off_palette": 0.03,
+   "wild_color": 0.0,
+   "mood_chance": 0.04
+  },
+  "heraldry_styles": {
+   "flat": 0.8,
+   "crowned": 0.4
+  },
+  "heraldry_tinctures": {
+   "or": 1,
+   "sable": 1
+  },
+  "heraldry_charges": {
+   "crown": 0.8,
+   "lion": 0.4
+  }
+ },
+ "gamer": {
+  "meta_data": {
+   "label": "Gamer",
+   "label_sr": "Gejmerska",
+   "type": "unipolar",
+   "group": "culture",
+   "order": 135
+  },
+  "colors": {
+   "green": 0.8,
+   "purple": 0.8,
+   "turquoise": 0.6,
+   "black": 0.6,
+   "pink": 0.4
+  },
+  "layout_tags": {
+   "gamer": 1,
+   "digital": 0.8,
+   "pattern": 0.4,
+   "pixel": 0.8,
+   "retro": 0.4
+  },
+  "symbols": {
+   "gamer": 1,
+   "game": 1,
+   "fantasy": 0.6,
+   "digital": 0.4
+  },
+  "moods": {
+   "neon": 0.6
+  },
+  "direct_targets": {
+   "mood_chance": 0.57,
+   "off_palette": 0.03,
+   "wild_color": 0.0
+  },
+  "heraldry_styles": {
+   "flat": 0.6,
+   "shield": 0.4
+  },
+  "heraldry_charges": {
+   "fantasy": 0.8,
+   "dragon": 0.6,
+   "weapon": 0.4
+  }
+ },
+ "vaporwave": {
+  "meta_data": {
+   "label": "Vaporwave",
+   "label_sr": "Vejporvejv",
+   "type": "unipolar",
+   "group": "culture",
+   "order": 136
+  },
+  "colors": {
+   "pink": 1,
+   "light_blue": 1,
+   "turquoise": 0.8,
+   "purple": 0.8
+  },
+  "layout_tags": {
+   "vaporwave": 1,
+   "retro": 0.8,
+   "digital": 0.6,
+   "gradient": 0.6,
+   "sun": 0.4
+  },
+  "symbols": {
+   "vaporwave": 1,
+   "retro": 0.8,
+   "ancient": 0.5,
+   "tropical": 0.4,
+   "internet": 0.4
+  },
+  "moods": {
+   "pastel": 0.8,
+   "neon": 0.4
+  },
+  "direct_targets": {
+   "mood_chance": 0.66,
+   "off_palette": 0.03,
+   "wild_color": 0.0
+  },
+  "heraldry_styles": {
+   "flat": 0.8
+  },
+  "heraldry_tinctures": {
+   "rose": 1,
+   "celeste": 1
+  }
+ },
+ "space": {
+  "meta_data": {
+   "label": "Space",
+   "label_sr": "Svemirska",
+   "type": "unipolar",
+   "group": "culture",
+   "order": 137
+  },
+  "colors": {
+   "black": 1,
+   "blue": 0.8,
+   "purple": 0.6,
+   "white": 0.5,
+   "gold": 0.3
+  },
+  "layout_tags": {
+   "space": 1,
+   "night": 1,
+   "stars": 0.8,
+   "round": 0.5
+  },
+  "symbols": {
+   "space": 1,
+   "star": 0.7,
+   "moon": 0.6,
+   "planet": 0.8,
+   "science": 0.4
+  },
+  "moods": {
+   "dark": 0.8
+  },
+  "direct_targets": {
+   "lightness_level": 0.2,
+   "mood_chance": 0.66,
+   "off_palette": 0.03,
+   "wild_color": 0.0
+  },
+  "heraldry_styles": {
+   "seal": 0.6,
+   "flat": 0.5
+  },
+  "heraldry_tinctures": {
+   "sable": 0.8,
+   "azure": 0.8,
+   "argent": 0.6
+  },
+  "heraldry_charges": {
+   "star": 1,
+   "sun": 0.4
+  },
+  "hue": {
+   "deg": 240,
+   "strength": 0.4
+  }
+ },
+ "mountain": {
+  "meta_data": {
+   "label": "Mountain",
+   "label_sr": "Planinska",
+   "type": "unipolar",
+   "group": "nature",
+   "order": 138
+  },
+  "colors": {
+   "green": 0.8,
+   "white": 0.8,
+   "blue": 0.6,
+   "brown": 0.5,
+   "gray": 0.4
+  },
+  "layout_tags": {
+   "mountain": 1,
+   "landscape": 0.8,
+   "triangle": 0.6,
+   "angular": 0.3
+  },
+  "symbols": {
+   "mountain": 1,
+   "alpine": 0.8,
+   "forest": 0.4,
+   "deer": 0.4,
+   "eagle": 0.4
+  },
+  "moods": {
+   "earth": 0.3
+  },
+  "heraldry_tinctures": {
+   "vert": 0.8,
+   "argent": 0.8
+  },
+  "heraldry_charges": {
+   "mountain": 1,
+   "deer": 0.6,
+   "eagle": 0.5,
+   "goat": 0.5
+  }
+ },
+ "forest": {
+  "meta_data": {
+   "label": "Forest",
+   "label_sr": "\u0160umska",
+   "type": "unipolar",
+   "group": "nature",
+   "order": 139
+  },
+  "colors": {
+   "green": 1,
+   "olive": 0.8,
+   "brown": 0.8,
+   "cream": 0.3,
+   "pink": -0.6
+  },
+  "layout_tags": {
+   "nature": 0.8,
+   "organic": 0.8,
+   "landscape": 0.6,
+   "digital": -0.8
+  },
+  "symbols": {
+   "forest": 1,
+   "tree": 1,
+   "mushroom": 0.5,
+   "deer": 0.5,
+   "bear": 0.5,
+   "wolf": 0.4,
+   "bird": 0.3
+  },
+  "moods": {
+   "earth": 0.6
+  },
+  "direct_targets": {
+   "mood_chance": 0.57
+  },
+  "heraldry_tinctures": {
+   "vert": 1,
+   "brunatre": 0.8,
+   "or": 0.3
+  },
+  "heraldry_charges": {
+   "tree": 1,
+   "deer": 0.8,
+   "bear": 0.6,
+   "boar": 0.6,
+   "wolf": 0.5
+  },
+  "hue": {
+   "deg": 115,
+   "strength": 0.5
+  }
+ },
+ "desert": {
+  "meta_data": {
+   "label": "Desert",
+   "label_sr": "Pustinjska",
+   "type": "unipolar",
+   "group": "nature",
+   "order": 140
+  },
+  "colors": {
+   "orange": 0.8,
+   "yellow": 0.8,
+   "cream": 0.8,
+   "brown": 0.8,
+   "red": 0.4,
+   "blue": -0.4,
+   "green": -0.6
+  },
+  "layout_tags": {
+   "sun": 0.8,
+   "landscape": 0.6,
+   "calm": 0.4,
+   "arab": 0.4
+  },
+  "symbols": {
+   "desert": 1,
+   "sun": 0.6,
+   "cactus": 0.6,
+   "camel": 0.8,
+   "pyramid": 0.6,
+   "moon": 0.3
+  },
+  "moods": {
+   "earth": 0.8
+  },
+  "direct_targets": {
+   "mood_chance": 0.66
+  },
+  "heraldry_tinctures": {
+   "or": 1,
+   "tenne": 0.8,
+   "brunatre": 0.6
+  },
+  "heraldry_charges": {
+   "sun": 0.8,
+   "bird": 0.4
+  },
+  "hue": {
+   "deg": 38,
+   "strength": 0.5
+  }
+ },
+ "arctic": {
+  "meta_data": {
+   "label": "Arctic",
+   "label_sr": "Polarna",
+   "type": "unipolar",
+   "group": "nature",
+   "order": 141
+  },
+  "colors": {
+   "white": 1,
+   "light_blue": 1,
+   "blue": 0.6,
+   "gray": 0.4,
+   "red": -0.4,
+   "orange": -0.6
+  },
+  "layout_tags": {
+   "arctic": 1,
+   "nordic": 0.6,
+   "calm": 0.5,
+   "stars": 0.4
+  },
+  "symbols": {
+   "arctic": 1,
+   "winter": 0.8,
+   "snowflake": 0.8,
+   "inuit": 0.6,
+   "bear": 0.4,
+   "star": 0.3
+  },
+  "direct_targets": {
+   "lightness_level": 0.8,
+   "saturation_level": 0.35
+  },
+  "heraldry_tinctures": {
+   "argent": 1,
+   "celeste": 1,
+   "azure": 0.6
+  },
+  "heraldry_charges": {
+   "bear": 0.8,
+   "fish": 0.5,
+   "star": 0.4
+  },
+  "hue": {
+   "deg": 200,
+   "strength": 0.5
+  }
+ },
+ "tropical": {
+  "meta_data": {
+   "label": "Tropical",
+   "label_sr": "Tropska",
+   "type": "unipolar",
+   "group": "nature",
+   "order": 142
+  },
+  "colors": {
+   "green": 1,
+   "turquoise": 0.8,
+   "yellow": 0.8,
+   "orange": 0.6,
+   "pink": 0.5
+  },
+  "layout_tags": {
+   "tropical": 1,
+   "caribbean": 0.6,
+   "organic": 0.5,
+   "sun": 0.5
+  },
+  "symbols": {
+   "tropical": 1,
+   "palm": 0.8,
+   "bird": 0.6,
+   "flower": 0.6,
+   "fruit": 0.5,
+   "sun": 0.4
+  },
+  "direct_targets": {
+   "saturation_level": 0.9,
+   "color_budget": 0.7
+  },
+  "heraldry_tinctures": {
+   "vert": 1,
+   "or": 0.6,
+   "tenne": 0.4
+  },
+  "heraldry_charges": {
+   "tropical": 1,
+   "bird": 0.8
+  }
+ },
+ "urban": {
+  "meta_data": {
+   "label": "Urban",
+   "label_sr": "Gradska",
+   "type": "unipolar",
+   "group": "nature",
+   "order": 143
+  },
+  "colors": {
+   "gray": 1,
+   "black": 0.8,
+   "yellow": 0.5,
+   "blue": 0.4,
+   "white": 0.4
+  },
+  "layout_tags": {
+   "urban": 1,
+   "modern": 0.6,
+   "geometric": 0.6,
+   "grid": 0.6,
+   "nature": -0.8,
+   "organic": -0.5
+  },
+  "symbols": {
+   "urban": 1,
+   "city": 1,
+   "architecture": 0.8,
+   "travel": 0.5,
+   "tech": 0.3
+  },
+  "direct_targets": {
+   "saturation_level": 0.35
+  },
+  "heraldry_styles": {
+   "civic": 1
+  },
+  "heraldry_tinctures": {
+   "cendree": 0.8,
+   "argent": 0.6,
+   "sable": 0.6
+  },
+  "heraldry_charges": {
+   "castle": 1
+  }
+ },
+ "rural": {
+  "meta_data": {
+   "label": "Rural",
+   "label_sr": "Seoska",
+   "type": "unipolar",
+   "group": "nature",
+   "order": 144
+  },
+  "colors": {
+   "green": 0.8,
+   "yellow": 0.8,
+   "brown": 0.8,
+   "cream": 0.6,
+   "red": 0.4
+  },
+  "layout_tags": {
+   "rural": 1,
+   "landscape": 0.8,
+   "folk": 0.6,
+   "calm": 0.5,
+   "digital": -1
+  },
+  "symbols": {
+   "rural": 1,
+   "agriculture": 1,
+   "animal": 0.5,
+   "folk": 0.4,
+   "sun": 0.4,
+   "peasant": 0.6
+  },
+  "moods": {
+   "earth": 0.6,
+   "vintage": 0.3
+  },
+  "direct_targets": {
+   "mood_chance": 0.57
+  },
+  "heraldry_tinctures": {
+   "vert": 0.8,
+   "or": 0.8,
+   "brunatre": 0.6
+  },
+  "heraldry_charges": {
+   "agriculture": 1,
+   "bull": 0.6,
+   "goat": 0.5,
+   "tree": 0.5
+  }
+ },
+ "ancient": {
+  "meta_data": {
+   "label": "Ancient",
+   "label_sr": "Anti\u010dka",
+   "type": "unipolar",
+   "group": "era",
+   "order": 145
+  },
+  "colors": {
+   "cream": 0.8,
+   "maroon": 0.6,
+   "gold": 0.8,
+   "black": 0.5,
+   "white": 0.5,
+   "turquoise": 0.3
+  },
+  "layout_tags": {
+   "ancient": 1,
+   "historic": 0.5,
+   "greek": 0.8,
+   "frame": 0.5,
+   "symmetric": 0.4,
+   "digital": -1
+  },
+  "symbols": {
+   "ancient": 1,
+   "greek": 0.7,
+   "roman": 0.7,
+   "egypt": 0.5,
+   "owl": 0.5,
+   "wreath": 0.6,
+   "archaeology": 0.5
+  },
+  "moods": {
+   "earth": 0.6,
+   "vintage": 0.4
+  },
+  "direct_targets": {
+   "mood_chance": 0.57
+  },
+  "heraldry_styles": {
+   "seal": 1,
+   "emblem": 0.4,
+   "crowned": -0.6
+  },
+  "heraldry_tinctures": {
+   "or": 0.8,
+   "murrey": 0.6,
+   "sable": 0.5
+  },
+  "heraldry_charges": {
+   "owl": 0.8,
+   "eagle": 0.6,
+   "bull": 0.5,
+   "mythology": 0.6
+  }
+ },
+ "byzantine": {
+  "meta_data": {
+   "label": "Byzantine",
+   "label_sr": "Vizantijska",
+   "type": "unipolar",
+   "group": "era",
+   "order": 146
+  },
+  "colors": {
+   "purple": 1,
+   "gold": 1,
+   "maroon": 0.8,
+   "red": 0.6
+  },
+  "layout_tags": {
+   "byzantine": 1,
+   "orthodox": 0.8,
+   "cross": 0.6,
+   "frame": 0.6,
+   "heraldic": 0.4
+  },
+  "symbols": {
+   "byzantine": 1,
+   "two_headed_eagle": 1,
+   "orthodox": 0.8,
+   "cross": 0.6,
+   "church": 0.5,
+   "crown": 0.5
+  },
+  "moods": {
+   "jewel": 0.8
+  },
+  "direct_targets": {
+   "heraldry_chance": 0.35,
+   "mood_chance": 0.66
+  },
+  "heraldry_styles": {
+   "crowned": 1,
+   "full": 0.6
+  },
+  "heraldry_tinctures": {
+   "purpure": 1,
+   "or": 1,
+   "murrey": 0.8
+  },
+  "heraldry_charges": {
+   "two_headed_eagle": 1,
+   "cross": 0.8,
+   "crown": 0.6
+  },
+  "hue": {
+   "deg": 320,
+   "strength": 0.3
+  }
+ },
+ "ottoman": {
+  "meta_data": {
+   "label": "Ottoman",
+   "label_sr": "Otomanska",
+   "type": "unipolar",
+   "group": "era",
+   "order": 147
+  },
+  "colors": {
+   "red": 1,
+   "green": 0.8,
+   "gold": 0.6,
+   "white": 0.6,
+   "turquoise": 0.4
+  },
+  "layout": {
+   "unicolor": 0.3,
+   "concave_fly": 1,
+   "scalloped_fly": 1,
+   "rounded_tongues": 1,
+   "swallowtail": 0.7,
+   "tongued_swallowtail": 0.8,
+   "vertical_zigzags": 0.8
+  },
+  "layout_tags": {
+   "ottoman": 1,
+   "historic": 0.3,
+   "frame": 0.3,
+   "islamic": 0.3
+  },
+  "symbols": {
+   "ottoman": 1,
+   "islam": 0.6,
+   "moon": 0.6,
+   "turkish": 0.6,
+   "flower": 0.4,
+   "mosque": 0.5
+  },
+  "moods": {
+   "jewel": 0.5
+  },
+  "direct_targets": {
+   "mood_chance": 0.525
+  },
+  "heraldry_styles": {
+   "seal": 0.8,
+   "emblem": 0.4,
+   "crowned": -0.8
+  },
+  "heraldry_tinctures": {
+   "gules": 1,
+   "vert": 1,
+   "or": 0.6
+  },
+  "heraldry_charges": {
+   "islam": 1,
+   "flower": 0.6,
+   "weapon": 0.4
+  }
+ },
+ "baroque": {
+  "meta_data": {
+   "label": "Baroque",
+   "label_sr": "Barokna",
+   "type": "unipolar",
+   "group": "era",
+   "order": 148
+  },
+  "colors": {
+   "gold": 1,
+   "maroon": 0.8,
+   "purple": 0.6,
+   "white": 0.6,
+   "blue": 0.4
+  },
+  "layout_tags": {
+   "frame": 0.8,
+   "heraldic": 0.8,
+   "complex": 0.6,
+   "solemn": 0.6,
+   "minimal": -1
+  },
+  "symbols": {
+   "baroque": 1,
+   "ornament": 0.8,
+   "crown": 0.6,
+   "wreath": 0.5,
+   "royal": 0.5,
+   "catholic": 0.4
+  },
+  "moods": {
+   "jewel": 0.6
+  },
+  "direct_targets": {
+   "complexity": 0.85,
+   "heraldry_chance": 0.45,
+   "heraldry_complexity": 0.95,
+   "mood_chance": 0.57
+  },
+  "heraldry_styles": {
+   "full": 1,
+   "crowned": 0.8,
+   "flat": -1
+  },
+  "heraldry_tinctures": {
+   "or": 1,
+   "murrey": 0.8,
+   "ermine": 0.6
+  },
+  "heraldry_charges": {
+   "crown": 0.8,
+   "lion": 0.6,
+   "eagle": 0.6
+  }
+ },
+ "art_deco": {
+  "meta_data": {
+   "label": "Art Deco",
+   "label_sr": "Art deko",
+   "type": "unipolar",
+   "group": "era",
+   "order": 149
+  },
+  "colors": {
+   "gold": 1,
+   "black": 1,
+   "cream": 0.6,
+   "turquoise": 0.5,
+   "maroon": 0.4
+  },
+  "layout_tags": {
+   "art_deco": 1,
+   "rays": 0.8,
+   "sun": 0.6,
+   "geometric": 0.7,
+   "symmetric": 0.6,
+   "triangle": 0.4
+  },
+  "symbols": {
+   "art_deco": 1,
+   "sun": 0.6,
+   "geometric": 0.6,
+   "star": 0.3
+  },
+  "moods": {
+   "jewel": 0.4
+  },
+  "direct_targets": {
+   "color_budget": 0.25
+  },
+  "heraldry_styles": {
+   "flat": 0.8,
+   "emblem": 0.4
+  },
+  "heraldry_tinctures": {
+   "or": 1,
+   "sable": 1
+  }
+ }
 }

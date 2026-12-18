@@ -1,9 +1,40 @@
 import math
 import json
-from copy import copy, deepcopy
+from copy import deepcopy
 
 
 class InputDataUtil:
+    """Pretvara vrednosti klizača u izmenjena pravila (flag-rules.json).
+
+    Druga verzija. Stari ključevi u input-ponders.json rade isto kao ranije
+    (layout, colors, particular_colors, symbols, direct_rules), a dodati su:
+
+      layout_tags           ponder za sve lejaute sa datim tagom
+      sequences, moods      težine nizova boja i raspoloženja boja
+      heraldry_styles, heraldry_tinctures, heraldry_divisions, heraldry_ordinaries
+                            težine delova grba (rules['heraldry'][...])
+      heraldry_charges      tagovi heraldičkih figura (kao "symbols")
+      direct_targets        ciljna vrednost pravila kad je klizač na maksimumu;
+                            klizač na pola daje pola puta od podrazumevane vrednosti
+      hue                   {"deg": ton, "strength": jačina}: boje vuče ka tonu
+
+    Ako u rules nema nekog odeljka (npr. stari flag-rules.json bez 'heraldry'),
+    taj deo se preskače, pa klasa radi i sa starim i sa novim fajlovima.
+    """
+
+    LIST_KEYS = {
+        # ključ u ponderima: putanja do liste u rules
+        'layout': ('layout',),
+        'colors': ('colors',),
+        'symbols': ('symbols',),
+        'sequences': ('sequences',),
+        'moods': ('moods',),
+        'heraldry_styles': ('heraldry', 'styles'),
+        'heraldry_tinctures': ('heraldry', 'tinctures'),
+        'heraldry_divisions': ('heraldry', 'divisions'),
+        'heraldry_ordinaries': ('heraldry', 'ordinaries'),
+        'heraldry_charges': ('heraldry', 'charges'),
+    }
 
     def __init__(self, default_rules, input_ponders, raw_input,
                  domain=(-1, 1), range=(-3, 5)):
@@ -14,20 +45,21 @@ class InputDataUtil:
         self.domain = domain
         self.range = range
         self.particular_colors = self.list_particular_colors()
+        self.defaults = dict(self.rules.get('direct_rules', {}))
 
-        self.rule_keys = ["layout", "colors", "symbols", "direct_rules", "particular_colors"]
         self.data = {}
+        self.focus_strength = {}   # spisak → najjača vrednost klizača koji ga pominje
+        self.focus_override = {}   # spisak → jači fokus koji traži neki aktivan klizač
+        self.targets = {}      # pravilo → [zbir pomeraja, zbir |v|]
+        self.hue_vec = [0.0, 0.0]
 
         self.process_raw_input()
 
-    # Simple proportional mapping, from one range to another
+    # ---------- pomoćno (isto kao u prvoj verziji) ----------
     @staticmethod
     def map_range(n, domain, range):
         return ((n - domain[0]) / (domain[1] - domain[0])) * (range[1] - range[0]) + range[0]
 
-    # Specially designed exponential function
-    # For mapping a pondered input value
-    # Onto a factor in default rules
     def exponential_map(self, value, ponder, domain=None, range=None):
         if domain is None:
             domain = self.domain
@@ -37,139 +69,154 @@ class InputDataUtil:
         zero = range[1] - half_range
         pondered_range = (zero - ponder * half_range, zero + ponder * half_range)
         value = InputDataUtil.map_range(value, domain, pondered_range)
-        result = math.exp(value) / math.e
-        return result
+        return math.exp(value) / math.e
 
-    # Append particular colors
-    # (granular ones within primary color groups)
     def list_particular_colors(self):
-        particular_colors = []
+        out = []
         for primary in self.rules['colors']:
             for color in primary['variations']:
-                particular_colors.append(color)
-        return particular_colors
+                out.append(color)
+        return out
 
-    # Check if inverse applies
-    # Inverse value if ponder is negative
     def check_value(self, value, ponder):
         if ponder < 0:
             inverse = (self.domain[1], self.domain[0])
             return InputDataUtil.map_range(value, self.domain, inverse)
-        else:
-            return value
+        return value
 
-    # Adjust bipolar values from domain (-1, 1) onto range (0, 1)
     def adjust_to_half_range(self, value, type):
         if type == 'bipolar':
-            half_range = (0, self.domain[1])
-            return InputDataUtil.map_range(value, self.domain, half_range)
-        else:
-            return value
+            return InputDataUtil.map_range(value, self.domain, (0, self.domain[1]))
+        return value
 
-    # Get all symbols by tags
+    def rule_list(self, key):
+        node = self.rules
+        for k in self.LIST_KEYS[key]:
+            if not isinstance(node, dict) or k not in node:
+                return None
+            node = node[k]
+        return node
+
+    # tagovi → imena (kao tags2symbols; uzima se ponder najveće apsolutne vrednosti)
+    @staticmethod
+    def tags2names(tags, items):
+        out = {}
+        for t, v in tags.items():
+            for it in items:
+                if t in it.get('tags', []):
+                    n = it['name']
+                    if n not in out or abs(v) > abs(out[n]):
+                        out[n] = v
+        return out
+
     def tags2symbols(self, tags):
-        symb = {}
-        # print(tags)
-        for t in tags:
-            # print(t)
-            # print(tags[t])
-            symbol_rules = [r for r in self.rules['symbols'] if t in r['tags']]
-            # print(symbol_rules)
-            for sr in symbol_rules:
-                value = tags[t]
-                if sr['name'] in symb:
-                    value = symb[sr['name']] if symb[sr['name']] > tags[t] else tags[t]
-                symb[sr['name']] = value
-        return symb
+        return self.tags2names(tags, self.rules['symbols'])
 
-    # Create a pool of new filters
-    # Getting ponders from input-ponders
-    # for every record in raw data input
+    # ---------- skupljanje pondera ----------
+    def add(self, pk, name, value, ponder, typ):
+        v = self.check_value(value, ponder)
+        p = abs(ponder)
+        k = (pk, name)
+        if k not in self.data:
+            self.data[k] = {'value': v, 'ponder_total': p, 'ponder_count': 1, 'type': typ}
+        else:
+            d = self.data[k]
+            self.data[k] = {'value': (d['value'] * d['ponder_total'] + v * p) / (d['ponder_total'] + p),
+                            'ponder_total': d['ponder_total'] + p, 'ponder_count': d['ponder_count'] + 1, 'type': typ}
+
     def process_raw_input(self):
         for r in self.raw_input:
-            ponders = self.input_ponders[r['key']]
+            if r['key'] not in self.input_ponders:
+                continue
+            ponders = deepcopy(self.input_ponders[r['key']])   # ne menjamo učitani JSON
+            val, typ = r['value'], r['type']
 
-            # new tag-based system for calculating symbol probability distributions
+            # tagovi → imena
             if 'symbols' in ponders:
                 ponders['symbols'] = self.tags2symbols(ponders['symbols'])
-            # print(ponders['symbols'])
+            if 'layout_tags' in ponders:
+                by_tag = self.tags2names(ponders.pop('layout_tags'), self.rules['layout'])
+                by_tag.update(ponders.get('layout', {}))         # lejaut naveden po imenu ima prednost
+                ponders['layout'] = by_tag
+            if 'heraldry_charges' in ponders:
+                ch = self.rule_list('heraldry_charges') or []
+                ponders['heraldry_charges'] = self.tags2names(ponders['heraldry_charges'], ch)
 
-            ponder_keys = [k for k in ponders.keys() if k != "meta_data"]
-            for pk in ponder_keys:
-                for name in ponders[pk].keys():
-                    v = self.check_value(r['value'], ponders[pk][name])
-                    p = abs(ponders[pk][name])
-                    if (pk, name) not in self.data:
-                        self.data[(pk, name)] = {
-                            'value': v,
-                            'ponder_total': p,
-                            'ponder_count': 1,
-                            'type': r['type']
-                        }
-                    else:
-                        vd = self.data[(pk, name)]['value']
-                        ptd = self.data[(pk, name)]['ponder_total']
-                        pc = self.data[(pk, name)]['ponder_count']
-                        self.data[(pk, name)] = {
-                            'value': (vd * ptd + v * p) / (ptd + p),
-                            'ponder_total': ptd + p,
-                            'ponder_count': pc + 1,
-                            'type': r['type']
-                        }
+            # ciljne vrednosti pravila
+            for rule, target in ponders.pop('direct_targets', {}).items():
+                base = self.defaults.get(rule, 0.5)
+                s = self.targets.setdefault(rule, [0.0, 0.0])
+                s[0] += val * (target - base)
+                s[1] += abs(val)
 
-    # Calculating ponders for each rule
+            # klizač može da traži jači fokus (npr. nacija: zastava treba da liči na nacionalnu)
+            for fk, fv in ponders.pop('focus', {}).items():
+                if val:
+                    self.focus_override[fk] = max(self.focus_override.get(fk, 0), fv)
+
+            # ton
+            hue = ponders.pop('hue', None)
+            if hue:
+                a = math.radians(hue['deg'])
+                self.hue_vec[0] += val * hue['strength'] * math.cos(a)
+                self.hue_vec[1] += val * hue['strength'] * math.sin(a)
+
+            for pk in [k for k in ponders.keys() if k != 'meta_data']:
+                if pk in self.LIST_KEYS and ponders[pk]:
+                    self.focus_strength[pk] = max(self.focus_strength.get(pk, 0), abs(val))
+                for name, ponder in ponders[pk].items():
+                    self.add(pk, name, val, ponder, typ)
+
+    # ---------- primena ----------
     def update_rules(self):
-        for k in self.data.keys():
-            key, name = k
-            v = self.data[k]['value']
-            p = self.data[k]['ponder_total'] / self.data[k]['ponder_count']
+        for (key, name), d in self.data.items():
+            v = d['value']
+            p = d['ponder_total'] / d['ponder_count']
             if key == 'direct_rules':
-                t = self.data[k]['type']
-                v = self.adjust_to_half_range(v, t)
-                self.rules[key][name] = v * p
+                self.rules['direct_rules'][name] = self.adjust_to_half_range(v, d['type']) * p
             elif key == 'particular_colors':
-                rule = [r for r in self.particular_colors if r['name'] == name][0]
-                factor = self.exponential_map(v, p)
-                rule['weight'] *= factor
-            else:
-                rule = [r for r in self.rules[key] if r['name'] == name][0]
-                factor = self.exponential_map(v, p)
-                rule['weight'] *= factor
+                rule = next((r for r in self.particular_colors if r['name'] == name), None)
+                if rule:
+                    rule['weight'] *= self.exponential_map(v, p)
+            elif key in self.LIST_KEYS:
+                lst = self.rule_list(key)
+                if lst is None:
+                    continue
+                rule = next((r for r in lst if r['name'] == name), None)
+                if rule:
+                    rule['weight'] *= self.exponential_map(v, p)
 
-        print(self.rules)
+        # fokus: stavke koje nijedan aktivan klizač ne pominje gube na težini
+        focus = self.rules.get('focus', {})
+        touched = {}
+        for (key, name) in self.data:
+            touched.setdefault(key, set()).add(name)
+        for key, m in self.focus_strength.items():
+            f = max(focus.get(key, 0), self.focus_override.get(key, 0))
+            lst = self.rule_list(key) if key in self.LIST_KEYS else None
+            if not f or lst is None:
+                continue
+            k = 1 - f * m
+            for r in lst:
+                if r['name'] not in touched.get(key, ()):
+                    r['weight'] *= k
+
+        dr = self.rules.setdefault('direct_rules', {})
+        for rule, (shift, total) in self.targets.items():
+            base = dr.get(rule, self.defaults.get(rule, 0.5))
+            dr[rule] = min(1.0, max(0.0, base + shift / max(1.0, total)))
+
+        hx, hy = self.hue_vec
+        if hx or hy:
+            dr['hue'] = (math.degrees(math.atan2(hy, hx)) + 360) % 360
+            dr['hue_strength'] = min(1.0, math.hypot(hx, hy))
         return self.rules
 
 
 if __name__ == '__main__':
-    rules_path = 'conf/flag-rules.json'
-    symbols_path = 'conf/flag-symbols.json'
-    rules = json.load(open(rules_path))
-    symbols = json.load(open(symbols_path))
-    rules['symbols'] = symbols['symbols']
-
-    input_ponders_path = 'conf/input-ponders.json'
-    input_ponders = json.load(open(input_ponders_path, encoding="utf8"))
-
-    # dummy_input = [
-    #     {"key": "warm", "value": 0.5, "type": "bipolar"},
-    #     {"key": "complex", "value": 0.8, "type": "bipolar"},
-    #     {"key": "anarchist", "value": 0, "type": "unipolar"},
-    #     {"key": "african", "value": 0, "type": "unipolar"},
-    #     {"key": "slavic", "value": 1, "type": "unipolar"},
-    #     {"key": "corporate", "value": 0, "type": "unipolar"}
-    # ]
-    # dummy_input = [
-    #     # {"key": "serbian", "value": 1, "type": "unipolar"},
-    #     # {"key": "yugoslav", "value": 1, "type": "unipolar"},
-    #     {"key": "anarchist", "value": 1, "type": "unipolar"}
-    # ]
-    dummy_input = [
-        # {"key": "serbian", "value": 1, "type": "unipolar"},
-        # {"key": "yugoslav", "value": 1, "type": "unipolar"},
-        {"key": "warm", "value": 1, "type": "bipolar"}
-    ]
-
-    iu = InputDataUtil(default_rules=rules, input_ponders=input_ponders, raw_input=dummy_input)
-    iu.update_rules()
-    # iu.process_raw_input()
-    # iu.update_rules()
+    rules = json.load(open('conf/flag-rules.json'))
+    rules['symbols'] = json.load(open('conf/flag-symbols.json'))['symbols']
+    ponders = json.load(open('conf/input-ponders.json', encoding='utf8'))
+    dummy = [{'key': 'melancholic', 'value': 1, 'type': 'unipolar'}, {'key': 'serbian', 'value': 0.6, 'type': 'unipolar'}]
+    out = InputDataUtil(default_rules=rules, input_ponders=ponders, raw_input=dummy).update_rules()
+    print({k: round(v, 3) if isinstance(v, float) else v for k, v in out['direct_rules'].items()})

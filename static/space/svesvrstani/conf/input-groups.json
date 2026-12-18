@@ -1,0 +1,52 @@
+[
+ {
+  "key": "form",
+  "label_sr": "Forma",
+  "label": "Form"
+ },
+ {
+  "key": "mood",
+  "label_sr": "Raspolo\u017eenje",
+  "label": "Mood"
+ },
+ {
+  "key": "nation",
+  "label_sr": "Nacionalni identiteti",
+  "label": "Nations"
+ },
+ {
+  "key": "region",
+  "label_sr": "Regioni i civilizacije",
+  "label": "Regions"
+ },
+ {
+  "key": "gender",
+  "label_sr": "Rod i seksualnost",
+  "label": "Gender and sexuality"
+ },
+ {
+  "key": "politics",
+  "label_sr": "Politika",
+  "label": "Politics"
+ },
+ {
+  "key": "religion",
+  "label_sr": "Vera i duhovnost",
+  "label": "Faith and spirituality"
+ },
+ {
+  "key": "culture",
+  "label_sr": "Kultura i supkulture",
+  "label": "Culture and subcultures"
+ },
+ {
+  "key": "nature",
+  "label_sr": "Priroda i mesto",
+  "label": "Nature and place"
+ },
+ {
+  "key": "era",
+  "label_sr": "Epohe i stilovi",
+  "label": "Eras and styles"
+ }
+]
