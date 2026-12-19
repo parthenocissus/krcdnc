@@ -32,12 +32,12 @@
 
   function nacrtaj(svgEl) {
     var A = window.Atlas;
-    var usko = svgEl.clientWidth < 700;            // telefon: mreža ide u visinu
-    svgEl.style.height = usko ? "1050px" : "";
+    var usko = svgEl.clientWidth <= 640;           // telefon: mreža ide u visinu (visina je u CSS-u)
     var W = svgEl.clientWidth, H = svgEl.clientHeight;
-    var velicina = usko ? 16 : 19;
+    var velicina = parseFloat(getComputedStyle(svgEl).fontSize) || 19;  // veličina slova iz CSS-a (.mreza-platno)
+    var k = velicina / (usko ? 16 : 19);           // krugovi i razmaci rastu zajedno sa slovima
     var font = velicina + "px Etar, sans-serif";
-    var marg = usko ? { l: 14, d: 14, g: 30, n: 30 } : { l: 60, d: 60, g: 140, n: 60 };
+    var marg = usko ? { l: 26, d: 8, g: 24, n: 24 } : { l: 60, d: 60, g: 34, n: 34 };
 
     // čvorovi i veze
     var cvorovi = A.zapisi.map(function (z) { return { id: z.id, zvuk: z.zvuk, tip: "prica", zapis: z }; });
@@ -53,8 +53,10 @@
     var cx = marg.l + (W - marg.l - marg.d) / 2, cy = marg.g + (H - marg.g - marg.n) / 2;
     cvorovi.forEach(function (c, i) {
       c.ulaz = veze.filter(function (v) { return v.target === c.id; }).length;
-      c.r = c.tip === "buduci" ? 6 : 5 + 2.2 * c.ulaz;
-      c.w = sirinaTeksta(c.zvuk, font);
+      c.r = (c.tip === "buduci" ? 6 : 5 + 2.2 * c.ulaz) * k;
+      c.w = [c.zvuk, window.Pismo ? window.Pismo.preslovi(c.zvuk) : ""].reduce(function (sir, t) {  // šira od dve: latinica ili ćirilica
+        return Math.max(sir, sirinaTeksta(t, (c.tip === "buduci" ? "italic " : "") + font));
+      }, 0);
       // početak: svi u malom krugu u sredini, pa se razlete
       var u = i / cvorovi.length * Math.PI * 2;
       c.x = cx + Math.cos(u) * 40; c.y = cy + Math.sin(u) * 40;
@@ -78,15 +80,38 @@
       .attr("tabindex", 0).attr("role", "link")
       .attr("aria-label", function (d) { return d.tip === "buduci" ? d.zvuk + ": zvuk koji čeka svoju priču" : "Priča " + d.zvuk; });
     cv.append("circle").attr("r", function (d) { return d.r; });
-    cv.append("text").attr("x", function (d) { return d.r + 9; }).attr("y", 6).text(function (d) { return d.zvuk; });
+    cv.append("text").attr("x", function (d) { return d.r + 9; }).attr("y", velicina * 0.32).text(function (d) { return d.zvuk; });
 
+    // da li je tačka na krugu ili na natpisu čvora (sa malo vazduha okolo)
+    function naCvoru(n, x, y, vazduh) {
+      var dx = x - n.x, dy = y - n.y;
+      return dx * dx + dy * dy < (n.r + vazduh) * (n.r + vazduh) ||
+             (dx > 0 && dx < n.r + 9 + n.w + vazduh && Math.abs(dy) < velicina * 0.5 + vazduh / 2);
+    }
+    // luk ide od središta do središta, pa se skrati tako da ni početak ni strelica ne budu ispod natpisa
     function luk(v) {
       var a = v.source, b = v.target;
       var dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
-      var x1 = a.x + dx / d * (a.r + 3), y1 = a.y + dy / d * (a.r + 3);
-      var x2 = b.x - dx / d * (b.r + 6), y2 = b.y - dy / d * (b.r + 6);
-      var r = d * 0.85;
-      return "M" + x1 + "," + y1 + " A" + r + "," + r + " 0 0,1 " + x2 + "," + y2;
+      var r = d * 0.85, h = Math.sqrt(r * r - d * d / 4);
+      var sx = (a.x + b.x) / 2 - dy / d * h, sy = (a.y + b.y) / 2 + dx / d * h;
+      var t0 = Math.atan2(a.y - sy, a.x - sx), t1 = t0 + 2 * Math.asin(d / (2 * r)), korak = 4 / r;
+      function izadji(n, t, smer, kraj, vazduh) {
+        function unutra(u) { return naCvoru(n, sx + r * Math.cos(u), sy + r * Math.sin(u), vazduh); }
+        while ((kraj - t) * smer > 0 && unutra(t)) t += korak * smer;
+        for (var i = 0, p = korak / 2; i < 5; i++, p /= 2) t += (unutra(t) ? p : -p) * smer;
+        return t;
+      }
+      var od = izadji(a, t0, 1, t1, 3), doo = izadji(b, t1, -1, t0, 6);
+      if (doo - od < 2 * korak) { od = t0; doo = t1; }   // čvorovi su se skoro dodirnuli
+      return "M" + (sx + r * Math.cos(od)) + "," + (sy + r * Math.sin(od)) + " A" + r + "," + r + " 0 0,1 " +
+             (sx + r * Math.cos(doo)) + "," + (sy + r * Math.sin(doo));
+    }
+    // cela mreža (zajedno sa natpisima) polako klizi ka sredini platna, osim dok neko vuče čvor
+    function naSredinu() {
+      if (cvorovi.some(function (n) { return n.fx != null; })) return;
+      var px = (marg.l + W - marg.d - d3.min(cvorovi, function (n) { return n.x - n.r; }) - d3.max(cvorovi, function (n) { return n.x + n.r + 9 + n.w; })) / 2;
+      var py = (marg.g + H - marg.n - d3.min(cvorovi, function (n) { return n.y - n.r; }) - d3.max(cvorovi, function (n) { return n.y + n.r; })) / 2;
+      cvorovi.forEach(function (n) { n.x += px * 0.03; n.y += py * 0.03; });
     }
     function crtaj() {
       // čvorovi ostaju unutar platna (zajedno sa natpisom)
@@ -100,12 +125,13 @@
 
     if (sim) sim.stop();
     sim = d3.forceSimulation(cvorovi)
-      .force("veze", d3.forceLink(veze).id(function (d) { return d.id; }).distance(usko ? 120 : 170).strength(0.5))
-      .force("odbijanje", d3.forceManyBody().strength(usko ? -500 : -900))
+      .force("veze", d3.forceLink(veze).id(function (d) { return d.id; }).distance((usko ? 120 : 170) * k).strength(0.5))
+      .force("odbijanje", d3.forceManyBody().strength((usko ? -500 : -900) * k * k))
       .force("sudar", d3.forceCollide(function (d) { return d.w / 2 + d.r + 18; }))
       .force("x", d3.forceX(cx).strength(usko ? 0.3 : 0.04))
-      .force("y", d3.forceY(cy).strength(usko ? 0.01 : 0.07))
+      .force("y", d3.forceY(cy).strength(usko ? 0.06 : 0.07))
       .force("lutanje", lutanje(cvorovi))
+      .force("sredina", naSredinu)
       .alphaDecay(0.015)          // razmeštanje traje nekoliko sekundi, pred očima
       .alphaTarget(0.03)          // simulacija se nikad ne gasi: mreža stalno blago pluta
       .on("tick", crtaj);

@@ -144,7 +144,7 @@
 
       // pravila
       $("[data-pravila]").innerHTML = AD.proveri(nacrt).map(function (x) {
-        return '<li class="' + (x.ok ? "ispunjeno" : "neispunjeno") + '"><span class="znak"></span><span>' + A.esc(x.naslov) +
+        return '<li data-pravilo="' + x.kljuc + '" class="' + (x.ok ? "ispunjeno" : "neispunjeno") + '"><span class="znak"></span><span>' + A.esc(x.naslov) +
                (x.detalj ? '<span class="detalj">' + A.esc(x.detalj) + "</span>" : "") + "</span></li>";
       }).join("");
 

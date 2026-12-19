@@ -90,11 +90,127 @@
     });
   }
 
+  /* ---------- početna mapa: grupe ----------
+     Priče koje su na ekranu preblizu jedna drugoj postaju krug sa brojem.
+     Na prelaz mišem (na telefonu: na dodir) iz kruga iskoče sve reči, a svaka je link ka svojoj priči.
+     Klik mišem na krug približi mapu. Vraća zauzeta mesta, da se imena gradova sklone. */
+  function grupisi(mapa, markeri) {
+    var BLIZU = 20;       // razmak u pikselima ispod koga se priče spajaju u grupu
+    var okvir = mapa.getContainer().getBoundingClientRect();
+    var zauzeto = [];
+    if (!markeri.length || markeri.some(function (o) { return !o.marker.getElement(); })) return zauzeto;   // mapa se još otvara
+    (mapa._grupe || []).forEach(function (g) { g.marker.remove(); });
+
+    // spajanje: prvo najpovezanije priče, ostale im se pridružuju
+    var grupe = [];
+    markeri.slice().sort(function (a, b) { return b.ulaz - a.ulaz; }).forEach(function (o) {
+      var t = mapa.latLngToContainerPoint(o.marker.getLatLng());
+      var g = grupe.find(function (x) { return x.t.distanceTo(t) < BLIZU; });
+      if (g) g.clanovi.push(o); else grupe.push({ t: t, clanovi: [o] });
+    });
+    var same = grupe.filter(function (g) { return g.clanovi.length === 1; });
+    grupe = mapa._grupe = grupe.filter(function (g) { return g.clanovi.length > 1; });
+    markeri.forEach(function (o) { o.marker.getElement().classList.remove("u-grupi"); });
+
+    grupe.forEach(function (g) {
+      g.clanovi.forEach(function (o) { o.marker.getElement().classList.add("u-grupi"); });
+      g.granice = L.latLngBounds(g.clanovi.map(function (o) { return o.marker.getLatLng(); }));
+      g.t = mapa.latLngToContainerPoint(g.granice.getCenter());
+    });
+    // dva kruga koja se dodiruju malo se razmaknu
+    grupe.forEach(function (a, i) {
+      grupe.slice(i + 1).forEach(function (b) {
+        var d = a.t.distanceTo(b.t) || 1, fali = 31 - d;
+        if (fali <= 0) return;
+        var p = b.t.subtract(a.t).multiplyBy(fali / d / 2);
+        a.t = a.t.subtract(p); b.t = b.t.add(p);
+      });
+    });
+
+    grupe.forEach(function (g) {
+      var imena = g.clanovi.map(function (o) { return o.zapis.zvuk; });
+      g.marker = L.marker(mapa.containerPointToLatLng(g.t), {
+        keyboard: false, riseOnHover: true, riseOffset: 5000, zIndexOffset: 1000,
+        icon: ikona('<span class="sidro"><span class="mapa-grupa">' +
+          '<button type="button" class="krug" aria-expanded="false" aria-label="Priče na ovom mestu: ' + imena.join(", ") + '">' + imena.length + "</button>" +
+          '<span class="reci">' + g.clanovi.map(function (o) {
+            return '<a href="' + window.Atlas.linkPrice(o.zapis) + '">' + window.Atlas.esc(o.zapis.zvuk) + "</a>";
+          }).join("") + "</span></span></span>")
+      }).addTo(mapa);
+      g.el = g.marker.getElement().querySelector(".mapa-grupa");
+      var krug = g.el.querySelector(".krug");
+      L.DomEvent.on(krug, "click", function (e) {
+        L.DomEvent.stop(e);
+        var misem = e.detail > 0 && window.matchMedia("(hover: hover)").matches;
+        if (misem && mapa.getZoom() < mapa.getMaxZoom()) { mapa.fitBounds(g.granice.pad(0.6), { maxZoom: 14 }); return; }
+        var otvori = !g.el.classList.contains("otvorena");
+        zatvoriGrupe(mapa);
+        g.el.classList.toggle("otvorena", otvori);
+        krug.setAttribute("aria-expanded", otvori);
+        g.marker.setZIndexOffset(otvori ? 6000 : 1000);
+      });
+      var k = krug.getBoundingClientRect();
+      zauzeto.push({ l: k.left - 2, t: k.top - 1, d: k.right + 2, b: k.bottom + 1 });
+    });
+    if (grupe.length && window.Pismo) window.Pismo.osvezi();
+
+    // spisak reči ostaje unutar mape i iznad kartice na dnu
+    var kartica = mapa.getContainer().querySelector(".mapa-info");
+    var k = kartica && kartica.getBoundingClientRect();
+    grupe.forEach(function (g) {
+      var reci = g.el.querySelector(".reci"), w = reci.offsetWidth, h = reci.offsetHeight;
+      var x = okvir.left + g.t.x, y = okvir.top + g.t.y;
+      // desno od kruga; levo ako desno nema mesta ili bi spisak pokrio drugi krug
+      var pokriva = function (a, b) {
+        return grupe.some(function (n) { return n !== g && okvir.left + n.t.x + 14 > a && okvir.left + n.t.x - 14 < b && Math.abs(n.t.y - g.t.y) < h / 2 + 14; });
+      };
+      var desnoNe = x + w > okvir.right - 8, levoNe = x - w < okvir.left + 8;
+      var levo = desnoNe || (pokriva(x + 18, x + w) && !levoNe && !pokriva(x - w, x - 18));
+      var x1 = levo ? x - w : x, dno = okvir.bottom - 8;
+      if (k && x1 < k.right && x1 + w > k.left) dno = Math.min(dno, k.top - 8);
+      var gore = Math.max(okvir.top + 8, Math.min(y - h / 2, dno - h));
+      g.el.classList.toggle("levo", levo);
+      reci.style.top = (gore - y) + "px";
+    });
+
+    // pojedinačne priče: ime desno od tačke; ako tu nema mesta, levo; ako ni tu nema, samo tačka
+    function kutija(a) {
+      var t = a.querySelector(".tacka").getBoundingClientRect(), i = a.querySelector(".ime").getBoundingClientRect();
+      return { l: Math.min(t.left, i.left) - 5, t: Math.min(t.top, i.top), d: Math.max(t.right, i.right) + 5, b: Math.max(t.bottom, i.bottom) };
+    }
+    function sudar(x) { return function (q) { return !(x.d < q.l || x.l > q.d || x.b < q.t || x.t > q.b); }; }
+    same.forEach(function (g) {
+      g.a = g.clanovi[0].marker.getElement().querySelector(".mapa-zvuk");
+      g.a.classList.remove("samo-tacka", "levo");
+      var r = g.a.querySelector(".tacka").getBoundingClientRect();
+      g.tacka = { l: r.left - 3, t: r.top - 3, d: r.right + 3, b: r.bottom + 3 };
+    });
+    same.forEach(function (g) {
+      var prepreke = zauzeto.concat(same.filter(function (x) { return x !== g; }).map(function (x) { return x.tacka; }));
+      var x = kutija(g.a);
+      if (prepreke.some(sudar(x))) {
+        g.a.classList.add("levo"); x = kutija(g.a);
+        if (x.l < okvir.left || prepreke.some(sudar(x))) { g.a.classList.remove("levo"); g.a.classList.add("samo-tacka"); x = g.tacka; }
+      }
+      zauzeto.push(x);
+    });
+    return zauzeto;
+  }
+
+  function zatvoriGrupe(mapa) {
+    (mapa._grupe || []).forEach(function (g) {
+      g.el.classList.remove("otvorena");
+      g.el.querySelector(".krug").setAttribute("aria-expanded", "false");
+      g.marker.setZIndexOffset(1000);
+    });
+  }
+
   /* Kad se natpisi preklapaju, manje povezane priče ostaju samo kao tačka;
      ime se vidi kad se zumira ili pređe mišem. */
   function razresiSudare(mapa, markeri) {
     var zauzeto = [];
-    markeri.slice().sort(function (a, b) {
+    if (mapa._grupisi) zauzeto = grupisi(mapa, markeri);
+    else markeri.slice().sort(function (a, b) {
       return (b.trenutni - a.trenutni) || (b.ulaz - a.ulaz);
     }).forEach(function (o) {
       var a = o.marker.getElement() && o.marker.getElement().querySelector(".mapa-zvuk");
@@ -131,6 +247,7 @@
     var ova = window.Atlas.poId(id);
     if (!ova) return;
     var mapa = osnova(el);
+    if (window.matchMedia("(pointer: coarse)").matches) mapa.dragging.disable();   // telefon: prst preko mape skroluje stranu (dva prsta zumiraju)
     var markeri = dodajPrice(mapa, id);
     var blizu = window.Atlas.zapisi.filter(function (z) { return window.Atlas.udaljenostKm(z, ova) < 15; });
     var okvir = L.latLngBounds(blizu.map(function (z) { return [z.lat, z.lng]; }));
@@ -140,6 +257,8 @@
 
   function cela(el) {
     var mapa = osnova(el, { tockic: true });
+    mapa._grupisi = true;                                        // bliske priče postaju krug sa brojem
+    mapa.on("click", function () { zatvoriGrupe(mapa); });       // dodir van kruga zatvara spisak
     var markeri = dodajPrice(mapa, null);
     // početni pogled: Beograd u sredini, a levo se vidi i Istra (odzumiranjem se vidi ceo svet)
     var BEOGRAD = [44.8176, 20.4569];

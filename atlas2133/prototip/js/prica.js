@@ -56,8 +56,11 @@
       .sort(function (a, b) { return a.d - b.d; });
     popuni("ostali", blizu.length
       ? blizu.map(function (x) {
+          // grad već piše u naslovu liste: u redu ostaje samo deo grada, a ceo naziv samo ako je mesto drugo
+          var gde = (x.p.grad === z.grad && x.p.kraj) ? x.p.kraj : A.mesto(x.p);
           return '<li><a href="' + A.linkPrice(x.p) + '">' + A.esc(x.p.zvuk) + "</a>" +
-                 '<span class="mesto">' + A.esc(A.mesto(x.p)) + " · " + A.km(x.d) + "</span></li>";
+                 '<span class="km" title="udaljenost odavde">' + A.km(x.d) + "</span>" +
+                 (gde ? '<span class="mesto">' + A.esc(gde) + "</span>" : "") + "</li>";
         }).join("")
       : '<li class="prazno">Odavde je za sada samo ovaj zapis.</li>');
 

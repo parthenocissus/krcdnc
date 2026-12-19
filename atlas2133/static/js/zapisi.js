@@ -304,3 +304,29 @@
     proveri();
   });
 })();
+
+/* Traka ispod menija na telefonu: prati koji je korak na ekranu. Samo dodaje i skida klase
+   (.ima-traku, .menja-korak, .u-toku), izgled je u css/2133.css; na formu i slanje ne utiče. */
+(function () {
+  "use strict";
+  document.addEventListener("DOMContentLoaded", function () {
+    var strana = document.querySelector("[data-forma-strana]"), zaglavlje = document.querySelector("header");
+    if (!strana || !zaglavlje) return;
+    var koraci = strana.querySelectorAll("[data-forma] fieldset"), pre = null, ceka = false;
+    function osvezi() {
+      ceka = false;
+      var dno = zaglavlje.getBoundingClientRect().bottom + 44, sada = null; // 44px je visina trake
+      koraci.forEach(function (k) { if (k.getBoundingClientRect().top <= dno + 4) sada = k; });
+      var ide = !!sada && strana.getBoundingClientRect().bottom > dno;
+      if (!ide) strana.classList.remove("menja-korak");
+      else if (sada !== pre && strana.classList.contains("ima-traku")) strana.classList.add("menja-korak"); // traka je već tu: menja se samo tekst
+      pre = sada;
+      if (sada) koraci.forEach(function (k) { k.classList.toggle("u-toku", k === sada); });
+      strana.classList.toggle("ima-traku", ide);
+    }
+    function zakazi() { if (!ceka) { ceka = true; requestAnimationFrame(osvezi); } }
+    window.addEventListener("scroll", zakazi, { passive: true });
+    window.addEventListener("resize", zakazi);
+    osvezi();
+  });
+})();

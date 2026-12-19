@@ -23,7 +23,7 @@
     <span>/</span>
     <button type="button" data-pismo="cir" data-bez-preslovljavanja aria-label="Ћирилица"><span class="dugo">Ћирилица</span><span class="kratko">Ћ</span></button>
   </div>
-  <a class="dugme" href="zapisi.html">Zapiši svoju priču</a>
+  <a class="dugme" href="zapisi.html">Zapiši <span class="dugo">svoju </span>priču</a>
 </header>
 <!-- KRAJ: zaglavlje -->
 
@@ -37,6 +37,7 @@
 
         <fieldset class="korak">
           <legend><span class="broj-koraka">01</span><h2>Naslov: jedan zvuk</h2></legend>
+          <div class="korak-traka" aria-hidden="true"><span class="za-naslov">izaberi jedan slobodan zvuk</span></div>
           <p class="objasnjenje">Ovi zvuci još nemaju svoju priču. Oni sa malom napomenom već se čuju u nekoj priči i čekaju da ih neko napiše. Kad izabereš naslov, rezervisan je za tebe dva sata.</p>
           <div class="cipovi" data-naslovi></div>
           <button type="button" class="veza-dugme" data-drugi-predlozi>drugi predlozi ↻</button>
@@ -45,13 +46,15 @@
 
         <fieldset class="korak">
           <legend><span class="broj-koraka">02</span><h2>Zvuci koji se čuju</h2></legend>
+          <div class="korak-traka" aria-hidden="true"><span class="za-zvuci">izaberi bar jedan zvuk</span></div>
           <p class="objasnjenje">Izaberi bar jedan zvuk koji se čuje u tvojoj priči; može i više. To su naslovi priča koje već postoje. Kad zvuk pomeneš u tekstu, u bilo kom padežu, na tom mestu će sam nastati link ka toj priči (ako ga pomeneš više puta, link je na prvom pominjanju).</p>
           <div class="cipovi" data-zvuci></div>
         </fieldset>
 
         <fieldset class="korak">
           <legend><span class="broj-koraka">03</span><h2>Priča</h2></legend>
-          <p class="objasnjenje">Može biti haiku od tri reda, a može i priča od dve hiljade reči. Bar u jednom pasusu napiši 21:33 (ili 21.33). Pasuse razdvoj praznim redom. Možeš da pišeš latinicom ili ćirilicom: čitaoci će priču videti pismom koje izaberu.</p>
+          <div class="korak-traka" aria-hidden="true"><span class="za-pominje">pomeni izabrani zvuk u priči</span><span class="za-vreme">napiši 21:33 bar u jednom pasusu</span><span class="za-duzina">napiši od 5 do 2000 reči</span></div>
+          <p class="objasnjenje">Može biti haiku od tri reda, a može i priča od dve hiljade reči. <b>Tri su uslova:</b> pomeni bar jedan zvuk iz koraka 02, napiši 21:33 (ili 21.33) bar u jednom pasusu i neka priča ima od 5 do 2000 reči. Pasuse razdvoj praznim redom. Možeš da pišeš latinicom ili ćirilicom: čitaoci će priču videti pismom koje izaberu.</p>
           <label class="polje">
             <span>TEKST</span>
             <textarea name="tekst" class="knjizevni-tekst" placeholder="Te večeri…"></textarea>
@@ -61,6 +64,7 @@
 
         <fieldset class="korak">
           <legend><span class="broj-koraka">04</span><h2>Mesto</h2></legend>
+          <div class="korak-traka" aria-hidden="true"><span class="za-mesto">označi mesto na mapi</span></div>
           <p class="objasnjenje">Gde si bio ili bila u 21:33? Klikni na mapu (tačku posle možeš da pomeriš), ili upiši koordinate. Ako si bio ili bila van Srbije, odzumiraj: na mapi je ceo svet. Na sajtu se tačka zaokružuje na oko 200 metara.</p>
           <div class="mapa-forma" data-mapa-forma></div>
           <div class="polje-red" style="margin-top:16px">
@@ -75,6 +79,7 @@
 
         <fieldset class="korak">
           <legend><span class="broj-koraka">05</span><h2>Ko piše</h2></legend>
+          <div class="korak-traka" aria-hidden="true"><span class="za-ime">upiši ime ili nadimak</span></div>
           <label class="polje">
             <span>IME</span>
             <input name="pise" placeholder="ime, nadimak ili izmišljeno ime" autocomplete="nickname">
@@ -134,7 +139,7 @@
       <li><a href="misija.html">Misija</a></li>
       <li class="odvojeno"><a href="zapisi.html">Zapiši svoju priču</a></li>
     </ul>
-    <p class="o-projektu">Sajt je nastao u okviru fakultetskih predmeta na temu internet književnosti i interaktivne umetnosti, a kasnije se proširio na ceo internet. Profesor: <a href="https://krcadinac.com">Uroš&nbsp;Krčadinac&nbsp;🡥</a>. Asistent: Željko&nbsp;Petrović.</p>
+    <p class="o-projektu">Sajt je nastao u okviru fakultetskih predmeta na temu internet književnosti i interaktivne umetnosti, a kasnije se proširio na ceo internet. <span class="osoba">Profesor: <a href="https://krcadinac.com">Uroš&nbsp;Krčadinac</a>.</span> <span class="osoba">Asistent: Željko&nbsp;Petrović.</span></p>
     <div class="stanje" data-stanje></div>
   </div>
   <div class="podnozje-dno">

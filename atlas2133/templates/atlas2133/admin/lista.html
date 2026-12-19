@@ -21,11 +21,11 @@
     <a href="{{ url_for('atlas2133.admin_lista') }}" class="aktivno" aria-current="page">Priče <span class="broj-u-meniju" data-broj-cekanje hidden></span></a>
     <a href="{{ url_for('atlas2133.admin_zvuci') }}">Zvuci</a>
   </nav>
-  <div class="admin-desno">
-    <a class="admin-veza" href="{{ url_for('atlas2133.mapa') }}" target="_blank">sajt 🡥</a>
-    <button type="button" class="dugme" data-rezerva><span class="dugo">Preuzmi sve (ZIP)</span><span class="kratko">ZIP ↓</span></button>
+  <div class="admin-veze">
+    <a class="admin-veza van" href="{{ url_for('atlas2133.mapa') }}" target="_blank">Sajt</a>
     <button type="button" class="admin-veza" data-odjava>Odjavi se</button>
   </div>
+  <button type="button" class="dugme" data-rezerva><span class="dugo">Preuzmi sve (ZIP)</span><span class="kratko">ZIP ↓</span></button>
 </header>
 <div class="admin-poruka" data-poruka role="status" hidden></div>
 <!-- KRAJ: zaglavlje uredništva -->

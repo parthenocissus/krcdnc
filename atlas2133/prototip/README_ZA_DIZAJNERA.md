@@ -1,4 +1,4 @@
-# 21:33 — prototip sajta, verzija 10.1 + uredništvo (admin 1.0)
+# 21:33 — prototip sajta, verzija 10.2 (Željkov dizajn) + uredništvo (admin 1.1)
 
 Statični prototip atlasa priča: HTML, CSS i JavaScript, bez servera i bez instalacije.
 Otvori `index.html` duplim klikom; sve radi i bez interneta.
